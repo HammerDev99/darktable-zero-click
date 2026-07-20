@@ -199,7 +199,7 @@ def procesar_imagen(entrada: Path, salida: Path, look: Look, hilos_omp: int,
 
 
 def ejecutar_lote(
-    trabajos, tamano: Tamano, darktable_cli: Path,
+    trabajos: list[tuple[Path, Path, Look]], tamano: Tamano, darktable_cli: Path,
     al_completar: Callable[[Path, bool, str], None] | None = None,
 ) -> tuple[int, int]:
     """trabajos: lista de (entrada, salida, look). Devuelve (ok, errores).
