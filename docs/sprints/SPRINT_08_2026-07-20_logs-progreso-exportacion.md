@@ -10,12 +10,12 @@ selección de carpeta/resolución de exportación desde la UI.
 
 ## Estado General
 
-Sprint 08 (Fase G): `[                                        ]` 0% (0/6 SPECs)
+Sprint 08 (Fase G): `[███████                                 ]` 17% (1/6 SPECs)
 (G-00 ya resuelto fuera de este sprint, no cuenta en el total — ver Planning 04)
 
 | SPEC | Total | Completados |
 |------|:-----:|:-----------:|
-| G-01 — Logs internos | 1 | 0 |
+| G-01 — Logs internos | 1 | 1 |
 | G-05/G-06 — Carpeta y resolución de exportación | 1 | 0 |
 | G-02 — Progreso intuitivo del visor | 1 | 0 |
 | G-04 — Exportación individual multi-formato | 1 | 0 |
@@ -33,6 +33,7 @@ Sprint 08 (Fase G): `[                                        ]` 0% (0/6 SPECs)
 
 | Fecha | SPEC | Descripción | Tests |
 |-------|------|-------------|:-----:|
+| 2026-07-20 | SPEC-S08-G01 | Sistema de logs internos (`utils/logging_config.py`, integrado en `ejecutar_lote`/`procesar_imagen`/`main()`/`iniciar_app()`) — commits `a0819f8` (RED), `<pendiente>` (GREEN) | +7 |
 
 ## Métricas de Verificación
 
@@ -51,17 +52,22 @@ Sprint 08 (Fase G): `[                                        ]` 0% (0/6 SPECs)
 | **Origen** | Planning 04, D1, G-01 |
 | **Archivos** | `src/utils/logging_config.py` (nuevo), `src/model/orquestador.py`, `src/view/main.py` |
 | **Prioridad** | P1 |
-| **Estado** | `[ ]` pendiente |
+| **Estado** | `[x]` hecho — 2026-07-20 |
 
 **Cambios requeridos**:
 1. `configurar_logging() -> logging.Logger` en `src/utils/logging_config.py`: `RotatingFileHandler` (5MB × 3 backups) apuntando al directorio de logs del SO (macOS: `~/Library/Logs/ZeroClick/`), más un `StreamHandler` a stdout para el uso interactivo del CLI.
 2. `ejecutar_lote()` y `procesar_imagen()` (`model/orquestador.py`) reemplazan sus `print()` informativos por llamadas al logger (`info` para éxito, `warning`/`error` para fallos), sin quitar la salida visible del CLI.
-3. `iniciar_app()` (`view/main.py`) llama a `configurar_logging()` una vez al arranque.
+3. `iniciar_app()` (`view/main.py`) y `main()` (CLI) llaman a `configurar_logging()` una vez al arranque.
 
 **Criterios de aceptación**:
-- [ ] `configurar_logging()` crea el directorio de logs si no existe y devuelve un logger configurado con rotación.
-- [ ] Una invocación de `procesar_imagen()` (mockeada en test) deja un registro `info`/`error` según el resultado.
-- [ ] El CLI sigue imprimiendo a stdout igual que antes (no se pierde salida interactiva).
+- [x] `configurar_logging()` crea el directorio de logs si no existe y devuelve un logger configurado con rotación.
+- [x] Una invocación de `procesar_imagen()` (mockeada en test) deja un registro `info`/`error` según el resultado.
+- [x] El CLI sigue imprimiendo a stdout igual que antes (no se pierde salida interactiva).
+
+**Verificación real**: lote de 1 foto contra `darktable-cli` real — el mensaje
+"Iniciando lote...", "[OK] ..." y "Finalizado..." aparecieron idénticos en
+consola y en `~/Library/Logs/ZeroClick/zeroclick.log` (con timestamp/nivel
+además en el archivo).
 
 ---
 

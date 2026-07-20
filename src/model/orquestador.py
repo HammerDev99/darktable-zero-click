@@ -23,6 +23,7 @@ por lo que no hay colisiones de base de datos al paralelizar.
 """
 
 import argparse
+import logging
 import os
 import shutil
 import subprocess
@@ -36,8 +37,11 @@ from pathlib import Path
 
 from model import peliculas
 from model.presets import PRESETS
+from utils.logging_config import NOMBRE_LOGGER, configurar_logging
 from utils.plataforma import detectar_darktable
 from utils.resultado import Failure, Success
+
+logger = logging.getLogger(NOMBRE_LOGGER)
 
 SRC_DIR = Path(__file__).resolve().parent.parent  # .../src
 BASE_DIR = SRC_DIR.parent  # raiz del proyecto
@@ -166,20 +170,29 @@ def procesar_imagen(entrada: Path, salida: Path, look: Look, hilos_omp: int,
     ]
     env = os.environ | {"OMP_NUM_THREADS": str(hilos_omp)}
 
+    inicio = time.monotonic()
     try:
         resultado = subprocess.run(comando, capture_output=True, text=True,
                                    env=env, timeout=600)
+        duracion = time.monotonic() - inicio
         if resultado.returncode != 0 or not salida.exists():
             detalle = resultado.stderr.strip().splitlines()
-            return entrada, False, detalle[-1] if detalle else "error desconocido"
+            mensaje = detalle[-1] if detalle else "error desconocido"
+            logger.error(
+                "darktable-cli fallo en %.1fs (codigo %s) para %s: %s",
+                duracion, resultado.returncode, entrada.name, mensaje,
+            )
+            return entrada, False, mensaje
         mensaje = salida.name
         if tamano.ancho:  # modo social: verificar que la fuente alcanzo el objetivo
             dims = dimensiones_jpg(salida)
             if dims and max(dims) < LADO_LARGO_REDES:
                 mensaje += (f"  [AVISO: {dims[0]}x{dims[1]} — la foto original es "
                             f"menor al objetivo de redes; se exporto sin ampliar]")
+        logger.debug("darktable-cli OK en %.1fs para %s", duracion, entrada.name)
         return entrada, True, mensaje
     except subprocess.TimeoutExpired:
+        logger.error("darktable-cli timeout (10 min) para %s", entrada.name)
         return entrada, False, "timeout (10 min)"
     finally:
         shutil.rmtree(configdir, ignore_errors=True)
@@ -196,6 +209,7 @@ def ejecutar_lote(
     hilos_omp = max(1, (os.cpu_count() or 4) // MAX_WORKERS)
     inicio = time.monotonic()
     ok = errores = 0
+    logger.info("Iniciando lote de %d trabajos", len(trabajos))
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
         futuros = [executor.submit(procesar_imagen, e, s, lk, hilos_omp, tamano, darktable_cli)
                    for e, s, lk in trabajos]
@@ -203,14 +217,14 @@ def ejecutar_lote(
             entrada, exito, mensaje = futuro.result()
             if exito:
                 ok += 1
-                print(f"  [OK]    {entrada.name} -> {mensaje}")
+                logger.info("[OK]    %s -> %s", entrada.name, mensaje)
             else:
                 errores += 1
-                print(f"  [ERROR] {entrada.name}: {mensaje}")
+                logger.error("[ERROR] %s: %s", entrada.name, mensaje)
             if al_completar is not None:
                 al_completar(entrada, exito, mensaje)
     duracion = time.monotonic() - inicio
-    print(f"\nFinalizado en {duracion:.1f}s: {ok} correctas, {errores} con error.")
+    logger.info("Finalizado en %.1fs: %d correctas, %d con error.", duracion, ok, errores)
     return ok, errores
 
 
@@ -278,6 +292,7 @@ def cmd_lote(archivos: list[Path], look: Look, tamano: Tamano, darktable_cli: Pa
 
 
 def main() -> int:
+    configurar_logging()
     parser = argparse.ArgumentParser(description="Procesado Zero-Click con darktable")
     parser.add_argument("preset", nargs="?", default="natural",
                         help="escena a aplicar (ver --lista)")

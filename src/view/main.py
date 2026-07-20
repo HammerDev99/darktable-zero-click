@@ -4,6 +4,7 @@ import sys
 
 from PySide6.QtWidgets import QApplication, QMessageBox
 
+from utils.logging_config import configurar_logging
 from utils.plataforma import detectar_darktable
 from utils.resultado import Success
 from view.app import ZeroClickApp
@@ -12,8 +13,9 @@ from view.app import ZeroClickApp
 def iniciar_app(test_mode=False) -> ZeroClickApp:
     """Inicializa la aplicación y verifica requisitos antes de mostrar la UI."""
     if not test_mode:
+        configurar_logging()
         app_qt = QApplication(sys.argv)
-    
+
     # Validar que exista darktable
     resultado_dt = detectar_darktable()
     if not isinstance(resultado_dt, Success):
