@@ -1,0 +1,41 @@
+"""Punto de entrada principal para empaquetado (SPEC-S05-D1)."""
+
+import sys
+
+from PySide6.QtWidgets import QApplication, QMessageBox
+
+from zeroclick.plataforma import detectar_darktable
+from zeroclick.resultado import Success
+from zeroclick.ui.app import ZeroClickApp
+
+
+def iniciar_app(test_mode=False) -> ZeroClickApp:
+    """Inicializa la aplicación y verifica requisitos antes de mostrar la UI."""
+    if not test_mode:
+        app_qt = QApplication(sys.argv)
+    
+    # Validar que exista darktable
+    resultado_dt = detectar_darktable()
+    if not isinstance(resultado_dt, Success):
+        if not test_mode:
+            QMessageBox.critical(
+                None, "Error", f"No se encontró darktable-cli:\n{resultado_dt.error}"
+            )
+            sys.exit(1)
+        else:
+            # En modo test, dejamos pasar la validación (mockearemos el valor)
+            dt_cli = None
+    else:
+        dt_cli = resultado_dt.valor
+            
+    app = ZeroClickApp(dt_cli)
+    
+    if not test_mode:
+        app.show()
+        sys.exit(app_qt.exec())
+        
+    return app
+
+
+if __name__ == "__main__":
+    iniciar_app()

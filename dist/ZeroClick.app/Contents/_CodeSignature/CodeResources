@@ -1,0 +1,6037 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>files</key>
+	<dict>
+		<key>Resources/PySide6/Qt/translations/qt_ar.qm</key>
+		<data>
+		KRRGiDA52ynAP9C/R1Ph6oOCiLA=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_bg.qm</key>
+		<data>
+		pL4wUSZh7QzIAlbmOsxZyJWmANk=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_ca.qm</key>
+		<data>
+		hhagY04qgpLvYn87GwVCGElxNrI=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_cs.qm</key>
+		<data>
+		gX1GFeTg/EAGQvGwRpLWEDn1XHg=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_da.qm</key>
+		<data>
+		qB/6hrfabhdI1dTdXy+8gTtyw4o=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_de.qm</key>
+		<data>
+		5sjoR3izOmpbnmXyBCtMeN5HbqA=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_en.qm</key>
+		<data>
+		K/AFQALI99hd0IDfMyVTv5s6jiY=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_es.qm</key>
+		<data>
+		jUxtNjW95x/bBtjz6mlWkEid8Ws=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_fa.qm</key>
+		<data>
+		UeSt6KvJ6HgHvki6qANY+NpaC7s=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_fi.qm</key>
+		<data>
+		ufvhtLrOvP/SjfxIN6Wy72EhWO8=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_fr.qm</key>
+		<data>
+		P8xmqZT4uiJFvkGTph86WQ+nLeQ=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_gd.qm</key>
+		<data>
+		JRI2FUgpR3chduBV5KdAQ7L7yqA=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_gl.qm</key>
+		<data>
+		615yBTVc/GvLTfJ+IkB5hCyXspY=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_he.qm</key>
+		<data>
+		+1LsLXAn6rV6GMcjsEjC+tkgkPE=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_help_ar.qm</key>
+		<data>
+		V1G+loF7tq58nanx+6f0LzHPzF0=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_help_bg.qm</key>
+		<data>
+		cla+OQuIoFPAJSSIxEO+Qvby2So=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_help_ca.qm</key>
+		<data>
+		Xi/rn5Hz1xYk0QW/3MzP9jYHVt4=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_help_cs.qm</key>
+		<data>
+		fwYc8MaZ0SWlUx40gMIZZEUvReo=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_help_da.qm</key>
+		<data>
+		x38KFIJiqRZ58ZaJ5HkLdU1F1dU=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_help_de.qm</key>
+		<data>
+		blI6Y8OOppZgmM3RovDtfvIguMw=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_help_en.qm</key>
+		<data>
+		K/AFQALI99hd0IDfMyVTv5s6jiY=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_help_es.qm</key>
+		<data>
+		qRiuFaDfGHx3ib6FmagOJ58DmWQ=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_help_fr.qm</key>
+		<data>
+		48mjB+pHn71bua/OemrK0QnRAls=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_help_gl.qm</key>
+		<data>
+		WJzgmfLB2SWBtc8OF75Jor8AFNQ=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_help_hr.qm</key>
+		<data>
+		9KxH3kxpESyJlULlvLBWxN6qS1g=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_help_hu.qm</key>
+		<data>
+		QjgAUTM35OV2gKVaJvm65rl/vuk=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_help_it.qm</key>
+		<data>
+		ZZNaZ8c/Gfz2Aj+5UDClrK+dohw=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_help_ja.qm</key>
+		<data>
+		m3N+0F+A/l082PWIzOwWuxHdNWA=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_help_ka.qm</key>
+		<data>
+		ntgtBJOS7PtvfYDadneCv9nVX4Q=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_help_ko.qm</key>
+		<data>
+		rqIuSg0hOWczgCx6tzjd0Dc3t9Y=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_help_nl.qm</key>
+		<data>
+		XBilR68q3A4KAhAnMG4X5XekBDY=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_help_nn.qm</key>
+		<data>
+		NQMMNLoLNSxhsFkszNhWkRXX7rw=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_help_pl.qm</key>
+		<data>
+		igm9OJmFQ7dOJnNHjt1U+0u90Gg=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_help_pt_BR.qm</key>
+		<data>
+		0uhWKfHKludebbGwGO/fRSB78sU=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_help_ru.qm</key>
+		<data>
+		Ogw2mHKxEqFXKqF+64FLFosiXZg=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_help_sk.qm</key>
+		<data>
+		4+X0WCzF+v5t9DZE0RSEhhAjwIQ=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_help_sl.qm</key>
+		<data>
+		yU6DJZXsdlNwVTRo+HwC2359E4o=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_help_sv.qm</key>
+		<data>
+		8YC2eB1TB6tJxtxozD5owq5yu10=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_help_tr.qm</key>
+		<data>
+		CmIm35XfyfU7j/FKJAikhu2wsxo=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_help_uk.qm</key>
+		<data>
+		XfOyE9mFo7vbR2s3t3gNfX3xfkE=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_help_zh_CN.qm</key>
+		<data>
+		TtQ/AmgRy0aMnHkOQJjK2FQ1/t0=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_help_zh_TW.qm</key>
+		<data>
+		w/gyqpZOT8tEfdvd1wEicvyr2R0=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_hr.qm</key>
+		<data>
+		jM5pEqiQWu8a/L1rlRue+istxoM=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_hu.qm</key>
+		<data>
+		uGeHNYo3K9DSj/09YSYXLvcsp+Q=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_it.qm</key>
+		<data>
+		HxX7SC2HFKVO8x6hPBN4xcyBn+s=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_ja.qm</key>
+		<data>
+		AKGJqOdNjXpTLGNG6Zd0rQNElBA=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_ka.qm</key>
+		<data>
+		RuPH1lBlSGVQ0s2cO4aK+GzIQpg=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_ko.qm</key>
+		<data>
+		AnsGXCOBcw2OR4DnRey9IdsZNPo=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_lg.qm</key>
+		<data>
+		WZko1eCEhIAYdsPhx101jmQKBhY=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_lt.qm</key>
+		<data>
+		4idmpJYS95FWxVDYPGwjA0XdpDM=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_lv.qm</key>
+		<data>
+		s/U/wIcFOtrd7RFIqEElnaXxjvA=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_nl.qm</key>
+		<data>
+		TbrDNGM1xnD1tLufYerFUkf9yFY=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_nn.qm</key>
+		<data>
+		5FWrnrzNvy59ItO31jY0dL4uz24=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_pl.qm</key>
+		<data>
+		LHIwfv5qOzNptwC7H1IyAtzA3Tg=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_pt_BR.qm</key>
+		<data>
+		h1JF5Na/E0R2PaT826u5lF5jms8=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_pt_PT.qm</key>
+		<data>
+		zBErnJUTvPdJfzQXFotMip92QKk=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_ru.qm</key>
+		<data>
+		lEygrV9Dssn4qHgu7/HCxUaf2dg=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_sk.qm</key>
+		<data>
+		BnnDLjLb71JsO4c7Y8aGLN3HdZ0=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_sl.qm</key>
+		<data>
+		nzyFwRWig+UjDR7q2EyMtzpx+gM=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_sv.qm</key>
+		<data>
+		nUJJ2WEcKui+66oi35hW4FHSzQA=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_tr.qm</key>
+		<data>
+		GNOMeE5IepUdyPQyUALgG0ok3RY=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_uk.qm</key>
+		<data>
+		m+fwODheG3jzS2si4ZrnrROCKmg=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_zh_CN.qm</key>
+		<data>
+		9ETcBWcd3c6+IpD3l2/YMWWCxBs=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qt_zh_TW.qm</key>
+		<data>
+		2dNImYY974KBLyqiBisBNKZmeqA=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_ar.qm</key>
+		<data>
+		If0TGyO90bunu7hvPtXIOHb0Vjg=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_bg.qm</key>
+		<data>
+		ZUQJzfP1UVVZV9Pbz41qDY8DpsU=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_ca.qm</key>
+		<data>
+		vUuLxEqUy1QBErKd+qZKJSgKvNE=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_cs.qm</key>
+		<data>
+		Og53dTnFG7Ze52uOHY3OQ4bLyIY=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_da.qm</key>
+		<data>
+		cLGbKmkU2n1in1d/iYdVNxPNXT8=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_de.qm</key>
+		<data>
+		5yDgtEq6OrhHSOFOMCSeAkqcALE=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_en.qm</key>
+		<data>
+		K/AFQALI99hd0IDfMyVTv5s6jiY=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_es.qm</key>
+		<data>
+		gJ5YDNvy/9oQx3+L6brAgZeMECs=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_fa.qm</key>
+		<data>
+		sK2+lQeQkkJCgG9nFxLFe1hLWPs=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_fi.qm</key>
+		<data>
+		e1MTzaEmu3hjABSZ+2b7G1bCVfw=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_fr.qm</key>
+		<data>
+		Fwg5qTenfFiGFP3zEGPBZd3Ba4Y=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_gd.qm</key>
+		<data>
+		JPf/gJ4vEcV5zTiP6lpMVS/41NA=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_he.qm</key>
+		<data>
+		2znGuqRDqpuyCAQ+9/t+NAPBLZA=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_hr.qm</key>
+		<data>
+		yVpBY4hSHvW9s+5dEenc1M4i670=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_hu.qm</key>
+		<data>
+		VNyxc6LzG0rjcm/DTaR1KTrwahY=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_it.qm</key>
+		<data>
+		mK16iJ2yBZ0webAzX5vxjegfA14=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_ja.qm</key>
+		<data>
+		NYSDN7XwpLM7o5KaTZPdCaL6QXA=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_ka.qm</key>
+		<data>
+		DBt0dSK7Kh4yZym7+RpG4pl6Z0A=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_ko.qm</key>
+		<data>
+		8Q6IJ2Lc0uYAQb3WzFdZj8PfQ0M=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_lg.qm</key>
+		<data>
+		zSFw7FTw+i3cYtJJsNCUDxGq3Oo=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_lv.qm</key>
+		<data>
+		lTjE2LualcDZ3FfHcIqZ3VOjLR8=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_nl.qm</key>
+		<data>
+		XM6JLNftkkOwtXkj7pLHmtYmFTs=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_nn.qm</key>
+		<data>
+		DjK+7TISMF6InzPmYnE6eR+7i44=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_pl.qm</key>
+		<data>
+		bk6xEg321fmhwLFR/z94cxMhnq8=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_pt_BR.qm</key>
+		<data>
+		VKDXKsv3bIYXJuwlYU4PgL8oNYk=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_ru.qm</key>
+		<data>
+		QF9FNhpTfHkjwkDVGw/xxGYhwgM=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_sk.qm</key>
+		<data>
+		AhG0kRtbdMwaRsD8qH079WMqpEo=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_sv.qm</key>
+		<data>
+		J1z+4LlAv5Vd7gyHebPFbv25O3A=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_tr.qm</key>
+		<data>
+		arYUy1NZWsidGPdAVhEnK4v9ITU=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_uk.qm</key>
+		<data>
+		Y6FDJ9DPCUHW1rWL+n6LEDN/VXs=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_zh_CN.qm</key>
+		<data>
+		CYpeRxkl1d4YJTITg85ZF4qChrc=
+		</data>
+		<key>Resources/PySide6/Qt/translations/qtbase_zh_TW.qm</key>
+		<data>
+		YveJ6PoME8X9T+JQV2v0WwfIV4E=
+		</data>
+		<key>Resources/base_library.zip</key>
+		<data>
+		VAwFeZLzoJyzb7zjmIthl1n5SUc=
+		</data>
+		<key>Resources/icon-windowed.icns</key>
+		<data>
+		eEHOuYpZLB0vKGVIWGZOh5rH8+o=
+		</data>
+		<key>Resources/luts/Custom/ZeroClick Teal Orange.cube</key>
+		<data>
+		BeRHrq2PVpJIiLLAzPm7BBKkH2Q=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Agfa/Agfa APX 100.png</key>
+		<data>
+		x+NAogGpvfM/4PbgYzCQ1FJs+vk=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Agfa/Agfa APX 25.png</key>
+		<data>
+		0g+QSqpfTxal4H/MLbD8f2wzEic=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji FP-3000b 1 --.png</key>
+		<data>
+		fVpI6yk5xFofcTSmaniDGjazIsg=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji FP-3000b 2 -.png</key>
+		<data>
+		qBP5SfuT8iJCZB4zj3S2n+h7m9Q=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji FP-3000b 3.png</key>
+		<data>
+		pC5G0WiotGTgM3xWMzF/mHVrxGY=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji FP-3000b 4 +.png</key>
+		<data>
+		7GVDxHEqLRW6R3Hc8d7vi5mo7Rs=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji FP-3000b 5 ++.png</key>
+		<data>
+		Y1K8k3XVxGeC3Qi5KIUDTEEH3KY=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji FP-3000b 6 +++.png</key>
+		<data>
+		KMM48/7gYfx5dHBB6KKuqJuMTOU=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji FP-3000b HC.png</key>
+		<data>
+		MUiIxWvkQQ7kZYoDAe2nMy88Acw=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji FP-3000b Negative 1 --.png</key>
+		<data>
+		8D8gFhs/+8Zxk4LibUnlyz1pXKg=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji FP-3000b Negative 2 -.png</key>
+		<data>
+		f3UmkBqEe6i6SozlkwlzAaOAmqw=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji FP-3000b Negative 3.png</key>
+		<data>
+		YPQfEwVRu19xCA9lPUfk5q6OeMY=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji FP-3000b Negative 4 +.png</key>
+		<data>
+		Hn+9/bcJYG5+xXJ9WhT1nYAEiXM=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji FP-3000b Negative 5 ++.png</key>
+		<data>
+		Ifo5k8lzaK/rzgDVAwh08K4ij94=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji FP-3000b Negative 6 +++.png</key>
+		<data>
+		gb1hM71WjOo7YXySTbGZfgOHzt0=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji FP-3000b Negative Early.png</key>
+		<data>
+		ghvMMbYzVu9v1D6HW4pbH7ZHxXs=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji Neopan 1600 1 -.png</key>
+		<data>
+		ZgWgC3dlnP8VDyZnnGfOXgOw45g=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji Neopan 1600 2.png</key>
+		<data>
+		jqB0RwZpMA11nTlxuYWe4M085cY=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji Neopan 1600 3 +.png</key>
+		<data>
+		/oVKyOj/5CU3s5/9IlU9Om641T0=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji Neopan 1600 4 ++.png</key>
+		<data>
+		3rVFzhO/cODNrwyP6PhxBxtQQ8g=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji Neopan Acros 100.png</key>
+		<data>
+		NCwzYupcua9M36M7u9nrhe3dzk0=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Ilford/Ilford Delta 100.png</key>
+		<data>
+		pp4P92H45SNGcd+IVNsI6veqYzg=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Ilford/Ilford Delta 3200 1 -.png</key>
+		<data>
+		g1sa1G3opasse2BSpWKJ6TdFbUA=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Ilford/Ilford Delta 3200 2.png</key>
+		<data>
+		S1/euZigjkkzzTSiJ+tvWORG9HU=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Ilford/Ilford Delta 3200 3 +.png</key>
+		<data>
+		jfgAkNwCWUstQKfkyCFI+DOY8bY=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Ilford/Ilford Delta 3200 4 ++.png</key>
+		<data>
+		edpoLlafJSxfwibi3Qyb7Qv/o7o=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Ilford/Ilford Delta 400.png</key>
+		<data>
+		fWyB6/VKL58Ne3RtvOEvv5bFSXs=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Ilford/Ilford FP4 Plus 125.png</key>
+		<data>
+		sNhKqrBw4JzqJnzE1zDgzqLL6+g=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Ilford/Ilford HP5 1 -.png</key>
+		<data>
+		pidFXeKCcRL/rkJYo//tsMphVic=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Ilford/Ilford HP5 2.png</key>
+		<data>
+		WtDZBc1+rf249zpD4BpWbA82zVY=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Ilford/Ilford HP5 3 +.png</key>
+		<data>
+		DInGCFy7t/nPr3zMZ5iZH2YZl7g=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Ilford/Ilford HP5 4 ++.png</key>
+		<data>
+		HnnD4em9H4ZDQtlbd0FzGhYQz3Q=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Ilford/Ilford HP5 Plus 400.png</key>
+		<data>
+		b36CcN2RIzGzKI/RlVG8o397Z4o=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Ilford/Ilford HPS 800.png</key>
+		<data>
+		b36CcN2RIzGzKI/RlVG8o397Z4o=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Ilford/Ilford Pan F Plus 50.png</key>
+		<data>
+		KELrlGegUqPzc4x9EJ+mRR7dt/M=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Ilford/Ilford XP2.png</key>
+		<data>
+		G2eeD+LYbIOrGW7C6pX3JRO4hs4=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Kodak/Kodak BW 400 CN.png</key>
+		<data>
+		tPf/eEOHyjG0HSZrt10OuklBjbs=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Kodak/Kodak HIE (HS Infra).png</key>
+		<data>
+		mRBAr45n9/Ukxa4eWNgJD0+Wzh0=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Kodak/Kodak T-Max 100.png</key>
+		<data>
+		58Bx2+yqn6gCWkp2rzQNL4DuAfo=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Kodak/Kodak T-Max 400.png</key>
+		<data>
+		0REGUOP8PSs+TiEyu7Sm1WkFKhk=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Kodak/Kodak TMAX 3200 1 -.png</key>
+		<data>
+		HP/Y8SCU1fBSgE1BS0edqDdRXqk=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Kodak/Kodak TMAX 3200 2.png</key>
+		<data>
+		7QaMz9xBR2eWxD7AMkwQ41mf4/8=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Kodak/Kodak TMAX 3200 3 Alt.png</key>
+		<data>
+		sfyD9c4QrSkmVQUIn/n9sHG9d3A=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Kodak/Kodak TMAX 3200 4 +.png</key>
+		<data>
+		jtj6/125wws9+clGRye2Jz0Kx4o=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Kodak/Kodak TMAX 3200 5 ++.png</key>
+		<data>
+		Fmn8QSqEmOkAiZRMwYQ/W8a1KFk=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Kodak/Kodak TRI-X 400 1 -.png</key>
+		<data>
+		/mHnslOyY5r7ZzC1WBJCJ7tKUBE=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Kodak/Kodak TRI-X 400 2.png</key>
+		<data>
+		YQ2w4B7VRxOW3ogh4ui6/6bUkLI=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Kodak/Kodak TRI-X 400 3 Alt.png</key>
+		<data>
+		LDaRCkQg/ogP84galWjOpJO3Lw0=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Kodak/Kodak TRI-X 400 4 +.png</key>
+		<data>
+		CyzMMg8i235dIPH7aS+E1BOo2Dk=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Kodak/Kodak TRI-X 400 5 ++.png</key>
+		<data>
+		Ty7yFNiowJ5EZKRbzOq1z+mp8oM=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Polaroid/Polaroid 664.png</key>
+		<data>
+		iwh1rgfmp23amb9goDT1Fi5S0Vc=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Polaroid/Polaroid 665 1 --.png</key>
+		<data>
+		fAayRK+f3u2ZApkZV/vzXcm2YUs=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Polaroid/Polaroid 665 2 -.png</key>
+		<data>
+		hh4+HmBbwv4rJ758U5jifZGgkQs=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Polaroid/Polaroid 665 3.png</key>
+		<data>
+		2P3n6yZvgXyppi+tV/ppDK0bI/s=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Polaroid/Polaroid 665 4 +.png</key>
+		<data>
+		7aEQngYwaRjCezZDTsw3T5PNz94=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Polaroid/Polaroid 665 5 ++.png</key>
+		<data>
+		hLbjTJMGIxEehgSA2vyyJK8+o3A=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Polaroid/Polaroid 665 Negative 1 -.png</key>
+		<data>
+		OB3ANqaU1osivK9qSoc3epjGzh0=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Polaroid/Polaroid 665 Negative 2.png</key>
+		<data>
+		2xDy72QEzpcvJtTHLAu1QwgI33Y=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Polaroid/Polaroid 665 Negative 3 +.png</key>
+		<data>
+		px6BRRoiYDxZDOak8jQhkPLssQI=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Polaroid/Polaroid 665 Negative HC.png</key>
+		<data>
+		vvqPxQHdZO9PzBVpiSPxbJz9LTg=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Polaroid/Polaroid 667.png</key>
+		<data>
+		NHoXJjlxr4sTp4+xBpX8QLYgpeM=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Polaroid/Polaroid 672.png</key>
+		<data>
+		JNb0r1jxpN5SjDOhmDoOuclPZK0=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Rollei/Rollei IR 400.png</key>
+		<data>
+		qmBpdF+ASXbSAUfXbiXy5p+IjV4=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Rollei/Rollei Ortho 25.png</key>
+		<data>
+		SFTUeH8AiNHG9H9nPQQ3VOBr9DY=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Rollei/Rollei Retro 100 Tonal.png</key>
+		<data>
+		yw6oxqvnm6SwS6bgbK4thNtlNXc=
+		</data>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Rollei/Rollei Retro 80s.png</key>
+		<data>
+		Z0VQ+3Cz4JVGM9hj99CVb2pAn5M=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Agfa/Agfa Precisa 100.png</key>
+		<data>
+		9+Iextgki1594fZGBC0wXNjT5Ng=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Agfa/Agfa Ultra Color 100.png</key>
+		<data>
+		qvpO8cxUe6JX/B35LuXYaNpmef0=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Agfa/Agfa Vista 200.png</key>
+		<data>
+		2hvmM9rm4IkkFb321t0Q6tgAK8o=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/Anime.png</key>
+		<data>
+		q64nHi/+rLDvoWmiWRP76cSvOC4=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/BleachBypass1.png</key>
+		<data>
+		On2vPIP1+FCuVuUBL0CrODwuM3c=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/BleachBypass2.png</key>
+		<data>
+		KtngjRla2nNgLE5K5vgFeAjFx4A=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/BleachBypass3.png</key>
+		<data>
+		ePL+ey3iMf3m8x45uP7Dri4z5a4=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/BleachBypass4.png</key>
+		<data>
+		pSztJFrTAAKIGSiNcR7cIbiABpM=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/CandleLight.png</key>
+		<data>
+		pn/ufKZwWMzlwWfdgIsJOl9r9Aw=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/ColorNegative.png</key>
+		<data>
+		Ijea3nEPXy8uYC1qRXBHmnchhRA=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/CrispWarm.png</key>
+		<data>
+		xOvBAiDX9Uy5LIHgS4u4BtIKCio=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/CrispWinter.png</key>
+		<data>
+		qyFLSBq6JJ98zKlL3eVRl1GbojY=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/DropBlues.png</key>
+		<data>
+		NHHW4k9lj8JdvKTrB8kAueCLpz0=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/EdgyEmber.png</key>
+		<data>
+		UWtTGVHvtR3GgwsdNP31x+w5KPo=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/FallColors.png</key>
+		<data>
+		bU2a5znjWjnWVseMKO5EEq9Q8uo=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/FoggyNight.png</key>
+		<data>
+		6EYw7+GYafCzWYM2Qwq8hhMgUzw=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/FuturisticBleak1.png</key>
+		<data>
+		Mqh+fXXUpjt0cQLdn3WPHVmfV3o=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/FuturisticBleak2.png</key>
+		<data>
+		QNgWaRnKnsrraA7tXZRAsaPweqQ=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/FuturisticBleak3.png</key>
+		<data>
+		fjRS04pi0DAIE9gMhvJ/WzISD1I=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/FuturisticBleak4.png</key>
+		<data>
+		0TPqLo672TzYf+IKsgmKJBdUr0A=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/HorrorBlue.png</key>
+		<data>
+		VHylM8HekgLuQPIrq38bkhU/3pk=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/LateSunset.png</key>
+		<data>
+		GCvF7YLeKlzkNT6NUmVGKptdTEs=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/Moonlight.png</key>
+		<data>
+		cai1Ka+cLEM3zCpiorv1fcw/xFw=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/NightFromDay.png</key>
+		<data>
+		TPbgY8p63hiBWXf393tkItOvk10=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/RedBlueYellow.png</key>
+		<data>
+		gaEULErEYwjQFYb1vMGTg1VuMxY=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/Smokey.png</key>
+		<data>
+		cuZ4Ky3KQJjj0fWU0LkquJvOMP8=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/SoftWarming.png</key>
+		<data>
+		r13WbBOnqn0n3bCldXMFiRx6trA=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/TealMagentaGold.png</key>
+		<data>
+		J+UZOgcXHUkxR6CbGVdQA8HZyTM=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/TealOrange.png</key>
+		<data>
+		rCTCRg5U9bt1jm7NUlWpF2gcAkA=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/TealOrange1.png</key>
+		<data>
+		kX6U2yu4wj/H4cZRBkPRd2GSiKo=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/TealOrange2.png</key>
+		<data>
+		il4VC/I8w/3CW/7QzraxiOqiA3Y=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/TealOrange3.png</key>
+		<data>
+		1OU01ZOsmSm50MuQTGljV5lD3FY=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/TensionGreen1.png</key>
+		<data>
+		o2aBfEta/a3es+o5S13r0USs2fY=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/TensionGreen2.png</key>
+		<data>
+		hxVA7H1GEWFzUbvtivfgHvNSuaU=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/TensionGreen3.png</key>
+		<data>
+		23T2Xhacxrr3WNnZar55Z0vfL90=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/TensionGreen4.png</key>
+		<data>
+		lpYWlgPQ+HUCruymYV69vTrRk4E=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji 160C 1 -.png</key>
+		<data>
+		7XidKJauNcX7yT/WRidkd7VvZ+4=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji 160C 2.png</key>
+		<data>
+		XqJ+q62iddXR/H3RQj3zZgHpqhM=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji 160C 3 +.png</key>
+		<data>
+		H0+gMSYoAkwSjVs/ykRJjM6O7bQ=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji 160C 4 ++.png</key>
+		<data>
+		q8qNcbpSSN4hzJwkGVC1VrZosZY=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji 400H 1 -.png</key>
+		<data>
+		QxlJsgM1JG/nc+SOYde5nrYEtYU=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji 400H 2.png</key>
+		<data>
+		x58i+HZLwMBDjrn4VxuhLhJohEM=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji 400H 3 +.png</key>
+		<data>
+		zUzbWAzkJ5ekk9S76VQmYijuZ5U=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji 400H 4 ++.png</key>
+		<data>
+		tuaKCw6Lz6CEX9icb46VpwaKPgY=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji 800Z 1 -.png</key>
+		<data>
+		sT/NcC0G2m+mWbZnhSRFPjeKk/w=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji 800Z 2.png</key>
+		<data>
+		ZYozMvwLLl1+DM4LV4lCgUyWZIg=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji 800Z 3 +.png</key>
+		<data>
+		pX6ZUUhRcUT2V1c9XOLJSXtQlo4=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji 800Z 4 ++.png</key>
+		<data>
+		EAjOXcS/Q6MemDMA5YcfyOK6ElM=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Astia 100 Generic.png</key>
+		<data>
+		/ngdJ+uctQvcd963q9J2IixzBpI=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Astia 100F.png</key>
+		<data>
+		Elqc8iQU4tTI22XPQrzvNYnog48=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c 1 --.png</key>
+		<data>
+		k2cTbpYLsD5KhgV3xAy69lA0zDU=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c 2 -.png</key>
+		<data>
+		s0UVsioQEg3eoAfW8szd+QKQ5RE=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c 3.png</key>
+		<data>
+		qkfk7Rz4LrMvZlMeCeo2QWVPAts=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c 4 Alt.png</key>
+		<data>
+		NkM2RxW3MjPHXVy489RaETo4Lnc=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c 5 +.png</key>
+		<data>
+		aF9XDkWgmmAMbnZqJTbsv+DV5lc=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c 6 ++.png</key>
+		<data>
+		UqrVpGmo6ds98Zj8cl6yTC47EFo=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c 7 ++ Alt.png</key>
+		<data>
+		OZUXfHliVNiORB7kDesfJEfWlqI=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c 8 +++.png</key>
+		<data>
+		QRBWc/uuY8BEqxFiRUoTOVR5Mic=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c Cool 1 --.png</key>
+		<data>
+		/GLMi1mhvzEjDkUqh5uUlOmRYIw=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c Cool 2 -.png</key>
+		<data>
+		8gbkqoz8l9Jc/W4OAsvgZt4W8+4=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c Cool 3.png</key>
+		<data>
+		FdAyZMImBzsiS3lnJZl6UzOO0mQ=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c Cool 4 +.png</key>
+		<data>
+		0Jm4/grc4wl2PH4YYE1WvB81WDA=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c Cool 5 ++.png</key>
+		<data>
+		WVLTdb/BsRkQqkVRm0Ph/km+jcE=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c Negative 1 --.png</key>
+		<data>
+		DHm+SD89HSlB6QhN3Y+I4B8i5nc=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c Negative 2 -.png</key>
+		<data>
+		QuuhfhRBD194PzI6iCbJz7dWVAg=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c Negative 3.png</key>
+		<data>
+		cIyFXeO1GWws0ZpItzwwM4BEXkg=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c Negative 4 +.png</key>
+		<data>
+		K6xTVlLjNJcSCtRXHh+NnKJ2oJY=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c Negative 5 ++.png</key>
+		<data>
+		HE2Pi55nhlcCAuh3OwnoofpE/Os=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c Negative 6 ++ Alt.png</key>
+		<data>
+		eEUayYrW57RqKl5HsCSXZjj3hUY=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c Negative 7 +++.png</key>
+		<data>
+		wvua++C1rHrkrzCSRSPWLs0NQLs=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Provia 100 Generic.png</key>
+		<data>
+		QCHWiXxccPl9D9M48ybrGcH1A10=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Provia 100F.png</key>
+		<data>
+		nUTSw1k6ReVwz5nFWbgPsLmluRc=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Provia 400F.png</key>
+		<data>
+		uieSxu367uAQQlNP4UVjS3af44c=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Provia 400X.png</key>
+		<data>
+		4jotEagTUGeuLif1DRC+TE6tPWs=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Sensia 100.png</key>
+		<data>
+		cayepBru/Um35HkeZfHKcVQDbuM=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 100 1 -.png</key>
+		<data>
+		0wYSkEFfKoMoCXMv1b1I9AbcNAE=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 100 2.png</key>
+		<data>
+		E0Nr6Dwr+m0PRZctYywQiHH66jQ=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 100 3 +.png</key>
+		<data>
+		jB8KyAQgAutK1XlRM0Jn9gByzOY=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 100 4 ++.png</key>
+		<data>
+		f+m9lSujZaJgn1pcxIRe11mYpOU=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 1600 1 -.png</key>
+		<data>
+		GpL6hY6uDVwmZxGD4QzqOJ3Vv0I=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 1600 2.png</key>
+		<data>
+		P4GqBFtZOVu1Kqj11VkL8FYozpM=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 1600 3 +.png</key>
+		<data>
+		r3KyaLFm8yP4pm46odmeeusXwo0=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 1600 4 ++.png</key>
+		<data>
+		4CMG8jc90S6gMnaKXsrc51mdhF4=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 200 XPRO.png</key>
+		<data>
+		DrSsa9hU+jx5BZ7IEIjelo7Zxow=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 200.png</key>
+		<data>
+		EYLxXecwffJbZZe2UoNMaTq+Cso=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 400 1 -.png</key>
+		<data>
+		L7BOaHuaNIvzcdb1NPQ6hY+77Go=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 400 2.png</key>
+		<data>
+		/gyp7TUdGrEIGeV7oAvVcz3T6kM=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 400 3 +.png</key>
+		<data>
+		kqZ/H1GKzpayv/5ZDrG6S5EMYlM=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 400 4 ++.png</key>
+		<data>
+		I03d0W6CWTG4zdeoR/5ZLIYdE7E=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 800 1 -.png</key>
+		<data>
+		Lhk4VOH/ScV3L9nu927fJI0mmME=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 800 2.png</key>
+		<data>
+		kaO0GCHxWyDWp+lRduqC4wm+fxg=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 800 3 +.png</key>
+		<data>
+		vVWmF1R8LuckEC7/DJSu8DWpoOc=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 800 4 ++.png</key>
+		<data>
+		lU81RPDnTVgTAixSCNcn5xwjunk=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia HG 1600.png</key>
+		<data>
+		KHkqXdOadG41broA96DNOR5DxQQ=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia Reala 100.png</key>
+		<data>
+		077KRb8RWK+nGJqJNCgL/SSSPFo=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia X-Tra 800.png</key>
+		<data>
+		KpfDPgBRWo0+ATo+iPPu74aoAlg=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Velvia 100 Generic.png</key>
+		<data>
+		+56YdUrc3PR16IANByMcK6Yzc7o=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Velvia 50.png</key>
+		<data>
+		DLiO/eOXBCrXdva7JmCHhFcDhqs=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak E-100 GX Ektachrome 100.png</key>
+		<data>
+		7VKXRiwgPPieFtLUCGTnbC6M+dE=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Ektachrome 100 VS Generic.png</key>
+		<data>
+		hh0dpqR1iUofPVT94oou+j0YmbQ=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Ektachrome 100 VS.png</key>
+		<data>
+		uj1qyfmqoPFXuBpdb7ZUem/WMEw=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Ektar 100.png</key>
+		<data>
+		9KX2MNmkKoOwpGwv0ofo85/AlNI=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Elite 100 XPRO.png</key>
+		<data>
+		3oKVj+OuwCSVvT78MCaKiKWwVg4=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Elite Chrome 200.png</key>
+		<data>
+		3xIGb1ph3dWYI8GcfkLycSghkyU=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Elite Chrome 400.png</key>
+		<data>
+		YYtRDaTkEH1nyFpJXNYCI6+gJsg=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Elite Color 200.png</key>
+		<data>
+		ZjDbVcOXRYALT2iaec25S8gV/Gg=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Elite Color 400.png</key>
+		<data>
+		otq1m7b6/Gp/fazSnt34+ZbY1z8=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Elite ExtraColor 100.png</key>
+		<data>
+		4jibvkySMCXvM9Vzp0SZaDteUI0=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Kodachrome 200.png</key>
+		<data>
+		u9zloKTaPxuKHDNwSCJrE1g+wrE=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Kodachrome 25.png</key>
+		<data>
+		QfD8WGtIhWvCeY8ZdFuCy14xTGM=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Kodachrome 64 Generic.png</key>
+		<data>
+		JaHsGARJ5tFoBYqZvZRqMmoibSw=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Kodachrome 64.png</key>
+		<data>
+		c5y/Qx4zKXldEcVbh6m0QuK7Fhs=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 160 1 -.png</key>
+		<data>
+		05MzEumtDIOnEUvn6JmLNWDprnM=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 160 2.png</key>
+		<data>
+		G1qrGGebOlQ4+bhBTe3c7P+DKoQ=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 160 3 +.png</key>
+		<data>
+		pu1jZt19gB29wRkbjS9LMtSpUOQ=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 160 4 ++.png</key>
+		<data>
+		eITR4YmvaSeyrJmnbEE0B3AGjcs=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 160 NC 1 -.png</key>
+		<data>
+		RuE6gYDmvNV8UYbMgYhZiNqJ9B8=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 160 NC 2.png</key>
+		<data>
+		7uoOzpUIDKITFkhr0x5R9oGhk1U=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 160 NC 3 +.png</key>
+		<data>
+		180HQB562D40t8QA5skAYiDxWow=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 160 NC 4 ++.png</key>
+		<data>
+		qMxRfo5xviTwalPznbfsUKiPreA=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 160 VC 1 -.png</key>
+		<data>
+		LF266dA7ysE+Rybh7WkKJJ4DgxA=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 160 VC 2.png</key>
+		<data>
+		IF1vhNFnM/VmaUXmpXvhCFIU05Y=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 160 VC 3 +.png</key>
+		<data>
+		yxp+HGN9GO3lPpNKo3J1n85oTQ4=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 160 VC 4 ++.png</key>
+		<data>
+		X1jDm9Xl3VHoe6Sx5zYcCXT1z9s=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 1 -.png</key>
+		<data>
+		tfNyrV2GZG81dL9ZoB+a0NnBRh4=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 2.png</key>
+		<data>
+		tK99T9XLgrUaeq6TG8AOm0EqmQ0=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 3 +.png</key>
+		<data>
+		g9zzeuE+61I3Zgy2DPEh5YVNQdo=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 4 ++.png</key>
+		<data>
+		1D0Y2jJiT8c5hkj7LGQNNwNA9lA=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 NC 1 -.png</key>
+		<data>
+		wMCcouqcXP9jS1VHrqFdiioZj2s=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 NC 2.png</key>
+		<data>
+		qmYyX3VRrsX1s7wwfKrbE9qLY64=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 NC 3 +.png</key>
+		<data>
+		180HQB562D40t8QA5skAYiDxWow=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 NC 4 ++.png</key>
+		<data>
+		Rq4SCXV+o0MNsm707oXmA9URNr8=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 UC 1 -.png</key>
+		<data>
+		tvAbKCjdUhvVicdVuHI2R+W40KQ=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 UC 2.png</key>
+		<data>
+		X2JqnE0KtX1pnnW++xudagQm1lA=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 UC 3 +.png</key>
+		<data>
+		cD6y7bAmwQINJHWyXXzj2zGYh+w=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 UC 4 ++.png</key>
+		<data>
+		or3shwQi7Fi+/biRAP7O2lkhG3U=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 VC 1 -.png</key>
+		<data>
+		5c+oWOB7s0PmY93LC0UP7xQ2MAU=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 VC 2.png</key>
+		<data>
+		DvzuY++rCXKcGnY3fcWNIThpFF8=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 VC 3 +.png</key>
+		<data>
+		5yILPAcOMC2SSI+amaGR7v/LCLQ=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 VC 4 ++.png</key>
+		<data>
+		h9fVL7S1fUf9JEe0F+f3dH5irpc=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 800 1 -.png</key>
+		<data>
+		rwmP4WJag98LXp1+7cxs5kXf1lk=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 800 2.png</key>
+		<data>
+		sGwfzlYPP/ffvN+SWC6k28JeBNo=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 800 3 +.png</key>
+		<data>
+		E9QnYtm5i2JTBGkvS+zsrqG8tY4=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 800 4 ++.png</key>
+		<data>
+		xr5oyd5ELyUX3/Q7FmIMiTeUhso=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 800 HC.png</key>
+		<data>
+		YOUYTyGrhEl8RsIHhWUFTki7X+k=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Lomography/Lomography Redscale 100.png</key>
+		<data>
+		XtZWDeD45kmob2FpUUJxvMdGHR8=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Lomography/Lomography X-Pro Slide 200.png</key>
+		<data>
+		6wy5mO3FZ+loGkf1JKasyqIER/s=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 669 1 --.png</key>
+		<data>
+		3JFahDcgMzo+nhPEi8IkMnecOJc=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 669 2 -.png</key>
+		<data>
+		GY4Hgbh+DnGWxuXK9T0OMVbOhC8=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 669 3.png</key>
+		<data>
+		SqdqtxOKmKuO1e2dC8p4Ey2t4pQ=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 669 4 +.png</key>
+		<data>
+		HheDEPHzVPR3bibgNT8HQV8nwdU=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 669 5 ++.png</key>
+		<data>
+		3RPYoxbAyZglLJ5iogLVih3OjwY=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 669 6 +++.png</key>
+		<data>
+		4SuvuygjdSr+oLRv5MX8oGmTKko=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 669 Cold 1 --.png</key>
+		<data>
+		NeR4W8WoAVUwDdW/fjFg944SC3E=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 669 Cold 2 -.png</key>
+		<data>
+		LIB3NcLmPPfFpVf3xydShjz4Ijc=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 669 Cold 3.png</key>
+		<data>
+		FOX6ZLk5veKoYwFLBmw8tYxg/F4=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 669 Cold 4 +.png</key>
+		<data>
+		gev7+tc4pCsvlB5fIaBo9g19yiY=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 690 1 --.png</key>
+		<data>
+		Gp/TGiiySq9lgVbx3DfejFy+s74=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 690 2 -.png</key>
+		<data>
+		pN/Y71ylHIAjVGcGBF7kg4BUnH0=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 690 3.png</key>
+		<data>
+		VRJ0GAGonCXvcSLI4VtAKNXvKKI=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 690 4 +.png</key>
+		<data>
+		v29im6BpVcnTXgKZIy2rB6T1wg0=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 690 5 ++.png</key>
+		<data>
+		xwHjuqZztdtRwu+aloe5ydzCSoE=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 690 Cold 1 --.png</key>
+		<data>
+		QYpZQY97RJXGDo4N/Q+82RQU4Xw=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 690 Cold 2 -.png</key>
+		<data>
+		NcxgZxz4SI60JRd61DQ8XblU6Vs=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 690 Cold 3.png</key>
+		<data>
+		xiRWETLiZuR6zj3MPp8WZQO+zpE=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 690 Cold 4 +.png</key>
+		<data>
+		Wti5PM6bUdK28z1u18uGY1QZhcY=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 690 Cold 5 ++.png</key>
+		<data>
+		q5X/6c2q70yUXoQqY1pQ7fT08fA=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 690 Warm 1 --.png</key>
+		<data>
+		zKs4i3SPM1kBD6bB/JU3MYw+6C8=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 690 Warm 2 -.png</key>
+		<data>
+		FygSBgG1V/+YhiuRQGKDh8Dmvrc=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 690 Warm 3.png</key>
+		<data>
+		YB0ab9msZYmzUcXWs/rh2l3/SBQ=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 690 Warm 4 +.png</key>
+		<data>
+		qh1ItO+GEzKTkMVqJiCE2cMyA64=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 690 Warm 5 ++.png</key>
+		<data>
+		RV07tndWFZ9h+hv6h1ulLLjoeCk=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-100UV+ Cold 1 --.png</key>
+		<data>
+		SuNDJMsSDWA3oWflSuPmYdX5Fnw=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-100UV+ Cold 2 -.png</key>
+		<data>
+		hTUpaTlAAov7J0rEIFp5a+m0iXk=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-100UV+ Cold 3.png</key>
+		<data>
+		sk+Naiw8tehymI31NFt/EzUX7PI=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-100UV+ Cold 4 +.png</key>
+		<data>
+		dq7bci2JF4aNWSXdiZqNI30R2Z4=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-100UV+ Cold 5 ++.png</key>
+		<data>
+		EtzISG8v49uMqxtEy1Fq1T/S/NI=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-100UV+ Cold 6 +++.png</key>
+		<data>
+		sbilFmMLLv1TSIkxtixevgrJP6k=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-100UV+ Warm 1 --.png</key>
+		<data>
+		Aid7dc+tgWE4UGIDTFQZgLlMMPY=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-100UV+ Warm 2 -.png</key>
+		<data>
+		rc1gA/GcyDug00lGZfShy91n1AU=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-100UV+ Warm 3.png</key>
+		<data>
+		MT82Bon+yfO39D+hXt31P24/bLw=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-100UV+ Warm 4 +.png</key>
+		<data>
+		fGjO6Q51gqpLtBzQuKZ7zoQ4OG0=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-100UV+ Warm 5 ++.png</key>
+		<data>
+		okDS1PXj3MnMwA44Jjcxn9PtPUQ=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-100UV+ Warm 6 +++.png</key>
+		<data>
+		V2aUBSDI+hUzY2RZHZo7nneuNwI=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 1 --.png</key>
+		<data>
+		b/fR4+yIRYroBOv+9budiNFC0wY=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 2 -.png</key>
+		<data>
+		N4NIEbWnK21WxFxq/sAvpUKDNfI=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 3.png</key>
+		<data>
+		wjIqV4dCVC2U+zWSuUE2rkMywy0=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 4 +.png</key>
+		<data>
+		d9iq9ihEW3j8IGcM+2U/p2BDa3U=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 5 ++.png</key>
+		<data>
+		ObNTn8rY2dALS1yHPx1dLNPJeTY=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 Cold 1 --.png</key>
+		<data>
+		fvYTKM3VJrOCjLAngkoVUkN0s94=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 Cold 2 -.png</key>
+		<data>
+		o3LW1nP76ofPTOF1ICa3js85sZk=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 Cold 3.png</key>
+		<data>
+		yTmmvkNQBycLgmSUjv3iA5QRsPQ=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 Cold 4 +.png</key>
+		<data>
+		Fo3KMzkEjI+r+Umq/x2shSobKhk=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 Cold 5 ++.png</key>
+		<data>
+		zFJu7RUEfmuxJcH1kl9mlCmGBwM=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 Cold 6 ++ Alt.png</key>
+		<data>
+		worz1tvVRBilXqXrz67Dhg3vToE=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 Warm 1 --.png</key>
+		<data>
+		v7qbEtIT2rAlsvDtUm6LgKbqOqA=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 Warm 2 -.png</key>
+		<data>
+		AkVDZKCMDHCPxMEOJ+eeX+pQTVs=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 Warm 3.png</key>
+		<data>
+		EckgTSZdnjp2FYGwdwGxeBpp+NI=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 Warm 4 +.png</key>
+		<data>
+		P8urg8APNgfGqn2i81yyG4j9fxM=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 Warm 5 ++.png</key>
+		<data>
+		7Rc7t8CMRUw3vzGwUMRqdkFhAjA=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 1 --.png</key>
+		<data>
+		TQ0crtfYzhsN74UMsYDY6dnmOeE=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 2 -.png</key>
+		<data>
+		iKHRmv1DhpTIuMqPmDQ9dINBe/A=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 3.png</key>
+		<data>
+		xSEN2iQ0z5QhDkGkbf2N1/6M7nY=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 4 +.png</key>
+		<data>
+		u8newOnIXJQpgUSVQJvBpaiv8Ys=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 5 ++.png</key>
+		<data>
+		N3n4VOFwo36kbVg2Ep/ysIYaQgI=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 6 +++.png</key>
+		<data>
+		ow38KhgKnPnMibhxwKNYeIXqiDY=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 Cold 1 --.png</key>
+		<data>
+		5/3GSB3WcHQ6hAZ/XrNAQBWv5O0=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 Cold 2 -.png</key>
+		<data>
+		Eutok0XpuNl/x84l/2ahDsPfmCE=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 Cold 3.png</key>
+		<data>
+		JDKBSLeqw3BXEcviEdbjD7zfslY=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 Cold 4 +.png</key>
+		<data>
+		QjHr3vHTwueuReHDY0YozVCRfqY=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 Cold 5 ++.png</key>
+		<data>
+		qkBucHA2fn1HoLXs9Fw/t360vWY=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 Warm 1 --.png</key>
+		<data>
+		9S94Cg8mIF6qGlcOcDt9kLBgzoM=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 Warm 2 -.png</key>
+		<data>
+		bxgd+meikaMyml/xkVPP9WWG+Lk=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 Warm 3.png</key>
+		<data>
+		urjH8CQly3ULM7TT+c8szWQEW28=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 Warm 4 +.png</key>
+		<data>
+		BpBhH1ZnexkV4E0KwwpQ99CZI0Q=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 Warm 5 ++.png</key>
+		<data>
+		gS4OEjBSHuIqK/jYKH5G5kkMCxo=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid Polachrome.png</key>
+		<data>
+		WcoH8xwFFPknrwk3VVOOfPNLQKI=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid Time Zero (Expired) 1 ---.png</key>
+		<data>
+		oE05wh22V9SA4pRK40ZOVHmsmeA=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid Time Zero (Expired) 2 --.png</key>
+		<data>
+		A5TMjnWEXF9bMfOy+0REaE7vNOA=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid Time Zero (Expired) 3 -.png</key>
+		<data>
+		jTAK6fHRJtiSkLbmme1N2W2GGuM=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid Time Zero (Expired) 4.png</key>
+		<data>
+		Gt8QevkjOHMNyvYrlNVZ/gACNjE=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid Time Zero (Expired) 5 +.png</key>
+		<data>
+		FoJ2b5Y1w2S6d/Oa4wHcP5TeMcU=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid Time Zero (Expired) 6 ++.png</key>
+		<data>
+		N+EIxXvaNUOhGN6tEp1RZPBwGaE=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid Time Zero (Expired) Cold 1 ---.png</key>
+		<data>
+		eukzMciTc32paTnYA5PBkWii0zg=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid Time Zero (Expired) Cold 2 --.png</key>
+		<data>
+		qCwl+uwXd3g26iPddaC+Owf/TIc=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid Time Zero (Expired) Cold 3 -.png</key>
+		<data>
+		PvdpbSfUibhGdy+dwZeI4qcICw8=
+		</data>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid Time Zero (Expired) Cold 4.png</key>
+		<data>
+		y4OiER/gTbRopYhgn7h7uIANeuM=
+		</data>
+		<key>Resources/luts/HaldCLUT/Hald_CLUT_Identity_12.tif</key>
+		<data>
+		AHJLlStcf7mFjqY0M0sZpxtExxM=
+		</data>
+		<key>Resources/luts/HaldCLUT/Negative.png</key>
+		<data>
+		gkO44P3XWCyOtri2Yh6XW791fMk=
+		</data>
+		<key>Resources/luts/HaldCLUT/README.txt</key>
+		<data>
+		d61kXT44Anys9GqRQeLEbzkR1+U=
+		</data>
+		<key>Resources/presets/adrenalina_jpg.xmp</key>
+		<data>
+		NI1uPmHfS0xRoBB8YBU3c6NW0R8=
+		</data>
+		<key>Resources/presets/adrenalina_raw.xmp</key>
+		<data>
+		rzLeDEIDUWBYSCqEunEUnY4Mkv4=
+		</data>
+		<key>Resources/presets/bn_jpg.xmp</key>
+		<data>
+		uMKOyqZPd4Ex3xHuHArppg2Yca0=
+		</data>
+		<key>Resources/presets/bn_raw.xmp</key>
+		<data>
+		QHW4Sm3Ymz5jKJPlsyVLuy5gc5E=
+		</data>
+		<key>Resources/presets/dorado_jpg.xmp</key>
+		<data>
+		LELtnbjkA7EAU3gxQTnMoUFTInE=
+		</data>
+		<key>Resources/presets/dorado_raw.xmp</key>
+		<data>
+		Z2fsQBHInibL+jSbmZtNMowe4KA=
+		</data>
+		<key>Resources/presets/natural_jpg.xmp</key>
+		<data>
+		vl5uTCRs+wn9Bls5PjY+dmnpytE=
+		</data>
+		<key>Resources/presets/natural_raw.xmp</key>
+		<data>
+		XNWpFFxJFUzEZFAO6qsu/nbxjQQ=
+		</data>
+		<key>Resources/presets/oceano_jpg.xmp</key>
+		<data>
+		AdC0DmUOfT7zrkqdh+f5sGEy3OM=
+		</data>
+		<key>Resources/presets/oceano_raw.xmp</key>
+		<data>
+		U/SBZacmHf4QK08TBDdA5W4wXAo=
+		</data>
+		<key>Resources/presets/peliculas/fuji-provia-100f_jpg.xmp</key>
+		<data>
+		nIGIPPHImblOGp/DaUIEJOkAI7o=
+		</data>
+		<key>Resources/presets/peliculas/fuji-provia-100f_raw.xmp</key>
+		<data>
+		pvwtflNwrHRC99qO0E/yYtdvd/U=
+		</data>
+		<key>Resources/presets/peliculas/fuji-superia-200-xpro_jpg.xmp</key>
+		<data>
+		WXnf6x+dbumz075VxLNx0fu9hhM=
+		</data>
+		<key>Resources/presets/peliculas/fuji-superia-200-xpro_raw.xmp</key>
+		<data>
+		qE1a9dkL/HUgvI3831NQApGovTo=
+		</data>
+		<key>Resources/presets/peliculas/fuji-velvia-50_jpg.xmp</key>
+		<data>
+		tnAz4llLsXmwlv/eWHEt3fDjUVs=
+		</data>
+		<key>Resources/presets/peliculas/fuji-velvia-50_raw.xmp</key>
+		<data>
+		XbcAY/oOydaC9ediytnFPPiLqBk=
+		</data>
+		<key>Resources/presets/peliculas/ilford-hp5-2_jpg.xmp</key>
+		<data>
+		jz1b6K6MvCqwXpD++gtJDHhlPBs=
+		</data>
+		<key>Resources/presets/peliculas/ilford-hp5-2_raw.xmp</key>
+		<data>
+		StLiqP1vJy7uj9PC6I9GSq+/DlQ=
+		</data>
+		<key>Resources/presets/peliculas/kodak-ektachrome-100-vs_jpg.xmp</key>
+		<data>
+		LF6LNREdKxrYFJU03VuCwG+N660=
+		</data>
+		<key>Resources/presets/peliculas/kodak-ektachrome-100-vs_raw.xmp</key>
+		<data>
+		EtgJz7XxpZLR0dHExoaClUxR3t8=
+		</data>
+		<key>Resources/presets/peliculas/kodak-ektar-100_jpg.xmp</key>
+		<data>
+		g0qEgFSJ++uxQ16uHOk3JIuFenE=
+		</data>
+		<key>Resources/presets/peliculas/kodak-ektar-100_raw.xmp</key>
+		<data>
+		FZGHFuSbo+6z0m3pqRT3WQ1P8Ao=
+		</data>
+		<key>Resources/presets/peliculas/kodak-kodachrome-64_jpg.xmp</key>
+		<data>
+		NwfULK2SUc/EHy8JLtADeYL9bpU=
+		</data>
+		<key>Resources/presets/peliculas/kodak-kodachrome-64_raw.xmp</key>
+		<data>
+		ZkzUrkE6R9E+monBrjWlN7tLbNM=
+		</data>
+		<key>Resources/presets/peliculas/kodak-portra-400-uc-2_jpg.xmp</key>
+		<data>
+		KLQFX4eD8GTgMHISS5up5v1hNSA=
+		</data>
+		<key>Resources/presets/peliculas/kodak-portra-400-uc-2_raw.xmp</key>
+		<data>
+		2t/caoP5nd8ryH7PCqSu5CAp7Ok=
+		</data>
+		<key>Resources/presets/peliculas/kodak-tri-x-400-2_jpg.xmp</key>
+		<data>
+		h4XpjQhr87Ue6opv1TF84PJ6hW8=
+		</data>
+		<key>Resources/presets/peliculas/kodak-tri-x-400-2_raw.xmp</key>
+		<data>
+		k7Ha3ZK05PGxu9XAoNuRzuw2RuM=
+		</data>
+		<key>Resources/presets/peliculas/lomography-x-pro-slide-200_jpg.xmp</key>
+		<data>
+		CRGyzV1MLP0hTENL5qIISSVrjFs=
+		</data>
+		<key>Resources/presets/peliculas/lomography-x-pro-slide-200_raw.xmp</key>
+		<data>
+		h4eKhOBqEb6MQcpPNPQPWFeP6XA=
+		</data>
+		<key>Resources/presets/peliculas/zeroclick-teal-orange_jpg.xmp</key>
+		<data>
+		Rhv1HnaYALwp07oIyUnMCUbhTrI=
+		</data>
+		<key>Resources/presets/peliculas/zeroclick-teal-orange_raw.xmp</key>
+		<data>
+		MB1EvK1f5oTvNiKti7TvOCKpx58=
+		</data>
+		<key>Resources/presets/profundo_jpg.xmp</key>
+		<data>
+		wkDIMQnwRekn/heJk7xmhHfofPE=
+		</data>
+		<key>Resources/presets/profundo_raw.xmp</key>
+		<data>
+		PjKw8/s66xAsKoS4nIsVs6nYbD0=
+		</data>
+		<key>Resources/presets/tormenta_jpg.xmp</key>
+		<data>
+		loUdt3MsWW2LZHUMKCEFHYOcDuE=
+		</data>
+		<key>Resources/presets/tormenta_raw.xmp</key>
+		<data>
+		/MqtiLyJsb4ibr5pu1hJeq51Tbk=
+		</data>
+		<key>Resources/presets/tropical_jpg.xmp</key>
+		<data>
+		QS7JOMfua3+7cd6FQNwd84unGv8=
+		</data>
+		<key>Resources/presets/tropical_raw.xmp</key>
+		<data>
+		coKhJclw2qaNPOqdT+PkXQx6beI=
+		</data>
+	</dict>
+	<key>files2</key>
+	<dict>
+		<key>Frameworks/PySide6/Qt/lib/QtCore.framework</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			m/67jmiZCay82JTxaxD05UzUcdI=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"9bfebb8e689909acbcd894f16b10f4e54cd471d2"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/lib/QtDBus.framework</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			AnbMTw09ppN9g3F1QA1RuZjEFaU=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"0276cc4f0d3da6937d837175400d51b998c415a5"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/lib/QtGui.framework</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			Cq4wktF55/SWMzyLosAZHdfywPM=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"0aae3092d179e7f496333c8ba2c0191dd7f2c0f3"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/lib/QtNetwork.framework</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			M7AEbSfoabk2zDQRZ+HdxXk1sps=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"33b0046d27e869b936cc341167e1ddc57935b29b"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/lib/QtOpenGL.framework</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			DYrR3AH6/1pB30Lpba/qKyxkHwg=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"0d8ad1dc01faff5a41df42e96dafea2b2c641f08"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/lib/QtPdf.framework</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			WDw7up7Ygt8GD+zx9NkavS8LgW4=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"583c3bba9ed882df060fecf1f4d91abd2f0b816e"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/lib/QtQml.framework</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			2PS6Vz0wyL5988YaZc9nVGBXUgc=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"d8f4ba573d30c8be7df3c61a65cf675460575207"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/lib/QtQmlMeta.framework</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			eIUd3xz7y9YB8LdJZiFOuobtwRY=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"78851ddf1cfbcbd601f0b74966214eba86edc116"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/lib/QtQmlModels.framework</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			p8fHRuhLRlysHft+DjAv26SZ6Gg=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"a7c7c746e84b465cac1dfb7e0e302fdba499e868"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/lib/QtQmlWorkerScript.framework</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			g//wDzFjMnNP+ttqIC1GtDDxXlc=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"83fff00f316332734ffadb6a202d46b430f15e57"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/lib/QtQuick.framework</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			6xQF73ivt3UTsb69HdA5lFwhUCk=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"eb1405ef78afb77513b1bebd1dd039945c215029"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/lib/QtSvg.framework</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			rN21kzlJCCId+6qJdu/gpOn4p8g=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"acddb593394908221dfbaa8976efe0a4e9f8a7c8"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/lib/QtVirtualKeyboard.framework</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			iGuglBZVMYjV0kiDdzSrTHCeGdY=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"886ba09416553188d5d248837734ab4c709e19d6"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/lib/QtVirtualKeyboardQml.framework</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			TYFrNUYruisFaxrzvnEzAIbmWOU=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"4d816b35462bba2b056b1af3be71330086e658e5"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/lib/QtWidgets.framework</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			YqXvlgZ/hPiMYNWJyorwBLDFeiM=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"62a5ef96067f84f88c60d589ca8af004b0c57a23"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/plugins/generic/libqtuiotouchplugin.dylib</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			+oPQCWGB4CWh3eeKB3ePpI5r+RM=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"fa83d0096181e025a1dde78a07778fa48e6bf913"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/plugins/iconengines/libqsvgicon.dylib</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			/zY5CnjAdVm6LWDg38qnzFmL4G0=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"ff36390a78c07559ba2d60e0dfcaa7cc598be06d"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/plugins/imageformats/libqgif.dylib</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			IjzlNwG/9d1EH5Tx4C06T3AE/BI=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"223ce53701bff5dd441f94f1e02d3a4f7004fc12"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/plugins/imageformats/libqicns.dylib</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			GyRkpOIPE3cX9IjejuRhqVrvH+E=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"1b2464a4e20f137717f488de8ee461a95aef1fe1"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/plugins/imageformats/libqico.dylib</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			CN18KAFARW8JF9FqSq4PSLtVc/k=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"08dd7c280140456f0917d16a4aae0f48bb5573f9"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/plugins/imageformats/libqjpeg.dylib</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			ACR7tbG8LslO6DLLlFJzBem+5mU=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"00247bb5b1bc2ec94ee832cb94527305e9bee665"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/plugins/imageformats/libqmacheif.dylib</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			2QR6H1j9FAUkn4nq3Rc0SRDTp80=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"d9047a1f58fd1405249f89eadd17344910d3a7cd"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/plugins/imageformats/libqmacjp2.dylib</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			7XeeB89tehXAcP6LGQVRn12azHk=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"ed779e07cf6d7a15c070fe8b1905519f5d9acc79"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/plugins/imageformats/libqpdf.dylib</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			QiadsCXYKSRyq7g3uspx7qoIluE=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"42269db025d8292472abb837baca71eeaa0896e1"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/plugins/imageformats/libqsvg.dylib</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			hAN2KDu09Gn+h+lqMEzPsVE2yf0=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"840376283bb4f469fe87e96a304ccfb15136c9fd"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/plugins/imageformats/libqtga.dylib</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			A8drh4V0jpfE6Rd69voNt53pWY0=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"03c76b8785748e97c4e9177af6fa0db79de9598d"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/plugins/imageformats/libqtiff.dylib</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			Jy3ITBulAxWN6g16Umkb12NOcVs=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"272dc84c1ba503158dea0d7a52691bd7634e715b"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/plugins/imageformats/libqwbmp.dylib</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			0bZMT0vI8IJs2CnGkg8a1yyb6iA=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"d1b64c4f4bc8f0826cd829c6920f1ad72c9bea20"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/plugins/imageformats/libqwebp.dylib</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			emRPza2m7WzGgoJmgrcnxlivSf8=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"7a644fcdada6ed6cc682826682b727c658af49ff"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/plugins/networkinformation/libqapplenetworkinformation.dylib</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			j2YMF1JnY3u3o4zG5Gh0/cGMbyE=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"8f660c175267637bb7a38cc6e46874fdc18c6f21"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/plugins/platforminputcontexts/libqtvirtualkeyboardplugin.dylib</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			sy3GXXTINcLVL5WoGhgZFHsSn/Q=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"b32dc65d74c835c2d52f95a81a1819147b129ff4"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/plugins/platforms/libqcocoa.dylib</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			knOdCrWJ6Nh0b3slR6cuLkOHZE4=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"92739d0ab589e8d8746f7b2547a72e2e4387644e"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/plugins/platforms/libqminimal.dylib</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			sTJWrSKF3G2cJrGpoEL0M0+qfUc=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"b13256ad2285dc6d9c26b1a9a042f4334faa7d47"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/plugins/platforms/libqoffscreen.dylib</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			HFgrt5T2i1hZsIpYLD5xiXSFqpM=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"1c582bb794f68b5859b08a582c3e71897485aa93"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/plugins/styles/libqmacstyle.dylib</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			CvevN307bQ5WV7+D5uqXKPC3WDs=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"0af7af377d3b6d0e5657bf83e6ea9728f0b7583b"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/plugins/tls/libqcertonlybackend.dylib</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			Dw7FSK9XAceITnPBAZ6QpX1k5pY=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"0f0ec548af5701c7884e73c1019e90a57d64e696"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/plugins/tls/libqopensslbackend.dylib</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			/ei5ShobMElDzXmon+OGnghZ7EI=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"fde8b94a1a1b304943cd79a89fe3869e0859ec42"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/plugins/tls/libqsecuretransportbackend.dylib</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			sNoj017y9weEsjO4Fnjypy3+7zg=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"b0da23d35ef2f70784b233b81678f2a72dfeef38"</string>
+		</dict>
+		<key>Frameworks/PySide6/Qt/translations</key>
+		<dict>
+			<key>symlink</key>
+			<string>../../../Resources/PySide6/Qt/translations</string>
+		</dict>
+		<key>Frameworks/PySide6/QtCore.abi3.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			PjcLbv8NCUxZKOaaDEKhBxdjxE8=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"3e370b6eff0d094c5928e69a0c42a1071763c44f"</string>
+		</dict>
+		<key>Frameworks/PySide6/QtDBus.abi3.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			qiORrfj8ODrd1JYKvc/9PNDhbZk=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"aa2391adf8fc383addd4960abdcffd3cd0e16d99"</string>
+		</dict>
+		<key>Frameworks/PySide6/QtGui.abi3.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			6iqAdnuBWHAkuSPSywUgpd7Tuyo=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"ea2a80767b81587024b923d2cb0520a5ded3bb2a"</string>
+		</dict>
+		<key>Frameworks/PySide6/QtNetwork.abi3.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			3zPF+u/UdbZGSmTz/PP+FIPlNzc=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"df33c5faefd475b6464a64f3fcf3fe1483e53737"</string>
+		</dict>
+		<key>Frameworks/PySide6/QtWidgets.abi3.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			0jrHRXO4h1IEqzampMuf4dzNjfo=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"d23ac74573b8875204ab36a6a4cb9fe1dccd8dfa"</string>
+		</dict>
+		<key>Frameworks/PySide6/libpyside6.abi3.6.11.dylib</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			Txdai2NFfKIvnCq/v87k9PFWQ8k=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"4f175a8b63457ca22f9c2abfbfcee4f4f15643c9"</string>
+		</dict>
+		<key>Frameworks/Python</key>
+		<dict>
+			<key>symlink</key>
+			<string>Python.framework/Versions/3.14/Python</string>
+		</dict>
+		<key>Frameworks/Python.framework</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			6CHCJDRi2MAeC7hHeiq6BLgRLm4=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"e821c2243462d8c01e0bb8477a2aba04b8112e6e"</string>
+		</dict>
+		<key>Frameworks/QtCore</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/Qt/lib/QtCore.framework/Versions/A/QtCore</string>
+		</dict>
+		<key>Frameworks/QtDBus</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/Qt/lib/QtDBus.framework/Versions/A/QtDBus</string>
+		</dict>
+		<key>Frameworks/QtGui</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/Qt/lib/QtGui.framework/Versions/A/QtGui</string>
+		</dict>
+		<key>Frameworks/QtNetwork</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/Qt/lib/QtNetwork.framework/Versions/A/QtNetwork</string>
+		</dict>
+		<key>Frameworks/QtOpenGL</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/Qt/lib/QtOpenGL.framework/Versions/A/QtOpenGL</string>
+		</dict>
+		<key>Frameworks/QtPdf</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/Qt/lib/QtPdf.framework/Versions/A/QtPdf</string>
+		</dict>
+		<key>Frameworks/QtQml</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/Qt/lib/QtQml.framework/Versions/A/QtQml</string>
+		</dict>
+		<key>Frameworks/QtQmlMeta</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/Qt/lib/QtQmlMeta.framework/Versions/A/QtQmlMeta</string>
+		</dict>
+		<key>Frameworks/QtQmlModels</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/Qt/lib/QtQmlModels.framework/Versions/A/QtQmlModels</string>
+		</dict>
+		<key>Frameworks/QtQmlWorkerScript</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/Qt/lib/QtQmlWorkerScript.framework/Versions/A/QtQmlWorkerScript</string>
+		</dict>
+		<key>Frameworks/QtQuick</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/Qt/lib/QtQuick.framework/Versions/A/QtQuick</string>
+		</dict>
+		<key>Frameworks/QtSvg</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/Qt/lib/QtSvg.framework/Versions/A/QtSvg</string>
+		</dict>
+		<key>Frameworks/QtVirtualKeyboard</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/Qt/lib/QtVirtualKeyboard.framework/Versions/A/QtVirtualKeyboard</string>
+		</dict>
+		<key>Frameworks/QtVirtualKeyboardQml</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/Qt/lib/QtVirtualKeyboardQml.framework/Versions/A/QtVirtualKeyboardQml</string>
+		</dict>
+		<key>Frameworks/QtWidgets</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/Qt/lib/QtWidgets.framework/Versions/A/QtWidgets</string>
+		</dict>
+		<key>Frameworks/base_library.zip</key>
+		<dict>
+			<key>symlink</key>
+			<string>../Resources/base_library.zip</string>
+		</dict>
+		<key>Frameworks/libcrypto.3.dylib</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			WZuguJ5JEX51Lnwl8PeYsJjiVYA=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"599ba0b89e49117e752e7c25f0f798b098e25580"</string>
+		</dict>
+		<key>Frameworks/libpyside6.abi3.6.11.dylib</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/libpyside6.abi3.6.11.dylib</string>
+		</dict>
+		<key>Frameworks/libshiboken6.abi3.6.11.dylib</key>
+		<dict>
+			<key>symlink</key>
+			<string>shiboken6/libshiboken6.abi3.6.11.dylib</string>
+		</dict>
+		<key>Frameworks/libssl.3.dylib</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			aFub63tU8fR7cSGUYCbYyU+zj9U=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"685b9beb7b54f1f47b7121946026d8c94fb38fd5"</string>
+		</dict>
+		<key>Frameworks/libzstd.1.dylib</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			iBj6IW2v7NPrkWZYXGQdVtk3yig=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"8818fa216dafecd3eb9166585c641d56d937ca28"</string>
+		</dict>
+		<key>Frameworks/luts</key>
+		<dict>
+			<key>symlink</key>
+			<string>../Resources/luts</string>
+		</dict>
+		<key>Frameworks/presets</key>
+		<dict>
+			<key>symlink</key>
+			<string>../Resources/presets</string>
+		</dict>
+		<key>Frameworks/python3.14</key>
+		<dict>
+			<key>symlink</key>
+			<string>python3__dot__14</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_bisect.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			p/5B6kqefIU5E+/FjxXUs4YYWvI=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"a7fe41ea4a9e7c853913efc58f15d4b386185af2"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_blake2.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			CS2nKpE3HfaL0ACvqSpzOQhpWIM=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"092da72a91371df68bd000afa92a733908695883"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_bz2.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			JxqXSngiWRYjhzvfNyNsZcI4vqk=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"271a974a7822591623873bdf37236c65c238bea9"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_codecs_cn.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			l3t2eIdDHeiu8i43uLK+E32RYlE=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"977b767887431de8aef22e37b8b2be137d916251"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_codecs_hk.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			4BacPNwvT8tSClGLQRYALWcBz3w=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"e0169c3cdc2f4fcb520a518b4116002d6701cf7c"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_codecs_iso2022.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			rFPpWPzUonP2btvD5L/ZMG+5REw=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"ac53e958fcd4a273f66edbc3e4bfd9306fb9444c"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_codecs_jp.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			owa0HTaWdRUnwgYvA5il+zAEQM8=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"a306b41d3696751527c2062f0398a5fb300440cf"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_codecs_kr.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			TGtNN6huwr+Koa62tkFo4FC7D/E=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"4c6b4d37a86ec2bf8aa1aeb6b64168e050bb0ff1"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_codecs_tw.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			7hQlNkcainzOfxTBSvdiVDLS124=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"ee142536471a8a7cce7f14c14af7625432d2d76e"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_csv.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			999sH+mITklsb/DLv6AdNfBNBVY=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"f7df6c1fe9884e496c6ff0cbbfa01d35f04d0556"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_ctypes.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			PQA/RycpV+O5TbnZ9aXaowNhY/Q=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"3d003f47272957e3b94db9d9f5a5daa3036163f4"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_decimal.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			GrigcBwg5dPO8LXnfp3sYal/Mjk=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"1ab8a0701c20e5d3cef0b5e77e9dec61a97f3239"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_hashlib.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			5FOhH59fVlne+vOfhLh0kY96yHY=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"e453a11f9f5f5659defaf39f84b874918f7ac876"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_heapq.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			hDYMQOJGAhN4o6xlp+7eCrBGLDE=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"84360c40e246021378a3ac65a7eede0ab0462c31"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_hmac.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			Po+SUIkAOxeerpJdTmKP66wyeNk=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"3e8f925089003b179eae925d4e628febac3278d9"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_interpqueues.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			gTUIy0CBNKQSbCWlpR08br/SKu0=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"813508cb408134a4126c25a5a51d3c6ebfd22aed"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_interpreters.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			So5n6jSIjb9r9TU2WmgHnLk8Ndk=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"4a8e67ea34888dbf6bf535365a68079cb93c35d9"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_json.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			DoBb9YOWJ77TrCSxXA+abV8v3Us=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"0e805bf5839627bed3ac24b15c0f9a6d5f2fdd4b"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_lzma.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			5Q1okTz9gj3uLkJItBRwapWtwBs=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"e50d68913cfd823dee2e4248b414706a95adc01b"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_md5.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			zLrvgbY9shPBdVqW1BfDM9Hnnns=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"ccbaef81b63db213c1755a96d417c333d1e79e7b"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_multibytecodec.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			PIQ5GJRtoQrKNIv2ZB4ywV3nEg0=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"3c843918946da10aca348bf6641e32c15de7120d"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_multiprocessing.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			kqaVORMK3dDNxFfczHJO2Er4vO4=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"92a69539130addd0cdc457dccc724ed84af8bcee"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_pickle.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			HWhwfvzvz0jtL3QjLtJruH2gN9w=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"1d68707efcefcf48ed2f74232ed26bb87da037dc"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_posixshmem.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			1U2NAZ91IIyv3247s38yAzkLg4c=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"d54d8d019f75208cafdf6e3bb37f3203390b8387"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_posixsubprocess.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			cQTf/1g4vZpjVRzGmvpt4DA9oiA=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"7104dfff5838bd9a63551cc69afa6de0303da220"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_queue.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			aoXFe4ZTm5sjwLvPPDgkOBvm6Sw=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"6a85c57b86539b9b23c0bbcf3c3824381be6e92c"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_random.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			zQduhp0So9JpJR/Qyd5ZCNkeTaE=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"cd076e869d12a3d269251fd0c9de5908d91e4da1"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_scproxy.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			aYQVF4xTW72TjNXNIPInAtMOWHg=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"698415178c535bbd938cd5cd20f22702d30e5878"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_sha1.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			Fq4AYE6nND3QKMjvnBlzZCHOaS4=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"16ae00604ea7343dd028c8ef9c19736421ce692e"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_sha2.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			4CE9CmqCYOzXp8/N0oOjMQXakwY=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"e0213d0a6a8260ecd7a7cfcdd283a33105da9306"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_sha3.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			bfzGXmhaddCFOUINxqihgvGlAR0=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"6dfcc65e685a75d08539420dc6a8a182f1a5011d"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_socket.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			4inDmz8jmBCj/vNCKrpUg53UUyc=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"e229c39b3f239810a3fef3422aba54839dd45327"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_ssl.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			T4CMMc0FsztbWzp6eZQXUxu+SdM=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"4f808c31cd05b33b5b5b3a7a799417531bbe49d3"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_statistics.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			VGChlxd/RECkuMH7+6JzND/kChg=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"5460a197177f4440a4b8c1fbfba273343fe40a18"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_struct.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			1NbtiDhbmCTDRItAvH30NyW6d8c=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"d4d6ed88385b9824c3448b40bc7df43725ba77c7"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/_zstd.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			+FkYwpelBOQmJgXI4xRrHNL5wL4=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"f85918c297a504e4262605c8e3146b1cd2f9c0be"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/array.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			T/v1bITIZdGK6+NOjd/uwL/z7uk=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"4ffbf56c84c865d18aebe34e8ddfeec0bff3eee9"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/binascii.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			cKmKV58r7QpIQgR2KLNct6T9oWk=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"70a98a579f2bed0a4842047628b35cb7a4fda169"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/fcntl.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			Vo+D1Kze7TquRrubPYnRbsDf+Ko=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"568f83d4acdeed3aae46bb9b3d89d16ec0dff8aa"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/grp.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			uDT0i3Q5YV9XvqWxlzHLL2ZI4is=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"b834f48b7439615f57bea5b19731cb2f6648e22b"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/math.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			AMcZ1v14HSGVAl3RqbIozx+g31A=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"00c719d6fd781d2195025dd1a9b228cf1fa0df50"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/mmap.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			AG1nsWQEGGJy69Nt2aPn4/0tcYs=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"006d67b16404186272ebd36dd9a3e7e3fd2d718b"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/pyexpat.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			R9zup6hw6klbb7WVCJy3u4lYREA=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"47dceea7a870ea495b6fb595089cb7bb89584440"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/resource.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			vq26RTWWnwzTmkK5xmHFL6uxJjk=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"beadba4535969f0cd39a42b9c661c52fabb12639"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/select.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			o7m+Gd7/foWoweOkN0h/mT36pLQ=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"a3b9be19deff7e85a8c1e3a437487f993dfaa4b4"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/unicodedata.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			jQ1QHhOxmB0SbfqXTmLPGDZgJxY=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"8d0d501e13b1981d126dfa974e62cf1836602716"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/xxsubtype.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			BJi2L1N48Od/GymgLevkvXLnU6k=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"0498b62f5378f0e77f1b29a02debe4bd72e753a9"</string>
+		</dict>
+		<key>Frameworks/python3__dot__14/lib-dynload/zlib.cpython-314-darwin.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			2QpBaYvn+QUqY0v5iO1RNYRmmQ0=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"d90a41698be7f9052a634bf988ed51358466990d"</string>
+		</dict>
+		<key>Frameworks/shiboken6/Shiboken.abi3.so</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			QaYQUKxR1uNvyDJNU3WQkMwxHdw=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"41a61050ac51d6e36fc8324d53759090cc311ddc"</string>
+		</dict>
+		<key>Frameworks/shiboken6/libshiboken6.abi3.6.11.dylib</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			fw2TmU2EMyU1B/mbDmUGbgg9mTE=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"7f0d93994d8433253507f99b0e65066e083d9931"</string>
+		</dict>
+		<key>Resources/PySide6/Qt/lib</key>
+		<dict>
+			<key>symlink</key>
+			<string>../../../Frameworks/PySide6/Qt/lib</string>
+		</dict>
+		<key>Resources/PySide6/Qt/plugins</key>
+		<dict>
+			<key>symlink</key>
+			<string>../../../Frameworks/PySide6/Qt/plugins</string>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_ar.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			sRMzxSDM2ON1zeIJhd9ALVhqGpXgeWMTu+ufcX1Nsi4=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_bg.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			HiLuEm7J92Ax2IAoWpB7OgxFEDkjGf9wDc3ulkq7sa0=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_ca.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			F6smI8f26N70Sz28tRdUQYWBfWXxKY3bEO9xE28jK9w=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_cs.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			xYWRj7HUghoFTqQL3PJ58nXKdsiKV5P0M9rGphGsfo8=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_da.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			9nc8ZyrLc/3vbgkgYNadHl3+6EABK6yRLR6S3ihxQ4Y=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_de.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			BAHDFqo7UKFy60Sk/x7DhJJAc77sfJKO+IjsSORhJog=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_en.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			SUrJorLLL97O01P0qfiY7Y3PYW6bxmdDjGJoHj9/ec8=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_es.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ZI7UUZvEXXpHeUeadibqFs+aoj6ToLF4VGzEe+oFkas=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_fa.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			P0yYnGspkNgMximUCCFLMWmJI7UvFUSDszcYdd6R+I4=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_fi.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			NC0Bx+6yNOQx0FBoIcTNA8BDMRXY1j/uM1e+IzGFiHk=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_fr.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			yJajiJKpI0awM3k9VkQJkyNrI+R+BvOXSv2wVS9ig4c=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_gd.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Sd+FWgBKF5UDOK8xRkZvbfTVhSQQvQtY6oDg0CA6nSQ=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_gl.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			IEoBrH3ra1uuGTr+y9HlDRjHO/fZS63rK7/fYSPE7ZM=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_he.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			NvAf/y8l4RbUt694CXt+SVIP1bf7b7Eg5AviKMBcBF8=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_help_ar.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			IiCIyXUtHMO6uYXvLcd+WueFeNzhimHsFbOfAuWIFj0=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_help_bg.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			y83R4LuuMy2A3bCihgVvF8gk+ijTU9f98S/JfZ9v4FQ=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_help_ca.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			jJi17iRuGDl9Dee9drKJF3OpdVU+xdzc5C+KaW5bNN4=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_help_cs.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			SsVvxj5ACUO6sT8dTEGFAhOJCOHUiMJK7mEx09F1Uqo=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_help_da.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			a7CSVSo5hocRn21SFF8Ev4Nzl3RG2PAMDcvVa5aCnw8=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_help_de.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			A3vJmr+YVxrpN1wlE1NsFbVx1mQGw2wd5Ee1R/9TnAc=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_help_en.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			SUrJorLLL97O01P0qfiY7Y3PYW6bxmdDjGJoHj9/ec8=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_help_es.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			/RayefjPaQd/delNkMnAeir/85SKV543ifX/teX0IC0=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_help_fr.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			h17i3Nxk496oiNhASOOC05IaF18ShH3i5rHLEq2a3VA=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_help_gl.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			c5miSGCZdHc/YIZsh7eOp9+8T3UDE9aS94hs12OIPJ8=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_help_hr.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			jIzDxbGrKwdPgpNwAbiWYDQg73VZKzt4FyF3Ng3X6mE=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_help_hu.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			e+MuAVEZyWlFOrtujz+zd5Y6afr7EMJ7eWc3tesoPq8=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_help_it.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			MW/o0IFeK0s5aJW+s47xpAQxkVteBU34D0wM1Vbybks=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_help_ja.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			rmA7LA1DTUDN5DP/y6ZfnuJ5eKnhkxYAe+f+eCpbi0c=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_help_ka.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			FZx0+Us4S17mr984ts/EgGvJns9zvgLUpwIdTOun7H4=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_help_ko.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			8RxkaU6ONOHSxGwaHRXWup8tt7Yd5P31TspauXfD4FI=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_help_nl.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			RKig2vd10UNSGABS0T9iOBTXvfmOLFyAFEt790IU47A=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_help_nn.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			TIpyE5QgeOT3L1ur0mxBt3rOcBiXFKWLVQSn1a0Bk9w=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_help_pl.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			zGy02MVAhiJGcvLknmI8jLfAwc1luNXs1C/JujpgZb0=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_help_pt_BR.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			tAFcXVGbT+k8AL9zTRdC5PAJTYmGJmTVSOtkpGov6uc=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_help_ru.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			VXtkTm2l8exyDvk5ZWFwh+TR9AsklMxapSTPN5YQjec=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_help_sk.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			9B4z4deQvQ0+sYDx+HW8GR/nR3NijyXCytleFALmaGc=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_help_sl.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			LslV5mJAfrzY3NrlqqIeQQjgtbCu4OnbcSwnBylDU18=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_help_sv.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			lb2wPbqm29/aRsJJ6czOmjU/cd24sRKWHosAWyxgsTw=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_help_tr.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			gdoviM1iQJdYHy0psQMReWvNmrKJ5liDNG0nYRBULSg=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_help_uk.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			SXz8RzaEaS7kTXo3lej7InDFcGn9nrmKYV3Smrm+inw=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_help_zh_CN.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			4lbR9gNKWlUhxi8Sn5FzEhbkdPceHZyuo9PcsRtnDes=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_help_zh_TW.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			QBEoEqu0OFPWeMxtl3KfIfIbOnMhyCf8nRj2yTZEfR4=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_hr.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			/J5BRvM749CbI0vgHlYjXTA32NgtZPBwC01KbiU6Yac=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_hu.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			wvpknxZ824AdHMDLacHZNZT9W/jAt+eblpk12lw+Gao=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_it.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			nnoYvCDr7sVLqq9ByRinRTRREnH3lt///Q+bnsMcaNM=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_ja.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			D1/lBFKUfR7pdVJJ2GA1S/9pdyebTElqW8d+W4nddF4=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_ka.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ALZ8bfwlUHm1uYpWQPglGclrJSCgKGgvukB4s510Pqo=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_ko.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			HSVLU14cs1y8rYIQsVuJ9EiBWYJr81tFBGliY90QL6M=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_lg.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			a6ZoUB9MBAxm2hvcAiNi2jyM9mPaaqSEy9tZkCjamO0=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_lt.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			R+tfl0Z992kmFCHVSlvqETHJ+5tjiHkdOLtldDNbZL8=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_lv.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			rd7KKFKCM4KU8kylDTfQil9o03hdCpSvht1OyPKjtEk=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_nl.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Oehwy9JcD5f6mxgo1eoe2YSYV6LibFMhs/E8dr6PBUg=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_nn.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			TlROI/der+FVPciWlz2yO1eVzSQ3htXGU8wPNqRsp08=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_pl.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			5okK+gyvD22wJI5MlPYBa47IvCZvHg6bjwHo6pEs+Wg=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_pt_BR.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			DiTFjjUnGFP4zfs/D3sHQbWppYjkPN7GKuhaOEJ3Hgo=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_pt_PT.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			LB57v1FopktDdS3UxUdgHAvebWEPhnH6PjrzhZfoR4M=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_ru.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			GziOLW0b1AVgPnlOSYxtfsX1pa2BkkNUb2OZGB2jZ1g=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_sk.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			hAw7Acid+Xb8HS5b/G/IS2Vma4o860y/WqDCKvPSo4M=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_sl.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			xE4DE6lBTMDkkLZbDANvoRvKlZNTsiiIZUe8LISSA08=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_sv.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			2qrkSOCBS0aaw9epEJb94VSRYApri8bAFQhCX7Xos+w=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_tr.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			WeigxBG+OwgCpoVhsJDxggmda3XE/kbzmOVfEVKOEbk=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_uk.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			BT7B9nfE26SMapfrKPT8eMFREyTRhD1/TOwsfACmYUU=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_zh_CN.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			wOKdMslUCn54ZDt0IU5jPFb2qxHwGOUWYp8sEbH7Cfw=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qt_zh_TW.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			JOImlUSRaJVJoaGZDbO4y3iIgAjYFjsv0kQrdyttG18=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_ar.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			4D/mjYMgFUNpj9f+Jn3V38W/0ZUUfnT/LxmsNJFAEmM=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_bg.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			5Eisnj8Wwp6yevMBLv4hBS2qePq/s0zW3/L2nuO9PNs=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_ca.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			AFsKoMmluTDf3YcGYZWKgGm77IYtdfmLziC/dAG+oT0=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_cs.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			AwKLQt9UeScDceTDvcffL1bLvm3alWooZKxvZBWGH+g=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_da.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			fR5cozELVNEEwZvyq9QCs45YTocDmnDhU8Spr3SyXCI=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_de.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			7YKKg9+qUZRPFmyEIVW0irO9fLLEbc2WJp611Ir09j8=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_en.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			SUrJorLLL97O01P0qfiY7Y3PYW6bxmdDjGJoHj9/ec8=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_es.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			T/2la6O7VBSrBILR3eZKbyJuNIj2t/PxGhUOAfU/pMg=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_fa.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			945Ztb3VhhgamZA0ukGIaO0X/pwFcH+2XlI/cOkiU9I=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_fi.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			5H/hNxPhhNB/pEld3gxYmw6PVi6RV0o1WKk2NEOk+nI=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_fr.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			MUJDpVwyZ5rUc/3+SNx9ZulzrQ/IvyFkSAxY3dtQwac=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_gd.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Y7Q53UQTmqOu1UwuvgP6m8d/IsFO2Puo7/JghEW7Iz0=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_he.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			4evKFq/omUNW+BygB/vbnd+GWEIBD+kIkj2HO2h8rT8=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_hr.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			u57smpplLBNA3HXrLnSb5Q3wD4hbPWkA38dnmcRbJE0=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_hu.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			mEYylVOddpyGRaC3+5WtOEVM/QsU82r0hVE/A23bu8Y=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_it.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			eAjtVCp4M8S9lOyL37vKALtPL+FZebkSHOMkkyNocwA=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_ja.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			K5WBxpuXX1m+UFsSfNPBnUA+89EuDoOG+5cjgiPpwd8=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_ka.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			5V5LcvpiC+vuUpfKWd/i9JiUoeVE8rdIWxz9iCkonW8=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_ko.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			AXntGxNuHLP1gzUeqixUW6PYOm7j+CwyUFkmoaX18YM=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_lg.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			McDMTOE7HXT+DBntC0djj7MeIMk+4ICSUz6IQAeuv7U=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_lv.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			hG4EdXOuQMg2ccO6f3PifvwkuYyCcB2g35lz5XQXi7I=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_nl.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			9hUTvNu2rYAFhflDepXQGKqxf6Eu5BSqMUYv8nnYJA4=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_nn.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			+fL7fGDn/LOLvTwTFO8SIUVZQmXiCwZZ/wAAS6qxOsc=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_pl.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			PPa1wU1esM+B6a8gZuZrOqV5prmzwyPtZwdh9iVKjFQ=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_pt_BR.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			NHXWFgS5ONRZlJgBqQbb00qMqCSt6UEgAV1nbiCNqFk=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_ru.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			PaZgVmj5F40RqDjEUVR4CE3PtPnPIvmdepK0ktucIks=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_sk.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			1YauLDFAdM85hBf97LQHCdVHjf6wpnwv5g1Qnum1ntc=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_sv.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			WiF43SwDzEUWaX8fsASWScntU/XN5rk3eGcz2uBq7ag=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_tr.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			NT/f1xZWWaSSEueiW/kcCnFYjlLINvdJZkDyZ4JBRjQ=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_uk.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Ubj/VbN9xZB9Y3qN3aEvvoFoUrAkTHTrTw+4SGenhuA=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_zh_CN.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			BIGpuSpvBXhADpYKfV7nAhempFDq9/mLfTK429DVhhY=
+			</data>
+		</dict>
+		<key>Resources/PySide6/Qt/translations/qtbase_zh_TW.qm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			IQErK0J/jQnTHOnK5YLKJ5VbR4yj3C7BijBo2AhjjGo=
+			</data>
+		</dict>
+		<key>Resources/PySide6/QtCore.abi3.so</key>
+		<dict>
+			<key>symlink</key>
+			<string>../../Frameworks/PySide6/QtCore.abi3.so</string>
+		</dict>
+		<key>Resources/PySide6/QtDBus.abi3.so</key>
+		<dict>
+			<key>symlink</key>
+			<string>../../Frameworks/PySide6/QtDBus.abi3.so</string>
+		</dict>
+		<key>Resources/PySide6/QtGui.abi3.so</key>
+		<dict>
+			<key>symlink</key>
+			<string>../../Frameworks/PySide6/QtGui.abi3.so</string>
+		</dict>
+		<key>Resources/PySide6/QtNetwork.abi3.so</key>
+		<dict>
+			<key>symlink</key>
+			<string>../../Frameworks/PySide6/QtNetwork.abi3.so</string>
+		</dict>
+		<key>Resources/PySide6/QtWidgets.abi3.so</key>
+		<dict>
+			<key>symlink</key>
+			<string>../../Frameworks/PySide6/QtWidgets.abi3.so</string>
+		</dict>
+		<key>Resources/PySide6/libpyside6.abi3.6.11.dylib</key>
+		<dict>
+			<key>symlink</key>
+			<string>../../Frameworks/PySide6/libpyside6.abi3.6.11.dylib</string>
+		</dict>
+		<key>Resources/Python</key>
+		<dict>
+			<key>symlink</key>
+			<string>Python.framework/Versions/3.14/Python</string>
+		</dict>
+		<key>Resources/Python.framework</key>
+		<dict>
+			<key>symlink</key>
+			<string>../Frameworks/Python.framework</string>
+		</dict>
+		<key>Resources/QtCore</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/Qt/lib/QtCore.framework/Versions/A/QtCore</string>
+		</dict>
+		<key>Resources/QtDBus</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/Qt/lib/QtDBus.framework/Versions/A/QtDBus</string>
+		</dict>
+		<key>Resources/QtGui</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/Qt/lib/QtGui.framework/Versions/A/QtGui</string>
+		</dict>
+		<key>Resources/QtNetwork</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/Qt/lib/QtNetwork.framework/Versions/A/QtNetwork</string>
+		</dict>
+		<key>Resources/QtOpenGL</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/Qt/lib/QtOpenGL.framework/Versions/A/QtOpenGL</string>
+		</dict>
+		<key>Resources/QtPdf</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/Qt/lib/QtPdf.framework/Versions/A/QtPdf</string>
+		</dict>
+		<key>Resources/QtQml</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/Qt/lib/QtQml.framework/Versions/A/QtQml</string>
+		</dict>
+		<key>Resources/QtQmlMeta</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/Qt/lib/QtQmlMeta.framework/Versions/A/QtQmlMeta</string>
+		</dict>
+		<key>Resources/QtQmlModels</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/Qt/lib/QtQmlModels.framework/Versions/A/QtQmlModels</string>
+		</dict>
+		<key>Resources/QtQmlWorkerScript</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/Qt/lib/QtQmlWorkerScript.framework/Versions/A/QtQmlWorkerScript</string>
+		</dict>
+		<key>Resources/QtQuick</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/Qt/lib/QtQuick.framework/Versions/A/QtQuick</string>
+		</dict>
+		<key>Resources/QtSvg</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/Qt/lib/QtSvg.framework/Versions/A/QtSvg</string>
+		</dict>
+		<key>Resources/QtVirtualKeyboard</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/Qt/lib/QtVirtualKeyboard.framework/Versions/A/QtVirtualKeyboard</string>
+		</dict>
+		<key>Resources/QtVirtualKeyboardQml</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/Qt/lib/QtVirtualKeyboardQml.framework/Versions/A/QtVirtualKeyboardQml</string>
+		</dict>
+		<key>Resources/QtWidgets</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/Qt/lib/QtWidgets.framework/Versions/A/QtWidgets</string>
+		</dict>
+		<key>Resources/base_library.zip</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			i722Ql9EB5mjMwI35pzMURuULS60tkDHi+gwtziIhyA=
+			</data>
+		</dict>
+		<key>Resources/icon-windowed.icns</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			uQo7VuWRab4Phv4EEGmfQsyqFqDIXZgO8OtgaAMvCzY=
+			</data>
+		</dict>
+		<key>Resources/libcrypto.3.dylib</key>
+		<dict>
+			<key>symlink</key>
+			<string>../Frameworks/libcrypto.3.dylib</string>
+		</dict>
+		<key>Resources/libpyside6.abi3.6.11.dylib</key>
+		<dict>
+			<key>symlink</key>
+			<string>PySide6/libpyside6.abi3.6.11.dylib</string>
+		</dict>
+		<key>Resources/libshiboken6.abi3.6.11.dylib</key>
+		<dict>
+			<key>symlink</key>
+			<string>shiboken6/libshiboken6.abi3.6.11.dylib</string>
+		</dict>
+		<key>Resources/libssl.3.dylib</key>
+		<dict>
+			<key>symlink</key>
+			<string>../Frameworks/libssl.3.dylib</string>
+		</dict>
+		<key>Resources/libzstd.1.dylib</key>
+		<dict>
+			<key>symlink</key>
+			<string>../Frameworks/libzstd.1.dylib</string>
+		</dict>
+		<key>Resources/luts/Custom/ZeroClick Teal Orange.cube</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			u2dV2lGiAH8dlyLVweMaNthes7T7o42G0Arny62UVAI=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Agfa/Agfa APX 100.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			cxqBsCDFie95BWTCQdwVI4CPMPEDXOaUAybQzqxFYbo=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Agfa/Agfa APX 25.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			G47BSoZ7OSbei37M9AYhx0s0GeSXEHizuBLXXHZ8Q1A=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji FP-3000b 1 --.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			djB8xYYgmaWqE8bHLrDJLduiOF6Wdf+0bnCjmKIZ7rE=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji FP-3000b 2 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			SPyNoMkzH4Wan2keHQOuWwC2Hhb5KPXG4vAPPfUaaDw=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji FP-3000b 3.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Ck8hZeniBqfgSQMJ9fhLkpGxPp2KPKXNWWMMnjTsm0Q=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji FP-3000b 4 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			/jBV/9oXH8n9MjtcPpcfuyuEWRU+YTD3G4s5MtWPb4A=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji FP-3000b 5 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			zBhDwF6tp86d+HYvBggI15PyP242bhGYPrKCL6mK6QE=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji FP-3000b 6 +++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			qV7L+wWw3N3vnnzynYlGAoxwvwn1m3lShtky3A/z9W8=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji FP-3000b HC.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			DvX1F62marsWP15xWe0lxd+/HaIiA426p/uD9Vy6R78=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji FP-3000b Negative 1 --.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			fNJAycnd+xhv/8tGqeJUYrusUNmxdhPlXO0DMIfaS9o=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji FP-3000b Negative 2 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			R212HZPfWnW/bl84aHblcW9t/Bjc9MeoLnQGBbOWdKA=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji FP-3000b Negative 3.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			T14eq02ULe8R9SgxVKxT9jd4VLWUON2O1zCuZ+Wyv34=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji FP-3000b Negative 4 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			fiJEsBb6RritYXIi8QwBH8BLKcbrugrDmi+yrAhMFb4=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji FP-3000b Negative 5 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			hTwERJMBC05yKjIHE4Xf3XEp3lpPZRsbasubYAjMwu0=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji FP-3000b Negative 6 +++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ZmTkZisZsTtkiXAKAqP6Ioh6c6UZMAv3jkB0JgHMVOI=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji FP-3000b Negative Early.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			c64vh+gjnmWXYVBssA4XfR9SHyIdw7VPhtRrPqMsJRk=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji Neopan 1600 1 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			wioleujPkJAoUMZWe8YOaUD47bk1A2TlPcpMVw0zDz0=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji Neopan 1600 2.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			C11mdnSkQnhX7qqvjvJC0YgHKevyNxKrlcxC+5StBNY=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji Neopan 1600 3 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			md6u2q+LLZ8v4XGJuXyo2bB3NGaa8W5qkmvNU1sPfIc=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji Neopan 1600 4 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			V7hSB/9iuygYq99y8RiruUQQZIXN20gDxGECTCgIKDc=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Fuji/Fuji Neopan Acros 100.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			dT4P7qPNTXwD2WoIPQ8F9CuVdgprNo4UPwHZ4+fj7fs=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Ilford/Ilford Delta 100.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			tcNjvTyN+UY1/up0k88SumB+TFNd1McRbEqvaj2AwHY=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Ilford/Ilford Delta 3200 1 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			/l8frg5QUPLbiIL7i9+HNpw6INmTKVdS8IIeOKTizyQ=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Ilford/Ilford Delta 3200 2.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			dQWzQoK5n2dTdCLFQ9/9HNYnDyGWmzAuPZ7J92h3l7E=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Ilford/Ilford Delta 3200 3 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			4LLE9hJXh5yYeeXj6XQC/liuWSslKxr+iShqayHNJ9s=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Ilford/Ilford Delta 3200 4 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Izx/t0jyxjY7wS9piSkW8k33Pt0Me1o/4yex2McsANI=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Ilford/Ilford Delta 400.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			prYSmmWz/q1qiLFSPHlkvmac7FkVpWT6Rqa3T7EcJls=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Ilford/Ilford FP4 Plus 125.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			X8Sa0zZRBqGGOb4iXXvw/fhvz+b5oET7X9TDY/Euazk=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Ilford/Ilford HP5 1 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			gqMj9dqnQjqSdvihfoZTLSeE4o903t6BoyMJicQwgv8=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Ilford/Ilford HP5 2.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			WTFYuFb6nqkPcq4OnT37rLmSkmwXxKsp1EJ87JZEf4c=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Ilford/Ilford HP5 3 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			SDtplfLEvPMNIjI0IOw9Uj0mE9tbBtT+40kWY/DHLDg=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Ilford/Ilford HP5 4 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Ikd1VIv3r0Yq5+OHpEgCKqVmvwoJs3vx3Jci3vYzFcI=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Ilford/Ilford HP5 Plus 400.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			P4A7NKfbc1g8+Pu/xG8XEYadgOQVzq76W0Lm6imwtPY=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Ilford/Ilford HPS 800.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			P4A7NKfbc1g8+Pu/xG8XEYadgOQVzq76W0Lm6imwtPY=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Ilford/Ilford Pan F Plus 50.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			THMca858N0iJggluZLKYhshYKkygClSFfz99JH2QwUw=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Ilford/Ilford XP2.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			17N6demRVCxjmx6bDKfabwFV9Oyvy1iwcEcuP5yx12g=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Kodak/Kodak BW 400 CN.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			+FWqXpw/vBIgCihPKYfEds8lqamFpzRSGMjbtthuKbc=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Kodak/Kodak HIE (HS Infra).png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			LGiXiS8l4yDMMABeKyOZWzKrZMBgQOnhSTk/oYxNgdk=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Kodak/Kodak T-Max 100.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			z0CpF91XYPhkXt7p2JjXFelUnF3b7du+sd0GYN3l/78=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Kodak/Kodak T-Max 400.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			dcl3pninoQAlOAU8H4K5YYx4hIN+iPx2cuXeo/T/46Y=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Kodak/Kodak TMAX 3200 1 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			P51n+rxsPX4U3fz2bIvGVciiKiltEnLfJHRrdQsxHC8=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Kodak/Kodak TMAX 3200 2.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			VS92Cz7O4Jkrye+gTrAM+3F5GfDg6pRX/AarFQLTtJw=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Kodak/Kodak TMAX 3200 3 Alt.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			DpEAqT93/U3nEPJIoeKIV29xeKERIQxQ/hzvJ3B5a7Y=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Kodak/Kodak TMAX 3200 4 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			QwxFtn0zARGPojKOyu9Nj7CZzLCOfXwLNa4ZZEKm8Uo=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Kodak/Kodak TMAX 3200 5 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Is7y+sCCXXExs7aqWcP+3/07A5bRKBnrA/g4tFYjVQk=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Kodak/Kodak TRI-X 400 1 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			gpQevpuDyBt58tS3JAq8zL5RkfPOS5j8s+7SfOPXtGA=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Kodak/Kodak TRI-X 400 2.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			+7t0mKmq/X34yNDjR6WFDnb7MLOrSiX8TTQMBZHk0yU=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Kodak/Kodak TRI-X 400 3 Alt.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			h7f2265W7RcJid8rvxWdmMoeIdLPaSZXbEymQVDQLSk=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Kodak/Kodak TRI-X 400 4 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			RiqWwJv2MlRu7tvr+IYhdeyKvn8D5IBZ6BIvbqWzZ/I=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Kodak/Kodak TRI-X 400 5 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			1OXVYF8OsANdUqFRb9IrvjTDSC5OCXxGm6RFDxK1La0=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Polaroid/Polaroid 664.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			xgQQ91hS2X+hMZZKM11doWdWEOR5eTScd193W2gSPWw=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Polaroid/Polaroid 665 1 --.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			n1lRTJSJ94ErHhu9jU2fxF3r9DJl/62Myx/5CB2AKvo=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Polaroid/Polaroid 665 2 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			CyQuTrfTJUX5ADlS1O/EX0FCPUtZI3mQljB89U7F3Lw=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Polaroid/Polaroid 665 3.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			81bUUfsAmil9SBT2RJpolaThhRYo2kb3pE3q5RD0Ag0=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Polaroid/Polaroid 665 4 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			dJRKr/HRc4T9BgibU/F1EGyvcbrmA4nkx65/98EWo9E=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Polaroid/Polaroid 665 5 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			zL2s+jFT5IAPoIVPEXnKUx7cC3UmhfyzPSu/OqIMkJg=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Polaroid/Polaroid 665 Negative 1 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			AutKUCNcLMA8foZeR+X01F0M2ejQ9/dSznLGTwievfs=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Polaroid/Polaroid 665 Negative 2.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			LxGv8L6oIIFHSXLwCka0Wxj3XgaxWlOhtyGJ7OH2yhg=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Polaroid/Polaroid 665 Negative 3 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ioLcQKIGzW4MJjUF4Q34tamhMeZVoiMqAmEPRECwaag=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Polaroid/Polaroid 665 Negative HC.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			IZV8z+OKvAVI6nujGIi/asOZF2cifp026lkKPz5d0g8=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Polaroid/Polaroid 667.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			behrsyn2vovGbij8SmzDW+XQ9Lzd/eWmjHcu1/L5wYc=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Polaroid/Polaroid 672.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Lt806b2zxEBqZskDuf7stv5Z5WqHehilQcAMRJevL44=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Rollei/Rollei IR 400.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			RUrwN0grJlPjlo9TC+/IqAF2PJFY7RmBPB1NqxNBrp8=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Rollei/Rollei Ortho 25.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			1TRfFyo2S9zrDk4smjabPfVkSWeRL4Fs3YsrTP0ctsk=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Rollei/Rollei Retro 100 Tonal.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			nWtJj/poGY3hEmbD6cL9a/6okjkGporDwz1J+b0GL3c=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Black-and-White/Rollei/Rollei Retro 80s.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			2hjfH9YZcBOPI1oaVnb17F5GtKMBScb+X1EFi8ul0Oc=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Agfa/Agfa Precisa 100.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			AbHfapbS5F0k0J6ITza7CMYBgDS5JHvn+DiN88FjY2I=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Agfa/Agfa Ultra Color 100.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			J7QfqpXevT1xT4UybRXC7MT6jW14k8ZAg4tYOo9HCYs=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Agfa/Agfa Vista 200.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Gvd19aR5Cc2xmN96mJYEgWkyBZiE3ek6VLHqIRLV908=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/Anime.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			QEePN29T/pJN7F5dOcFNl65C4ionNZMRlFop/BJuUSE=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/BleachBypass1.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			iCkmIdRWlOFqFyKRiRKWDcyNODHQl6kaL0aE3f+mr/M=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/BleachBypass2.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			4cngiR5hdf97VTqa0PFhpvqrr40hqPbwbqdvSWhXVlo=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/BleachBypass3.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			bi72YGhWDdUsAUPHQufYzsCZl1DExOf4xNgarLPwmYc=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/BleachBypass4.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			x1/QAexs744PCeYphqNtnCuqX7Ls9HwYGG0ju42DsdE=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/CandleLight.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			o1qYJ5Hrs1ZWLqIlv8lH9Si+pSreQmdBAcbPrSiJBVE=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/ColorNegative.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ZlGNyHO/HYm7LGj7gbM6LLYvFds686nubo2xwsMkik8=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/CrispWarm.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			3TLoAnR8R0CJthwmZf+NVthWk2d9hcs7uFgwDFsdPQM=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/CrispWinter.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			XSDb/RZ0H+zXg/7KuLK3MpTQZs8qJ1Yd1FqyBHn0Qb4=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/DropBlues.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			4EhTHxdVk7koMswjlD9KSHq33uWZD7QiNcjxHbXtPJo=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/EdgyEmber.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			5lSEX1TMS57dCYJkyXxqzVEgramy6SrXRUIwD0ZZ7PY=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/FallColors.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			VBdhO+X2zsl+Oh4zdhZHJTJD2a3hqyENDuWZt2aBYR8=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/FoggyNight.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			cBrMC0z4SnSaCo3l8b31mXfcRsDN8fytR7sWDxvAqUM=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/FuturisticBleak1.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			OPkwb5czAxYzvqmtMdvYkX0p6cbEwgDrex9vAnUn0u4=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/FuturisticBleak2.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			EBDpZVVIb3bC7tWp+hH86XBKqNMsKeyHtJrLI6adSDQ=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/FuturisticBleak3.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			lchjrkDcP6E4e1J44AsFVVJO9msVfSGuIE8Q/IN2uso=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/FuturisticBleak4.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			nNqt/6olHd9sinEtu7g05cg6AyS0GHPQXfsFjAAzYIY=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/HorrorBlue.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			FdVktXBZtqxWs3QMDX67DRJkw79tqeQO1pe7tLUmei8=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/LateSunset.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			rTu8Hs2HqpDlenkConKN1jfNOPgmIXmwSSttxIoahwE=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/Moonlight.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Vlz2afPlGxlr2gzhaCreKhHuh+2zRUKL6YHG47oX+Uk=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/NightFromDay.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			mKD0PHBU2Lq8fNxUrzXBU24HIUxzyFlbN9TFlIGrK7Y=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/RedBlueYellow.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			T02LLpvK7EMXV/EHNTjs4RsSTssMAgkoFnDTvAMgYr4=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/Smokey.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			pnP7VtCmLXLD+hnX09U2lvOQFEsXn18wQgW9tSIgpmQ=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/SoftWarming.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			XgEm9VidKKcOYZOaVzXVhOWAe33peH2LNkE/4qtmwns=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/TealMagentaGold.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			vBCcgTPUwjzhHfyLsKEUcxeIITunGG4tjm2699o3hqE=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/TealOrange.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			mfpcsQRHQbtHM2FKF485HbwRZka784agz9CRoFdgGgY=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/TealOrange1.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			pGZ82U58oGbglW4shs7pn8BBILH/OXRwDWi6dS2D+fM=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/TealOrange2.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			d8sxlQtadT+7Yzzm+nkZLdCpvT++JPrM9PS3x9Ay7WE=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/TealOrange3.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Ybf0Al3LWdC/8a2GwCZeNBGJLDvR9dDu6S62eiXD11c=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/TensionGreen1.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			SQSjYcymVf5MOxsTHpxTW2m9H6egmXVZtuqxKAXkYuM=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/TensionGreen2.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			P01au5zQOfrO752c3iwVlvhlqIOJLdpUF1zRkTxOz3s=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/TensionGreen3.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			0sWwQEfTrwAXbWi3+0jzILqQ+Zg9RFkSUqKwwh1v9/o=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/CreativePack-1/TensionGreen4.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			82f4WcpMW8a4Ut/sHaEPP1jzzOVlsvAD7oaWi/tjz9w=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji 160C 1 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			j3h4MGZi5ytsfJO6ePZ/fKRP6uOieiJrr+Lqsivvvms=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji 160C 2.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			u5UXevItY5bjLjPFBN1FvfVdD6c+C/mgRcIgebta4YM=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji 160C 3 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			9YaZ6gdEZEJ7hlTJAv91V4i1Pl8Xzb/hON4wMfb3/Ro=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji 160C 4 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			EiudwZ+yFBCOSTEDMjxVcs8ljS50TUFhGqHj1cHPhYY=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji 400H 1 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			HsI8QZlXlzQmhsEHrHab0UCHmERe3NvbE4qy0m9S25M=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji 400H 2.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Y2g0PhtyNQ0iVBjTkZc5SYJcDOFTZ0RqTG43HcW4YUE=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji 400H 3 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			UO5bsQFpYZD+cLmA9/tplfUiIXr/OPtvH3z9dPgnHQA=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji 400H 4 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			mHRs8qM8xJdLrbmBt8QV9G/1bu93mgnFtZafHX29Egs=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji 800Z 1 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			WiOx/Oe6Uy1pYO7UNr1jQVZKb7ig1/htn8cIRtRuJdk=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji 800Z 2.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			BEYWNMcish1ZAeB6o/mx25HkMxyhyRrbkbi/8Tcerlk=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji 800Z 3 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			RmAglY/xPJ9DhabIg8IjH+vn5ZKnnPnb74LtifHKepE=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji 800Z 4 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			MSBPJpi0V6HczHMLWPpw/pPU0+aU9w2dTcmTPOy6xUo=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Astia 100 Generic.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			6Sqzm1ZGSm10iRJa5ObNm0VaCNevkrVeI9XRTbC+mLQ=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Astia 100F.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			hDiSnS25zbFzxYBLWnin2na3ajs4bxed4ON2WeauzdQ=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c 1 --.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			KKd9fhpmSO6Gi2pcw/Lurb5Qg+SUUl4EyMdfy7Btrcs=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c 2 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			eNc/fC7t3zQbV8TVgm7TKGKqVvVb3xdW4zfg+aw251c=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c 3.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			t/fsPY3Y3Uf0jWcGH1bmXRdKJq2uwfsQtYwQnNdjY8g=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c 4 Alt.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Q/kE+6FBdAzq3qo1WdN/aoOvShP2JcrNkO8hPQiysPk=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c 5 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			YwnwJ0aaU+XAyso5tNJ1bZaTKcKCmv/qEsC7LP6q57o=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c 6 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Irq04nYMR9m1X6jkYnaWzXrtwDP5EysBCYuS2QV4yi8=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c 7 ++ Alt.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			xZrBdSgb06dPu/Uk4BOgYJ4P64m8I0Dq0j9p4pp3sok=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c 8 +++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			e3yQ1kAOdT6Z5B9UHasYky0N+25j8a+CxNk5FiX+WvU=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c Cool 1 --.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			E0II9qMpRrInTdWtjErsHyxQwLYMdthAzbKP7YoOI18=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c Cool 2 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Si6wZHp6HtXOD+sZ/ui2bDbW16LqUn4gcWirbaXuGC4=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c Cool 3.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			64tYlWQkrNiE19FxS3pcJCC5JbpWvPZIIrHUpUN095o=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c Cool 4 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			E+FHIA4P0pYE6gHIMK9eJBkmYZSNEhyGht0J+pRJn4Q=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c Cool 5 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			VOBzGEPpssoqvKWJX8IwYX/vqZXjL0XMEe8r6uBDg9g=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c Negative 1 --.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			3fI7yaInbf97WkroHTzWyWbwgMZtKNrUvy0R0iFm8cU=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c Negative 2 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			g94SOL75PK47P05UFq0xy72gjey0waLJ/cnVdV69BrM=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c Negative 3.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			egawjte1IAvOyElT2YF7ZN5/L5D7XfxObuXGdVrZmu8=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c Negative 4 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			L5xVgmQjwdU9+inzA2CTUgXDCDLDm2r28IgbMf0Rpc8=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c Negative 5 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			dqzQVU0clPr/nlMCAKxBYDC8P/DjORWd3rbz4RyVc18=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c Negative 6 ++ Alt.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			p2cIto7gmyWDVnbq5+av9e8r5RgsbCA1BRH5/gGvKQ0=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji FP-100c Negative 7 +++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			0Jsm/y2eL2d0z9jbgWEoXBC6WUQj8bjGEpMkgpJ1E5Q=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Provia 100 Generic.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			DBnC8xVxQXM4sCygpYsc9jHYoWqKW+FyY+4dg+qhpss=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Provia 100F.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			vMYWkKtdQSNuXXd9N+x1FWZZFl0IicokSPXASwQ13rQ=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Provia 400F.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			FXYZF4THUujf7/LYGf+ihR+XBlxe0ladHQ11pwe+ZCc=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Provia 400X.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			1nzbX4OTld348iuO8pHVdCiPwokft/QFiXTWcqpvN+Y=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Sensia 100.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			enZa2Py8FD8tEvRHC3gcEB92mIH+CIDgzOKLl4F62cE=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 100 1 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			H8eVRkkXZQX1FmFPhvju7Y6XPZupYgC3mwym5WxXR0M=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 100 2.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			zhAPj0zVbKW/v+lW0FLtTlXJjMWa25iSua4gJU/N+hg=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 100 3 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Gz0Z0dKtWuMBzjCB7Nqan2KSCHDcumDmr6KcWDYDLo0=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 100 4 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			MwY7u/mnxlgfMlst6vXD4M3sNUOBie8VTa88vqzJA2I=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 1600 1 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Nh+PNmyqd1b0/Dyp+/FyZxLPcr/f9nXQQAAoNBLl9p8=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 1600 2.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			awTrsNc2FZ3r/j0I+xMrMqXKeTASrVhd6TWHvI76tE4=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 1600 3 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			SDBbekQaKvZUAQTkDHFkZp+H1En31J1R1fhyAnbEnD4=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 1600 4 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			nXpfLyAuvbEpG9b/PSNmg47VOtrkLB2xN8oqhssRYwE=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 200 XPRO.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			8deioP0Waqn4Uj+07VkS2ks2WyGAQk9P+z9MtHmMgdM=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 200.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			oBiZZyuxvuiYJKL4FBxpjKclIjD4U7JoN3vwHdRsXxA=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 400 1 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			jhEzgHA1aaHtDW66bDf7lHByxOFDCmCnKxHUMCGkdms=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 400 2.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			s8WTV34w8WZ48eFK2DUstIYSkYqb4uKhmtImWMe36kg=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 400 3 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			gURNvxZnDXzNYsVzKFTXwhW0nP/E1ZgbAPOwwbsNHS8=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 400 4 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			2HTMIuNq8bVTj/vW8M18hc6hI59C5T450vq54hUwIwI=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 800 1 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			T6o+BB0ehMiY3TbMosoyZhZqg2TC9WNy/+G27xpiqDQ=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 800 2.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Eh2ymquxCr/0J2OjxYnL2LXgIU3MVCy8ux7BsZcGp6g=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 800 3 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			QP/j1MgTyXB2TOnVaR0DN0CCuw9eSMtetbbPj+JO6CM=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia 800 4 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Yre8ey/whqz3s1/3a7blXPdzY3NmdBjHCxYPnMxyKr0=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia HG 1600.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			8y3bvq1luswVAyoPH8fxJTZVah27O+1EScsdlO5WsBw=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia Reala 100.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ybLu13npHDcAXVMQ6YtSHUQWMhNQUSooiDDM893zFRo=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Superia X-Tra 800.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Qm3ezB/j4O+s26hN2WAFkTV0j6YslR4W+p3qyexqg24=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Velvia 100 Generic.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			TY5yZiKQaKGsSq3uvx3LKNf18rOFugWfYcUPd3Mlx8A=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Fuji/Fuji Velvia 50.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			6OYbdVDKZHqhHKWVRBMVItPSSbw2vCgsrP4qIaoq560=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak E-100 GX Ektachrome 100.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			9usRHb6+j6fA+P1/YFguyu0lHs4CPdpMW7eOxZUoO3M=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Ektachrome 100 VS Generic.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Vl0NPsRB+IqR8nOodwf61P7dnklOnU2TEJir+hqKQAk=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Ektachrome 100 VS.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			8YzhU382e8Pdo/b6DJEdlp43E1VtqkAfcI6IxdNydxw=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Ektar 100.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			yEvINohWvHPMsAfJsWQsdV7l2tdKGK4nzy+P1LNuQxs=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Elite 100 XPRO.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			NLgyYwwD/Y1rZJbK/hjaOy1UwrytRuuHwrMrM0HiW44=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Elite Chrome 200.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			vvZGkInyuABV4USFiteSPNk3gyfFMKEZWssHvMn7D5o=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Elite Chrome 400.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			fA+WNqm+0BzP5Nods/79uZW8WxnDlhMrGvTTrn+IDrE=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Elite Color 200.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			y0PD7I5hcJouE8i+CAHbKzrvhP4IAImJ+oluecK4uKM=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Elite Color 400.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			X45Mwn7JK8ERCvYoBF4KN39iORKmbhcMTYiXNswc7bw=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Elite ExtraColor 100.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Av48MSw6DJBop392/KrGag9rG41d9fBpEtDS5JcYmsM=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Kodachrome 200.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			bPW7YfzXIABMvycDVOdG8loCroJyNJRt2KFKVwnROX0=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Kodachrome 25.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			pMH0TfhsT1VSDp75Svd27QXVUvAGiTc+82JDHlqesfU=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Kodachrome 64 Generic.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			tDeqX2WNUiJDE2dMqmnrFWevyB11ZI8We+XIpaekjEI=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Kodachrome 64.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			HZY0b0/BoZ8rDvAYxLOXEzGfC2x4MoQpk0d2iKYbfMg=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 160 1 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			VOucbZxv9i79zQWWN+n1WnUiqUnzC7FoVDaNAcn+/q0=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 160 2.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			5vdP/y2lTJLXjwNeemn16+Zk/9qyuJBiYD424O3cjK8=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 160 3 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			IjeqjfnVLuTfw70ibQ2DgnatRuLoLRM1wkDwb7ZGFg8=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 160 4 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ahcks+330e/RaWzfP+MWDjsOL7FopoCLtKAvavJw4nE=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 160 NC 1 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			lqaMgXD8wc9qeiANUVBxOIFNB87xG5o1SnvTvXqxTCI=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 160 NC 2.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			sM9XDtIVDXE7UQMZv4lhBRlt/FnD4h7EU8WQBoSl1XY=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 160 NC 3 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			gGr5/puzUO4rbLZ3Tmcmt26zggqv4kYkrpF3g9bzRpk=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 160 NC 4 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			my6M0a7iuhXQc0WNFMlaWZwGL6dxL5RWsiWT7rK9LrQ=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 160 VC 1 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			bcntxviBBWv3Iqv++3T+59mV+UYZT4dZk2cFeOBEu60=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 160 VC 2.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			zyJiKPR+oMkG9jOn3zpQKXpRYQJaLNU4uiHxcrttEZE=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 160 VC 3 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			mZcow3kS4pm1Az2bOUL8mQjTW5C0dHsH8PJKBQ9WYJQ=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 160 VC 4 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			KNfGKdVwpxi9YSkL6ewrfeGiUBHpUcPWmqszaK0FlLU=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 1 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			fmEjA2fGtY90mlxnbab93X/a4bSYecXuu3bq4bwkXYg=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 2.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Won13RJ1PE2t3Mu5sZCHociUciGP18MIbm6zeyqsO7E=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 3 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			MZZsMdUNbt4caA6hm4arr6OsjEYMZWuFoT/U0DOxdGM=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 4 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			AEJ3UH1D6GjrDsJCjtRfRGydxfip/rOq2PbpQxfluoc=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 NC 1 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			iK4/0E36mboYmYMrofAwXQ5XaxDXkDMFotvRG7VzTxo=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 NC 2.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			BJDKK7kWmGt4Ztbcx1pemEc/FhJMusi1T83JMnttvtk=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 NC 3 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			gGr5/puzUO4rbLZ3Tmcmt26zggqv4kYkrpF3g9bzRpk=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 NC 4 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			kVKidj6iKhxz+sT58Mz7YeISMd9CUwCcoHUujOOF2Kg=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 UC 1 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ZsX5otNaC3QlnO/ARmRMv/htcUYAmvmZkgthBnIERLE=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 UC 2.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			yKmmWOeofrA90+iXjBMHZgIIACw/BVVBsD0MDWG8FuQ=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 UC 3 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			+5OZz014Ka6lIUXpzPWzTZuvyF6ImyYv2+japA/CxpY=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 UC 4 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			BJLKoFL2r23T0tTkykI623Or/AhVyn+dbpzvZI6oIFg=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 VC 1 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			qHVibGSISGbwf8xtm3N8vvRNHSYRJBxAMFl8nvLjAtQ=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 VC 2.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			srmqnf93CA1kyz99Xler6wMpVpuh4mys6rnjFWDq3TQ=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 VC 3 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			vy98DBmSfvxaTamp4gYh2FSVFsx5YhfK0GkZNWYJziM=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 400 VC 4 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			kR5NX94zmXFxBJ+RRvgX55wY125wEeVJg6/JHb3JFSE=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 800 1 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			1rPbYwHCUk2L3r6GTL3dRVwD/jq9mDD3/sdw6/pXeVM=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 800 2.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			lszgJNgdGatYyeSkoCrsVUxUQUrpGtP2F4Yp5UKsk+s=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 800 3 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			trex1z9llN/kCHQ+tnC6Mf1XA3WhJt1Fqr/9ghcDyAU=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 800 4 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			rmaKdUGlOup2aahJCbezPgz1TyKMFhDH2lyz3uw9wFQ=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Kodak/Kodak Portra 800 HC.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			KAK7LmpYfgLpeVBA7tZGOpwDLJslRRBuggi1JMI7NZU=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Lomography/Lomography Redscale 100.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			oE/tYqJxNNzoHhIlsLKvU24stfjfesTnLX1z/Q/rG+g=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Lomography/Lomography X-Pro Slide 200.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			9mRJZETwDatsY/t+WtlDo1X5ZwsrEmiGCdxQ5Qwz3TU=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 669 1 --.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			zbZxn9WF3CJQ0PuPO5Ccy5GVLIEs/uwGmdQNdvW0YGY=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 669 2 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			V4LbMcVyJsNhmGdVn9NV+DsU8hPII4NB+PNMHWaxvys=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 669 3.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			qRg2XyoUNwgR9KxQOp+S63r6Sb1eoskDecRyo+2UiWE=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 669 4 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			BaWZD5ySnZg1gmyqPLwKlI55qmQ8llFB88QSIvYOFMw=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 669 5 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			f4k/hLoPfa3TD21Znzy3THKc2ed9XlqyLQyTpxtmyoA=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 669 6 +++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			JNc4rywXf8SF/OJ+GoEOmFqAWPt34WIiyUAudoPdK2I=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 669 Cold 1 --.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			EN77q0WfsMJmFlbMP/qGGrvXL7PNVloyVUBeXQZdfqY=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 669 Cold 2 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			mOWv1W308Xfi+RlJxU+/XwwnYcvI2mA8nSef6loswuY=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 669 Cold 3.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			r+Q/rGTs6PBElhOWgrrykp4Yovy9xzNUdBxtmTammcY=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 669 Cold 4 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			yMysGCY8uwUFvdJcKKK5dmxeZn/Q3La9KGdea6a1d4I=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 690 1 --.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			DVFnO21t+Xz+GkW4pa259FygUmM4rUYdQku9aG71WUE=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 690 2 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Rs2ga/l+cnTbkMGFSX+5FFP1r6QOR1dnR1oigzWQCSQ=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 690 3.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			RIY5AyCPN26A8XKRNGWD9Sf/7oOpFhb4bbuVecH3raQ=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 690 4 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Y30LqCWKYYvOlTjUZ/Wv2LF0wVgGa936TCqyRE9SeHU=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 690 5 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			EmxNGXvdC9ihBT6HGCtD/pc1vq+ARhej2qdAKeIogr8=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 690 Cold 1 --.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			W9zwNcDFF5I8Ya2oW6qFB300baBxBV8ZNeR4jNrSdDw=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 690 Cold 2 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			nE1STGM+tmDB16m6TcP64jh5uVQNSgzud+/imy1TRhQ=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 690 Cold 3.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			91Un3zgeJ71sgI8S3UqggdnSMks0/wAp/UqSZQAvZqA=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 690 Cold 4 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			qO6eERH+kg++8+DfBO7S6BTD3tGAbRA9CdKCXA8tKG8=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 690 Cold 5 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			l3Y5ckFwPpGcN+uG9/5KwR8xp1sxKAI6hExSfGMoVRA=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 690 Warm 1 --.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			lq1nJE3bq17crfwT3cv9sHqCF+dLWeBlCGHB3GfEPb0=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 690 Warm 2 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			OLblStCxbxbkI0vgjO+T9ecxBhv6R721DBTxPMFuPe8=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 690 Warm 3.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			sOIz+9k2jaHrLurELl8n0XtwkcWiSrla/7GL/aTYcOc=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 690 Warm 4 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			BHF/ml33xh/qXaHms7CsKMM00CxykcYsbRZ8bjCp63w=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid 690 Warm 5 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			rn4//KWxR3Aa3RRDt9Nn3BnFearGCHtjG/9HkvVGIMw=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-100UV+ Cold 1 --.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ofeXG9OZHVX9XMllQLfDP7oePk7v/gyikuFFukVueK8=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-100UV+ Cold 2 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			C3zQRXHIHruzfFhi0CCUVlSuW8N1l32n+J+qBSRvzJI=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-100UV+ Cold 3.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			fG+ZjBL4mPiiktWJZAV+L+w1ZppRVSr1Nzj8s0QT0bA=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-100UV+ Cold 4 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			/DVBvqz6NcyvmcMbOZbk0dOKdgjSen8dFZVVL9hI8xw=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-100UV+ Cold 5 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			qFGPwUAmrOQsJR+cp2YniJoOnwN93+8C9AMPMCYjwTA=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-100UV+ Cold 6 +++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			nPfZDeipNDjAY3jtvYiA1wcVlnrIiv7/jDZmAtTkKOg=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-100UV+ Warm 1 --.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			bOu5jeznAZZWWxCfsvZAOuDNr7KxspIVkNVWWnquvCw=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-100UV+ Warm 2 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			KvYSSv2jadIXDoEAEquru2jp+kdnyz1IsnsxR6SW4hI=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-100UV+ Warm 3.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			pAll+uCaHH+PX09JNxWGbzhe7JAOty9mZfVcA1F0lVI=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-100UV+ Warm 4 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			+netnW4kraUpDaJVsZJr7WK7O9zkFNLU4gY1vDUN17k=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-100UV+ Warm 5 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			pbtH46WUp79sz7tE/a49D3WRH6G+XzHdOXs942psjdY=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-100UV+ Warm 6 +++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			22fZF0+cpfegiT8gJAkRmfbgjQYTNYpOv2AI9Ew7wzg=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 1 --.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			5FTx7ROGDhrbSF+nAbEOlI39594/PUdJyaBj9hgjq6Q=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 2 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			lEHGhknB0S691t5yR1RTDKqUjdjIoBQ/7yEB7maRoy0=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 3.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			yEmyIY6XhZuFnGFBaVIvBITOPsbog/KkIjYXSIfXM1Q=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 4 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			5ssW2357IPxJHRii55ofQ4XfXLNTGw4WKrStgL4TG50=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 5 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			If56ie2Hcl1jO1sptHVKuPXZcEiDibwRaakNuppAGGE=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 Cold 1 --.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			p+A11wSDjjeuEmOuWs2/e6/roBETYv2IEcUG6PRh9Rs=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 Cold 2 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			mcpLluGrDLCDu8qfeVhiloVsZlzhvu+Alv2LhUJbnWg=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 Cold 3.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			IWdMGcXXbFvJ28AAO+SPcchkPVqHP/xKYINX/FcBEk8=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 Cold 4 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			uNonZrRSzOKARimBzJ/aEcvbv/7ghL9T9U9qAnoQV0E=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 Cold 5 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			QTN0o0ttA9VBmwjmIOdoCs54xhr98ZLU8ijsfOp6XHA=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 Cold 6 ++ Alt.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			vwdZXuaDaJwR2GxVJ6HH1K21OAZUzw56Uni0/OyVQ00=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 Warm 1 --.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			iAMFSzi4jZDbIAt61ZMruhv+7dbWfQyTYJNbZBPymX0=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 Warm 2 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			G4Tzx7lPI/wseHB0lSxB7RCK7qKmTLCeqzsWP8/QIqk=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 Warm 3.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			U8OzW0yCwrVjoGRyzV2rFlu+RA4utxpFaRKCPOo9gIw=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 Warm 4 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			YGNQWaDl7suuBKOji4gMLWpx1NvPziZpY+O7QovG4ug=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-680 Warm 5 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			yxMyp08cs27qfo3goA3+0axaa3oAoeur4C8JV1g70LI=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 1 --.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			iPnLnv6nntFBoUg9EZsCdMASwqh7JfYMI4c2Xf+MMFI=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 2 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			qy21iNn9UkqyPS3BCJ2EeeBLXK3qL0uvVyZUVWS5+Ew=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 3.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			eROL0KWAzYw+c78ykx8mkp25XpgnEB3CKdDkAkiS0cc=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 4 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			paLGJrgtxYs1xYvwU7OqI0CugO3UJMAcgHf+zc+74bk=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 5 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			GEB7oM1TOX4zfDRQptYTKSZsOvEa0Z0AORdfRli6C6U=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 6 +++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			+X3lOLAX8ZMDAKif4yzsmEvHFiw5gwVwEvkt9fbUSDg=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 Cold 1 --.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			qoF/SlUwOeP87Bbh2CIN89sZSjUyFO91fwdkK3YrjkU=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 Cold 2 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			qLYsuip9X82TJY0LEBLYraY6cO4Nu3nC2B+W7vrVKr0=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 Cold 3.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			PQSUFCymw70HL1OEOPdYaKn9ABpDMllCLqzIbEgB/3k=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 Cold 4 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Q16Gt6S0FXRTQFaIQn/E/LtqbTX4oQ18A9/yNRd+RTY=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 Cold 5 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Sgp6mMHUtdU5VQxa2X88OsrZrbyB/cl23H7dc0GXNXU=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 Warm 1 --.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			dqlkXh6DzuDXRw8/hyHeBodqnLmjeZdcZekSZAFfidw=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 Warm 2 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			DD1q39LH3Lr138k9RwVzQyBOQHwoM6jWH9zK3hWRjHc=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 Warm 3.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			zJ7U5XmVlZo9vE7BRCYfwH94r8gyJj8s+mXHv2QQxFs=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 Warm 4 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			dZufmZm4PpTbWSQLGwITLdsz2ND8hs2K2glg4NlJZbw=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid PX-70 Warm 5 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			PlUPXuSIsVSmVLorjZ6m9+VQ52k6vhLWRYuEPxah6xI=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid Polachrome.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			nrxIrYZwcAhYhFrIxKX8VCj67mGL1LspX5zVyyxneso=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid Time Zero (Expired) 1 ---.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			+AB8BArawLGUMKsEvQvrPdabX1ZhtFwPFpbrTP+cGdk=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid Time Zero (Expired) 2 --.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			V4fGWglM1IfDjUVKPjz9x56oJkFUrLLbF0AMvrSdyJ0=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid Time Zero (Expired) 3 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			1fh4oukJpRlR6BAWfjdzh/LTF8ihp6hg0VUby1cVwsE=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid Time Zero (Expired) 4.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			B2msL+oZRsnA0bokzx1c1NgmqJimpIn7pAcWH3IujxQ=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid Time Zero (Expired) 5 +.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			h2BGt4hmxfmAcyw5ASbT5SypBqsM2hdQZehLtzJzBj0=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid Time Zero (Expired) 6 ++.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			FShEDKVjLCoggchGVPGMoEUpxVpz2FUr6iGcqjnV8dA=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid Time Zero (Expired) Cold 1 ---.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			RRTg6+JzEZ+TiCeI4+LDZcWR8DYCkhnWO/3svqEcPbM=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid Time Zero (Expired) Cold 2 --.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			1kUxHtqO8dYVIOMUreESqo5Xx25eSusQdylJB8ogcJ0=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid Time Zero (Expired) Cold 3 -.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			RwSVXd5R+l40gaau8n4giQL5JFcW62FcaENeva/eacw=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Color/Polaroid/Polaroid Time Zero (Expired) Cold 4.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			HqhZXZ7RqtytfAf4yWV5qg1rXWxtK8YTSNuvpROvqZc=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Hald_CLUT_Identity_12.tif</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			1vvi+xlN5oF9iM2QWMOjDDffqlcKMYqJwrBPq6owFbo=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/Negative.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Wpue/rQ3LVhgSd5yayyIFer4Fvf5hM1Fp/RnGoZt7fA=
+			</data>
+		</dict>
+		<key>Resources/luts/HaldCLUT/README.txt</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Njz/sxjiXcT4gOBwkVrO3f6ELh/bCmgha+8EcZGFxpw=
+			</data>
+		</dict>
+		<key>Resources/presets/adrenalina_jpg.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			MUfApSvHChFhsFpHTTuOOX285G/kZD4lZ2VHoAhbmBk=
+			</data>
+		</dict>
+		<key>Resources/presets/adrenalina_raw.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			7NIVquCI2JDIxtnpVsjdsp/rHCrUDkm4HbL5kq+oxI8=
+			</data>
+		</dict>
+		<key>Resources/presets/bn_jpg.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			nvn/1PXuYpEuiSojaT3EB/c5BTJZphDSJ9S1Qfge9bk=
+			</data>
+		</dict>
+		<key>Resources/presets/bn_raw.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			DzR0JPQNZDf14cnsiWqrNRoTeMMYTs+frVwdGYUQ71U=
+			</data>
+		</dict>
+		<key>Resources/presets/dorado_jpg.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			nJecc2nN51aKuZJiLxtm48cLx8xMgk8mBkN0si3yqJA=
+			</data>
+		</dict>
+		<key>Resources/presets/dorado_raw.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			tVZUdTqMvSIuMIp0x6CJ9DLWz17ydUg8D6uCVQA111o=
+			</data>
+		</dict>
+		<key>Resources/presets/natural_jpg.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			wA6fzrQJQRHBFdGv/bwABVcx54YcZpqNjGz7bMirYoY=
+			</data>
+		</dict>
+		<key>Resources/presets/natural_raw.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			X87alMwEf+nnOu1xk7+QHxBGRoZK7vmaZFXiC94inRQ=
+			</data>
+		</dict>
+		<key>Resources/presets/oceano_jpg.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			udL24NKTlMSfS+nFmiUDvNk+YJEkUr7dQ2M48sU1Nd4=
+			</data>
+		</dict>
+		<key>Resources/presets/oceano_raw.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Ox+nBLix7TUSYFC6g8skj3jb3NsyrhS2JUUUKtNrJ8Q=
+			</data>
+		</dict>
+		<key>Resources/presets/peliculas/fuji-provia-100f_jpg.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			gy8GA3ajzGVNNwVgZY3fnh9RnR4ch6SESvXfJZ1qdy0=
+			</data>
+		</dict>
+		<key>Resources/presets/peliculas/fuji-provia-100f_raw.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			SSddUpU26gjDCKQiRGwsMKYR0FMSolFD9PqG4baqegI=
+			</data>
+		</dict>
+		<key>Resources/presets/peliculas/fuji-superia-200-xpro_jpg.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			HqwidvZUbjyLMCkeJvntHNB4eeeTWoDL1GNBK1ZoOLs=
+			</data>
+		</dict>
+		<key>Resources/presets/peliculas/fuji-superia-200-xpro_raw.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Oae3+sirewjdXL5kFHBsqVrjDSpFLQk/kM52qDXKDgY=
+			</data>
+		</dict>
+		<key>Resources/presets/peliculas/fuji-velvia-50_jpg.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			V3hqohbO5KPX9/gPjdU3zWGWlzhk5Ju+66TzCAy7aCk=
+			</data>
+		</dict>
+		<key>Resources/presets/peliculas/fuji-velvia-50_raw.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			8k31nFuNG4itcR5EYNF+VXEPO8lrLW+uQtwstjU3qMY=
+			</data>
+		</dict>
+		<key>Resources/presets/peliculas/ilford-hp5-2_jpg.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			VXxaVAocm2Kcrg9XblyQYJXzRQeFrVlaS8TDtcGmIAQ=
+			</data>
+		</dict>
+		<key>Resources/presets/peliculas/ilford-hp5-2_raw.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			DegWp4WeHbDKSQ2cMxWxcm91zF/9e8YIC0OGW5SC0rM=
+			</data>
+		</dict>
+		<key>Resources/presets/peliculas/kodak-ektachrome-100-vs_jpg.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			EPNPw1shVw5AvEj+0psFa4v78sS/9AqL8dvQb6xXf/g=
+			</data>
+		</dict>
+		<key>Resources/presets/peliculas/kodak-ektachrome-100-vs_raw.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			KQrkRLE0iCpGAoMpKP8Z9WnCjUvVXlN3Cf03XtMyQ0A=
+			</data>
+		</dict>
+		<key>Resources/presets/peliculas/kodak-ektar-100_jpg.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			WE/YzhvPEXZT72p4PK7XMwTOyMrdSzk5Zlvdh4E35Vw=
+			</data>
+		</dict>
+		<key>Resources/presets/peliculas/kodak-ektar-100_raw.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			D7UTexpNvha7TwRPhXcAmUej6NR/rDeBUCOUE/VScCE=
+			</data>
+		</dict>
+		<key>Resources/presets/peliculas/kodak-kodachrome-64_jpg.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			NdwaHvP5fhiV1gqXieyoH77P7I5/tlgN7WGCBZPOafk=
+			</data>
+		</dict>
+		<key>Resources/presets/peliculas/kodak-kodachrome-64_raw.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			fQBHuFEz+dg8fh91/s93vyRK7XM+F6TdRRlcTYw6pWU=
+			</data>
+		</dict>
+		<key>Resources/presets/peliculas/kodak-portra-400-uc-2_jpg.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			V72/B6ykO/JF2iJjqKnJ/riSwIJs/PFiKdDfbjC0wRA=
+			</data>
+		</dict>
+		<key>Resources/presets/peliculas/kodak-portra-400-uc-2_raw.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			KGSolgo608BWFXF+o4PkIqlqV8B2oIbcsprvALVdUC8=
+			</data>
+		</dict>
+		<key>Resources/presets/peliculas/kodak-tri-x-400-2_jpg.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			HBXK85XqZfg8fIdETOYntuzfqYyT8R+ke6vfO4UXsn8=
+			</data>
+		</dict>
+		<key>Resources/presets/peliculas/kodak-tri-x-400-2_raw.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			+u2iBi7woFFGjbYg6iOfXKrgOo+EqLtj387msgoe+a8=
+			</data>
+		</dict>
+		<key>Resources/presets/peliculas/lomography-x-pro-slide-200_jpg.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			QqJ/p+DEQDBOwNDwGnwvy8xGU0ZON/WX02NlDu4Ex+w=
+			</data>
+		</dict>
+		<key>Resources/presets/peliculas/lomography-x-pro-slide-200_raw.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Xg5Kk9fzFTTkQwuvjcvv300fBvmrgyGfEHRHtNhdiIo=
+			</data>
+		</dict>
+		<key>Resources/presets/peliculas/zeroclick-teal-orange_jpg.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			TLw6zaOJW2219aQBBE46tz8PVdMozrFS3IIBHzFM5pM=
+			</data>
+		</dict>
+		<key>Resources/presets/peliculas/zeroclick-teal-orange_raw.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			8AKTvUsTohcIiewQuCfm87bNq7Bx1TthfppP8Q6hW1I=
+			</data>
+		</dict>
+		<key>Resources/presets/profundo_jpg.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			cHXbK/4TWUF/f7QE3JGTpw9+oukZ9qgW+9lG1JQSxRw=
+			</data>
+		</dict>
+		<key>Resources/presets/profundo_raw.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ksIfZS1Jf6GGYc2S5c00DuA/jH3+jTQeRUnRFgEElX4=
+			</data>
+		</dict>
+		<key>Resources/presets/tormenta_jpg.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ib5bYkB2eonn1/opqSWiCN1Md67tLMK6sdJeBaYO8ps=
+			</data>
+		</dict>
+		<key>Resources/presets/tormenta_raw.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			YWND5JdDbUclTcpzQfmQ1/wxVFXXGNuSrnaCDvUrqEI=
+			</data>
+		</dict>
+		<key>Resources/presets/tropical_jpg.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			0D36lmonu1YCG1y6hHZAURc1cjVBxFY06Gmw8T0XUwg=
+			</data>
+		</dict>
+		<key>Resources/presets/tropical_raw.xmp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			aRj5PevEMxTWoxowOAAu1Cnk7KWgwO0F1wuoLweXpB4=
+			</data>
+		</dict>
+		<key>Resources/python3.14</key>
+		<dict>
+			<key>symlink</key>
+			<string>../Frameworks/python3.14</string>
+		</dict>
+		<key>Resources/shiboken6</key>
+		<dict>
+			<key>symlink</key>
+			<string>../Frameworks/shiboken6</string>
+		</dict>
+	</dict>
+	<key>rules</key>
+	<dict>
+		<key>^Resources/</key>
+		<true/>
+		<key>^Resources/.*\.lproj/</key>
+		<dict>
+			<key>optional</key>
+			<true/>
+			<key>weight</key>
+			<real>1000</real>
+		</dict>
+		<key>^Resources/.*\.lproj/locversion.plist$</key>
+		<dict>
+			<key>omit</key>
+			<true/>
+			<key>weight</key>
+			<real>1100</real>
+		</dict>
+		<key>^Resources/Base\.lproj/</key>
+		<dict>
+			<key>weight</key>
+			<real>1010</real>
+		</dict>
+		<key>^version.plist$</key>
+		<true/>
+	</dict>
+	<key>rules2</key>
+	<dict>
+		<key>.*\.dSYM($|/)</key>
+		<dict>
+			<key>weight</key>
+			<real>11</real>
+		</dict>
+		<key>^(.*/)?\.DS_Store$</key>
+		<dict>
+			<key>omit</key>
+			<true/>
+			<key>weight</key>
+			<real>2000</real>
+		</dict>
+		<key>^(Frameworks|SharedFrameworks|PlugIns|Plug-ins|XPCServices|Helpers|MacOS|Library/(Automator|Spotlight|LoginItems))/</key>
+		<dict>
+			<key>nested</key>
+			<true/>
+			<key>weight</key>
+			<real>10</real>
+		</dict>
+		<key>^.*</key>
+		<true/>
+		<key>^Info\.plist$</key>
+		<dict>
+			<key>omit</key>
+			<true/>
+			<key>weight</key>
+			<real>20</real>
+		</dict>
+		<key>^PkgInfo$</key>
+		<dict>
+			<key>omit</key>
+			<true/>
+			<key>weight</key>
+			<real>20</real>
+		</dict>
+		<key>^Resources/</key>
+		<dict>
+			<key>weight</key>
+			<real>20</real>
+		</dict>
+		<key>^Resources/.*\.lproj/</key>
+		<dict>
+			<key>optional</key>
+			<true/>
+			<key>weight</key>
+			<real>1000</real>
+		</dict>
+		<key>^Resources/.*\.lproj/locversion.plist$</key>
+		<dict>
+			<key>omit</key>
+			<true/>
+			<key>weight</key>
+			<real>1100</real>
+		</dict>
+		<key>^Resources/Base\.lproj/</key>
+		<dict>
+			<key>weight</key>
+			<real>1010</real>
+		</dict>
+		<key>^[^/]+$</key>
+		<dict>
+			<key>nested</key>
+			<true/>
+			<key>weight</key>
+			<real>10</real>
+		</dict>
+		<key>^embedded\.provisionprofile$</key>
+		<dict>
+			<key>weight</key>
+			<real>20</real>
+		</dict>
+		<key>^version\.plist$</key>
+		<dict>
+			<key>weight</key>
+			<real>20</real>
+		</dict>
+	</dict>
+</dict>
+</plist>
