@@ -7,9 +7,9 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QLabel, QVBoxLayout, QWidget
 
-from zeroclick.motor_previews import ColaPreviews
-from zeroclick.orquestador import Look
-from zeroclick.resultado import Success
+from controller.motor_previews import ColaPreviews
+from model.orquestador import Look
+from utils.resultado import Success
 
 
 class VisorComparativo(QWidget):

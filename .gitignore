@@ -24,11 +24,11 @@ fotos_procesadas/*
 !fotos_procesadas/.gitkeep
 
 # Coleccion de terceros descargada (403MB, reproducible con el README)
-luts/HaldCLUT/
+src/assets/luts/HaldCLUT/
 
 # XMP generados: reproducibles con presets.py / peliculas.py, no hace falta versionarlos
-presets/*.xmp
-presets/peliculas/
+src/assets/presets/*.xmp
+src/assets/presets/peliculas/
 
 build/
 dist/

@@ -4,9 +4,9 @@ import sys
 
 from PySide6.QtWidgets import QApplication, QMessageBox
 
-from zeroclick.plataforma import detectar_darktable
-from zeroclick.resultado import Success
-from zeroclick.ui.app import ZeroClickApp
+from utils.plataforma import detectar_darktable
+from utils.resultado import Success
+from view.app import ZeroClickApp
 
 
 def iniciar_app(test_mode=False) -> ZeroClickApp:

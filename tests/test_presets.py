@@ -10,7 +10,7 @@ import hashlib
 
 import pytest
 
-from zeroclick import presets as p
+from model import presets as p
 
 
 @pytest.mark.parametrize(

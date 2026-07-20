@@ -11,8 +11,8 @@ from pathlib import Path
 
 import pytest
 
-from zeroclick import orquestador
-from zeroclick.orquestador import (
+from model import orquestador
+from model.orquestador import (
     COMPLETO,
     SOCIAL,
     Look,

@@ -2,7 +2,7 @@
 
 from pytestqt.qtbot import QtBot
 
-from zeroclick.ui.progreso import DialogoProgreso
+from view.progreso import DialogoProgreso
 
 
 def test_dialogo_instantiation(qtbot: QtBot):

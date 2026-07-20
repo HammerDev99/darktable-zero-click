@@ -7,7 +7,7 @@ para que la suite sea portable a cualquier maquina."""
 
 import pytest
 
-from zeroclick import peliculas as p
+from model import peliculas as p
 
 CATALOGO_SINTETICO = {
     "Fuji Velvia 50": "Color/Fuji/Fuji Velvia 50.png",

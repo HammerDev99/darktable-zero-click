@@ -2,7 +2,7 @@
 
 from pytestqt.qtbot import QtBot
 
-from zeroclick.ui.panel_looks import PanelLooks
+from view.panel_looks import PanelLooks
 
 
 def test_panel_looks_instantiation(qtbot: QtBot):

@@ -6,14 +6,14 @@ CI eventualmente corra en Windows para probar esa rama (D5, Planning 02)."""
 
 from pathlib import Path
 
-from zeroclick.plataforma import detectar_darktable
-from zeroclick.resultado import Failure, Success
+from utils.plataforma import detectar_darktable
+from utils.resultado import Failure, Success
 
 
 def test_encuentra_ruta_conocida_de_la_plataforma(monkeypatch, tmp_path):
     ruta_falsa = tmp_path / "darktable-cli"
     ruta_falsa.touch()
-    monkeypatch.setattr("zeroclick.plataforma.RUTAS_CONOCIDAS", {"Darwin": [ruta_falsa]})
+    monkeypatch.setattr("utils.plataforma.RUTAS_CONOCIDAS", {"Darwin": [ruta_falsa]})
 
     resultado = detectar_darktable(sistema="Darwin")
 
@@ -22,7 +22,7 @@ def test_encuentra_ruta_conocida_de_la_plataforma(monkeypatch, tmp_path):
 
 
 def test_recurre_a_path_si_no_hay_ruta_conocida(monkeypatch):
-    monkeypatch.setattr("zeroclick.plataforma.RUTAS_CONOCIDAS", {})
+    monkeypatch.setattr("utils.plataforma.RUTAS_CONOCIDAS", {})
     monkeypatch.setattr("shutil.which", lambda _: "/usr/local/bin/darktable-cli")
 
     resultado = detectar_darktable(sistema="Darwin")
@@ -32,7 +32,7 @@ def test_recurre_a_path_si_no_hay_ruta_conocida(monkeypatch):
 
 
 def test_falla_con_mensaje_guiado_si_no_se_encuentra_en_ningun_lado(monkeypatch):
-    monkeypatch.setattr("zeroclick.plataforma.RUTAS_CONOCIDAS", {})
+    monkeypatch.setattr("utils.plataforma.RUTAS_CONOCIDAS", {})
     monkeypatch.setattr("shutil.which", lambda _: None)
 
     resultado = detectar_darktable(sistema="Windows")

@@ -4,8 +4,8 @@ from pathlib import Path
 
 from pytestqt.qtbot import QtBot
 
-from zeroclick.motor_previews import ColaPreviews
-from zeroclick.ui.visor import VisorComparativo
+from controller.motor_previews import ColaPreviews
+from view.visor import VisorComparativo
 
 
 def test_visor_instantiation(qtbot: QtBot):
@@ -27,7 +27,7 @@ def test_visor_solicita_preview(qtbot: QtBot, tmp_path: Path):
     foto = tmp_path / "foto.jpg"
     foto.write_bytes(b"data")
     
-    from zeroclick.orquestador import look_escena
+    from model.orquestador import look_escena
     look = look_escena("profundo")
     
     # Simular los XMPs requeridos por Look

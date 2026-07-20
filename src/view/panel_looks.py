@@ -2,8 +2,8 @@
 
 from PySide6.QtWidgets import QListWidget, QListWidgetItem, QTabWidget, QVBoxLayout, QWidget
 
-from zeroclick.peliculas import listar_peliculas
-from zeroclick.presets import PRESETS
+from model.peliculas import listar_peliculas
+from model.presets import PRESETS
 
 
 class PanelLooks(QWidget):
@@ -48,7 +48,7 @@ class PanelLooks(QWidget):
             self.lista_peliculas.addItem(item)
             
     def obtener_look_seleccionado(self):
-        from zeroclick.orquestador import look_escena, look_pelicula
+        from model.orquestador import look_escena, look_pelicula
         # 0 = Escenas, 1 = Películas
         idx = self.tabs.currentIndex()
         if idx == 0:

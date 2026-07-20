@@ -1,6 +1,6 @@
 """Biblioteca de presets profesionales para el flujo Zero-Click.
 
-Genera en presets/ un par de XMP por cada look (<nombre>_raw.xmp y <nombre>_jpg.xmp),
+Genera en src/assets/presets/ un par de XMP por cada look (<nombre>_raw.xmp y <nombre>_jpg.xmp),
 con parametros binarios empaquetados segun los structs reales de darktable 5.6.
 
 Uso:
@@ -37,8 +37,8 @@ import struct
 from dataclasses import dataclass, field
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent.parent  # raiz del proyecto (fotos_raw/, luts/, presets/)
-DIR_PRESETS = BASE_DIR / "presets"
+SRC_DIR = Path(__file__).resolve().parent.parent  # .../src
+DIR_PRESETS = SRC_DIR / "assets" / "presets"
 
 
 @dataclass(frozen=True)

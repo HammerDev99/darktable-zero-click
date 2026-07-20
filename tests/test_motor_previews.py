@@ -3,14 +3,14 @@
 import os
 from pathlib import Path
 
-from zeroclick.motor_previews import (
+from controller.motor_previews import (
     ColaPreviews,
     clave_cache,
     generar_preview,
     obtener_preview_cacheado,
 )
-from zeroclick.orquestador import Look
-from zeroclick.resultado import Failure, Success
+from model.orquestador import Look
+from utils.resultado import Failure, Success
 
 
 def _mock_look(tmp_path: Path) -> Look:
@@ -72,7 +72,7 @@ def test_generar_preview_exito(tmp_path: Path, monkeypatch):
         salida.write_text("preview_data")
         return (args[0], True, "ok")
 
-    monkeypatch.setattr("zeroclick.motor_previews.procesar_imagen", mock_procesar)
+    monkeypatch.setattr("controller.motor_previews.procesar_imagen", mock_procesar)
 
     resultado = generar_preview(foto, look, dt_cli, dir_cache)
     assert isinstance(resultado, Success)
@@ -91,7 +91,7 @@ def test_generar_preview_falla(tmp_path: Path, monkeypatch):
     def mock_procesar(*args, **kwargs):
         return (args[0], False, "error de darktable")
 
-    monkeypatch.setattr("zeroclick.motor_previews.procesar_imagen", mock_procesar)
+    monkeypatch.setattr("controller.motor_previews.procesar_imagen", mock_procesar)
 
     resultado = generar_preview(foto, look, dt_cli, dir_cache)
     assert isinstance(resultado, Failure)
@@ -109,7 +109,7 @@ def test_cola_previews_encola_y_retorna_futuro(tmp_path: Path, monkeypatch):
     def mock_generar(*args, **kwargs):
         return Success(dir_cache / "mock.jpg")
 
-    monkeypatch.setattr("zeroclick.motor_previews.generar_preview", mock_generar)
+    monkeypatch.setattr("controller.motor_previews.generar_preview", mock_generar)
 
     cola = ColaPreviews(workers=1)
     futuro = cola.encolar(foto, look, dt_cli, dir_cache)
@@ -134,7 +134,7 @@ def test_cola_previews_cancelar_pendientes(tmp_path: Path, monkeypatch):
         time.sleep(0.5)
         return Success(dir_cache / "mock.jpg")
 
-    monkeypatch.setattr("zeroclick.motor_previews.generar_preview", mock_generar)
+    monkeypatch.setattr("controller.motor_previews.generar_preview", mock_generar)
 
     # Solo 1 worker, así el segundo trabajo queda pendiente
     cola = ColaPreviews(workers=1)

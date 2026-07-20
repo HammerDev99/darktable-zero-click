@@ -36,7 +36,6 @@ known-first-party = ["model", "view", "controller", "utils"]
 [tool.mypy]
 python_version = "3.10"
 files = ["src", "tests"]
-exclude = ["^src/__main__\\.py$"]
 mypy_path = "src"
 explicit_package_bases = true
 ignore_missing_imports = true

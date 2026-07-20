@@ -1,11 +1,11 @@
 import sys
 from pathlib import Path
 
-# Ajusta el path para importar
-sys.path.insert(0, str(Path(__file__).parent.parent))
+# Ajusta el path para importar (src/ tras la migracion a MVC del Sprint 06)
+sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
-from zeroclick.orquestador import Tamano, look_pelicula, procesar_imagen
-from zeroclick.plataforma import detectar_darktable
+from model.orquestador import Tamano, look_pelicula, procesar_imagen
+from utils.plataforma import detectar_darktable
 
 
 def main():
@@ -24,7 +24,7 @@ def main():
     img_prueba = list(dir_raw.glob("*.*"))[0]
     
     # Crear look natural
-    from zeroclick.orquestador import look_escena
+    from model.orquestador import look_escena
     look_nat = look_escena("natural")
     salida_nat = Path("test_output_nat.jpg")
     if salida_nat.exists():

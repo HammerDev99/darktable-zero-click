@@ -2,10 +2,10 @@
 
 
 a = Analysis(
-    ['zeroclick/ui/main.py'],
+    ['src/__main__.py'],
     pathex=[],
     binaries=[],
-    datas=[('presets', 'presets'), ('luts', 'luts')],
+    datas=[('src/assets', 'src/assets')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},

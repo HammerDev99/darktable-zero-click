@@ -26,10 +26,10 @@ class ZeroClickApp(QMainWindow):
         # Central widget and layout
         from PySide6.QtWidgets import QHBoxLayout, QPushButton, QVBoxLayout, QWidget
 
-        from zeroclick.motor_previews import ColaPreviews
-        from zeroclick.ui.panel_looks import PanelLooks
-        from zeroclick.ui.selector import SelectorFotos
-        from zeroclick.ui.visor import VisorComparativo
+        from controller.motor_previews import ColaPreviews
+        from view.panel_looks import PanelLooks
+        from view.selector import SelectorFotos
+        from view.visor import VisorComparativo
         
         central = QWidget()
         self.setCentralWidget(central)
@@ -96,8 +96,8 @@ class ZeroClickApp(QMainWindow):
         from PySide6.QtCore import Qt
         from PySide6.QtWidgets import QMessageBox
 
-        from zeroclick.orquestador import DIR_SALIDA, SOCIAL, ejecutar_lote
-        from zeroclick.ui.progreso import DialogoProgreso
+        from model.orquestador import DIR_SALIDA, SOCIAL, ejecutar_lote
+        from view.progreso import DialogoProgreso
 
         fotos = [Path(self.selector.lista_fotos.item(i).data(Qt.ItemDataRole.UserRole))
                  for i in range(self.selector.lista_fotos.count())]
@@ -131,7 +131,7 @@ class ZeroClickApp(QMainWindow):
     def _on_lote_terminado(self, ok: int, errores: int):
         from PySide6.QtWidgets import QMessageBox
 
-        from zeroclick.orquestador import DIR_SALIDA
+        from model.orquestador import DIR_SALIDA
 
         self.btn_procesar.setEnabled(True)
         if self._dialogo_lote is not None:

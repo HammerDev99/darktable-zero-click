@@ -8,8 +8,8 @@ import os
 from concurrent.futures import Future, ThreadPoolExecutor
 from pathlib import Path
 
-from zeroclick.orquestador import Look, Tamano, procesar_imagen
-from zeroclick.resultado import Failure, Result, Success
+from model.orquestador import Look, Tamano, procesar_imagen
+from utils.resultado import Failure, Result, Success
 
 # Bounds sugeridos para preview (rápido de renderizar, suficiente para UI)
 PREVIEW_TAMANO = Tamano(ancho=720, alto=720, calidad=80)

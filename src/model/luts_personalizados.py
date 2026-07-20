@@ -16,8 +16,9 @@ Uso:
 
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent.parent  # raiz del proyecto (fotos_raw/, luts/, presets/)
-DIR_CUSTOM = BASE_DIR / "luts" / "Custom"
+SRC_DIR = Path(__file__).resolve().parent.parent  # .../src
+BASE_DIR = SRC_DIR.parent  # raiz del proyecto, para mensajes relativos
+DIR_CUSTOM = SRC_DIR / "assets" / "luts" / "Custom"
 
 
 def _smoothstep(x):

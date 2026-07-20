@@ -4,7 +4,7 @@ from pathlib import Path
 
 from PySide6.QtWidgets import QListWidget, QListWidgetItem, QPushButton, QVBoxLayout, QWidget
 
-from zeroclick.orquestador import EXT_JPG, EXT_RAW, LADO_LARGO_REDES, dimensiones_jpg
+from model.orquestador import EXT_JPG, EXT_RAW, LADO_LARGO_REDES, dimensiones_jpg
 
 
 class SelectorFotos(QWidget):

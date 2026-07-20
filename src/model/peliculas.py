@@ -17,7 +17,7 @@ import struct
 import unicodedata
 from pathlib import Path
 
-from zeroclick.presets import (
+from model.presets import (
     build_xmp,
     denoiseprofile_v12_auto,
     diffuse_v2,
@@ -25,8 +25,8 @@ from zeroclick.presets import (
     toneequal_v2,
 )
 
-BASE_DIR = Path(__file__).resolve().parent.parent  # raiz del proyecto (fotos_raw/, luts/, presets/)
-DIR_LUTS = BASE_DIR / "luts"
+SRC_DIR = Path(__file__).resolve().parent.parent  # .../src
+DIR_LUTS = SRC_DIR / "assets" / "luts"
 
 EXT_LUT = {".png", ".cube", ".3dl"}
 

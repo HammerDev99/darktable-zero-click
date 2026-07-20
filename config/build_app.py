@@ -7,16 +7,15 @@ from pathlib import Path
 
 def empaquetar():
     """Ejecuta PyInstaller para generar el ejecutable .app en macOS."""
-    root_dir = Path(__file__).parent.resolve()
-    
+    root_dir = Path(__file__).resolve().parent.parent  # config/ -> raiz del proyecto
+
     cmd = [
         "pyinstaller",
         "--noconfirm",
         "--windowed",
         "--name=ZeroClick",
-        "--add-data=presets:presets",
-        "--add-data=luts:luts",
-        "zeroclick/ui/main.py"
+        "--add-data=src/assets:src/assets",
+        "src/__main__.py",
     ]
     
     env = os.environ.copy()

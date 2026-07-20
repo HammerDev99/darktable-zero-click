@@ -34,16 +34,17 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
-from zeroclick import peliculas
-from zeroclick.plataforma import detectar_darktable
-from zeroclick.presets import PRESETS
-from zeroclick.resultado import Failure, Success
+from model import peliculas
+from model.presets import PRESETS
+from utils.plataforma import detectar_darktable
+from utils.resultado import Failure, Success
 
-BASE_DIR = Path(__file__).resolve().parent.parent  # raiz del proyecto (fotos_raw/, luts/, presets/)
+SRC_DIR = Path(__file__).resolve().parent.parent  # .../src
+BASE_DIR = SRC_DIR.parent  # raiz del proyecto (fotos_raw/, fotos_procesadas/)
 DIR_ENTRADA = BASE_DIR / "fotos_raw"
 DIR_SALIDA = BASE_DIR / "fotos_procesadas"
-DIR_PRESETS = BASE_DIR / "presets"
-DIR_LUTS = BASE_DIR / "luts"
+DIR_PRESETS = SRC_DIR / "assets" / "presets"
+DIR_LUTS = SRC_DIR / "assets" / "luts"
 DIR_XMP_PELICULAS = DIR_PRESETS / "peliculas"
 
 EXT_RAW = {".cr2", ".cr3", ".nef", ".arw", ".dng", ".raf",

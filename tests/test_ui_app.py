@@ -6,7 +6,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QListWidgetItem, QMessageBox
 from pytestqt.qtbot import QtBot
 
-from zeroclick.ui.app import ZeroClickApp
+from view.app import ZeroClickApp
 
 
 def test_procesar_lote_sin_fotos_avisa_y_no_arranca_hilo(qtbot: QtBot, monkeypatch):
@@ -35,7 +35,7 @@ def test_procesar_lote_ejecuta_en_hilo_y_reporta_resultado(qtbot: QtBot, tmp_pat
                 al_completar(entrada, True, "ok")
         return len(trabajos), 0
 
-    monkeypatch.setattr("zeroclick.orquestador.ejecutar_lote", _ejecutar_lote_falso)
+    monkeypatch.setattr("model.orquestador.ejecutar_lote", _ejecutar_lote_falso)
 
     app = ZeroClickApp(dt_cli=Path("/dummy/darktable-cli"))
     qtbot.addWidget(app)

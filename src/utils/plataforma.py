@@ -10,7 +10,7 @@ import platform
 import shutil
 from pathlib import Path
 
-from zeroclick.resultado import Failure, Result, Success
+from utils.resultado import Failure, Result, Success
 
 RUTAS_CONOCIDAS: dict[str, list[Path]] = {
     "Darwin": [Path("/Applications/darktable.app/Contents/MacOS/darktable-cli")],

@@ -2,7 +2,7 @@
 
 from pytestqt.qtbot import QtBot
 
-from zeroclick.ui.main import iniciar_app
+from view.main import iniciar_app
 
 
 def test_main_inicializa_app(qtbot: QtBot):
@@ -10,9 +10,9 @@ def test_main_inicializa_app(qtbot: QtBot):
     from pathlib import Path
     from unittest.mock import patch
 
-    from zeroclick.resultado import Success
-    
-    with patch("zeroclick.ui.main.detectar_darktable") as mock_detectar:
+    from utils.resultado import Success
+
+    with patch("view.main.detectar_darktable") as mock_detectar:
         mock_detectar.return_value = Success(Path("/mock/darktable-cli"))
         
         # iniciar_app debe configurar la UI principal

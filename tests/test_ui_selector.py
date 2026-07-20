@@ -4,8 +4,8 @@ from pathlib import Path
 
 from pytestqt.qtbot import QtBot
 
-from zeroclick.ui.app import ZeroClickApp
-from zeroclick.ui.selector import SelectorFotos
+from view.app import ZeroClickApp
+from view.selector import SelectorFotos
 
 
 def _jpeg_sintetico(ancho: int, alto: int) -> bytes:
