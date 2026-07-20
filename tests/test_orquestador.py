@@ -298,3 +298,100 @@ def test_modulos_de_look_look_desconocido_no_revienta(tmp_path):
     modulos = modulos_de_look(look, Path("foto.jpg"))
 
     assert isinstance(modulos, list)
+
+
+# --- SPEC-S08-G04: Tamano.formato + procesar_imagen multi-formato ---
+
+def test_tamano_formato_default_es_jpg():
+    assert Tamano(ancho=1, alto=1, calidad=1).formato == "jpg"
+
+
+def _stub_subprocess_graba_comando(comandos_capturados):
+    """subprocess.run falso: registra el comando y crea el archivo que
+    darktable-cli habria producido (agregando la extension al arg de salida,
+    nunca reemplazandola — ver Planning 04, spike)."""
+    class _Resultado:
+        returncode = 0
+        stderr = ""
+
+    def _run(comando, **kwargs):
+        comandos_capturados.append(comando)
+        idx_salida = comando.index("--width") - 1  # justo antes de --width
+        base = comando[idx_salida]
+        if "--out-ext" in comando:
+            ext = comando[comando.index("--out-ext") + 1]
+            Path(f"{base}.{ext}").write_bytes(b"resultado")
+        else:
+            Path(base).write_bytes(b"resultado")
+        return _Resultado()
+
+    return _run
+
+
+def test_procesar_imagen_formato_default_no_pasa_out_ext(tmp_path, monkeypatch):
+    """Comportamiento default (formato='jpg') identico al actual: sin --out-ext,
+    la ruta de salida se usa tal cual la paso el llamador."""
+    entrada = tmp_path / "foto.jpg"
+    entrada.write_bytes(b"origen")
+    salida = tmp_path / "salida.jpg"
+    xmp = tmp_path / "look.xmp"
+    xmp.write_bytes(b"xmp")
+    look = Look(tipo="escena", slug="dummy", etiqueta="Dummy", xmp_raw=xmp, xmp_jpg=xmp)
+
+    comandos = []
+    monkeypatch.setattr(orquestador.subprocess, "run", _stub_subprocess_graba_comando(comandos))
+
+    _, exito, mensaje = procesar_imagen(entrada, salida, look, 2, COMPLETO,
+                                        Path("/usr/bin/darktable-cli"))
+
+    assert exito
+    assert mensaje == "salida.jpg"
+    assert "--out-ext" not in comandos[0]
+    assert comandos[0][3] == str(salida)
+
+
+def test_procesar_imagen_formato_png_pasa_out_ext_y_arma_ruta_sin_extension(tmp_path, monkeypatch):
+    entrada = tmp_path / "foto.jpg"
+    entrada.write_bytes(b"origen")
+    salida = tmp_path / "salida.png"
+    xmp = tmp_path / "look.xmp"
+    xmp.write_bytes(b"xmp")
+    look = Look(tipo="escena", slug="dummy", etiqueta="Dummy", xmp_raw=xmp, xmp_jpg=xmp)
+
+    comandos = []
+    monkeypatch.setattr(orquestador.subprocess, "run", _stub_subprocess_graba_comando(comandos))
+
+    tamano_png = Tamano(ancho=800, alto=800, calidad=90, formato="png")
+    _, exito, mensaje = procesar_imagen(entrada, salida, look, 2, tamano_png,
+                                        Path("/usr/bin/darktable-cli"))
+
+    assert exito
+    assert mensaje == "salida.png"
+    comando = comandos[0]
+    assert comando[comando.index("--out-ext") + 1] == "png"
+    # darktable agrega la extension, no la reemplaza: el argumento de salida
+    # que se le pasa NO debe llevar ".png" ya puesto (si no, quedaria "salida.png.png")
+    assert not comando[3].endswith(".png")
+
+
+def test_procesar_imagen_normaliza_extension_de_salida_al_formato_pedido(tmp_path, monkeypatch):
+    """Si el llamador pasa una extension que no coincide con tamano.formato,
+    procesar_imagen la corrige — evita buscar el archivo bajo la extension
+    equivocada y reportar 'no genero salida' con el proceso ya exitoso."""
+    entrada = tmp_path / "foto.jpg"
+    entrada.write_bytes(b"origen")
+    salida_pedida = tmp_path / "salida.jpg"  # no coincide con formato="png"
+    xmp = tmp_path / "look.xmp"
+    xmp.write_bytes(b"xmp")
+    look = Look(tipo="escena", slug="dummy", etiqueta="Dummy", xmp_raw=xmp, xmp_jpg=xmp)
+
+    comandos = []
+    monkeypatch.setattr(orquestador.subprocess, "run", _stub_subprocess_graba_comando(comandos))
+
+    tamano_png = Tamano(ancho=800, alto=800, calidad=90, formato="png")
+    _, exito, mensaje = procesar_imagen(entrada, salida_pedida, look, 2, tamano_png,
+                                        Path("/usr/bin/darktable-cli"))
+
+    assert exito
+    assert (tmp_path / "salida.png").exists()
+    assert mensaje == "salida.png"
