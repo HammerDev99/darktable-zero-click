@@ -14,14 +14,11 @@ __pycache__/
 .claude/
 .agents/
 
-# XMP roto de la version inicial, superseded por presets.py (ver README)
-master_auto.xml
-
 # Datos de entrada/salida personales — fotos reales, no pertenecen al repo
-fotos_raw/*
-!fotos_raw/.gitkeep
-fotos_procesadas/*
-!fotos_procesadas/.gitkeep
+data/fotos_raw/*
+!data/fotos_raw/.gitkeep
+data/fotos_procesadas/*
+!data/fotos_procesadas/.gitkeep
 
 # Coleccion de terceros descargada (403MB, reproducible con el README)
 src/assets/luts/HaldCLUT/

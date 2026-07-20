@@ -40,9 +40,10 @@ from utils.plataforma import detectar_darktable
 from utils.resultado import Failure, Success
 
 SRC_DIR = Path(__file__).resolve().parent.parent  # .../src
-BASE_DIR = SRC_DIR.parent  # raiz del proyecto (fotos_raw/, fotos_procesadas/)
-DIR_ENTRADA = BASE_DIR / "fotos_raw"
-DIR_SALIDA = BASE_DIR / "fotos_procesadas"
+BASE_DIR = SRC_DIR.parent  # raiz del proyecto
+DIR_DATOS = BASE_DIR / "data"  # fotos_raw/, fotos_procesadas/: datos personales, no assets
+DIR_ENTRADA = DIR_DATOS / "fotos_raw"
+DIR_SALIDA = DIR_DATOS / "fotos_procesadas"
 DIR_PRESETS = SRC_DIR / "assets" / "presets"
 DIR_LUTS = SRC_DIR / "assets" / "luts"
 DIR_XMP_PELICULAS = DIR_PRESETS / "peliculas"

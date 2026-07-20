@@ -1,7 +1,7 @@
 """Tests de orquestador.py (SPEC-S02-A3).
 
 dimensiones_jpg se prueba con JPEGs sinteticos construidos byte a byte, no con
-fotos reales: fotos_raw/ esta gitignored (contenido personal), asi que un
+fotos reales: data/fotos_raw/ esta gitignored (contenido personal), asi que un
 clon fresco del repo no las tiene. Los bytes sinteticos son validos hasta el
 marcador SOF0 (el parser retorna ahi mismo, nunca llega a necesitar datos de
 imagen reales)."""
