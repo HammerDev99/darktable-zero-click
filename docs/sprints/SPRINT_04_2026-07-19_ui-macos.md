@@ -26,7 +26,7 @@ Sprint 04 (Fase C): `[                                        ]` 0% (0/4 SPECs)
 | Fecha | SPEC | Descripción | Tests |
 |-------|------|-------------|:-----:|
 | 2026-07-19 | SPEC-S04-C1 | Selector de fotos básico con alerta de upscale | +3 |
-| | SPEC-S04-C2 | | |
+| 2026-07-19 | SPEC-S04-C2 | Panel de looks con Escenas y Películas | +3 |
 | | SPEC-S04-C3 | | |
 | | SPEC-S04-C4 | | |
 
@@ -68,7 +68,7 @@ Sprint 04 (Fase C): `[                                        ]` 0% (0/4 SPECs)
 | **Origen** | Planning 02, Fase C |
 | **Archivos** | `zeroclick/ui/panel_looks.py`, `tests/test_ui_panel_looks.py` |
 | **Prioridad** | P1 |
-| **Estado** | `[ ]` pendiente |
+| **Estado** | `[x]` completado |
 
 **Cambios requeridos**:
 1. Implementar dos pestañas en PySide6: Escenas y Películas.
@@ -76,9 +76,9 @@ Sprint 04 (Fase C): `[                                        ]` 0% (0/4 SPECs)
 3. Poblar películas desde `listar_peliculas()`.
 
 **Criterios de aceptación**:
-- [ ] Muestra las 8 escenas correctamente.
-- [ ] Permite buscar/filtrar las 294+ películas.
-- [ ] Tests usando `pytest-qt`.
+- [x] Muestra las 8 escenas correctamente.
+- [x] Permite buscar/filtrar las 294+ películas.
+- [x] Tests usando `pytest-qt`.
 
 ---
 
