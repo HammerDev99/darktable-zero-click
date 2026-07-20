@@ -15,7 +15,7 @@ from zeroclick.resultado import Failure, Success
 class VisorComparativo(QWidget):
     """Muestra la imagen procesada e integra la ColaPreviews."""
     
-    _preview_listo = Signal(object)  # Despacha el Result al hilo principal
+    _preview_listo = Signal(bool, str)  # (exito, ruta_o_error)
 
     def __init__(self, cola: ColaPreviews):
         super().__init__()
@@ -44,14 +44,22 @@ class VisorComparativo(QWidget):
         
         def callback(fut: Future):
             if not fut.cancelled() and fut == self._futuro_actual:
-                self._preview_listo.emit(fut.result())
+                try:
+                    res = fut.result()
+                    if isinstance(res, Success):
+                        self._preview_listo.emit(True, str(res.valor))
+                    else:
+                        self._preview_listo.emit(False, str(res.error))
+                except Exception as e:
+                    self._preview_listo.emit(False, str(e))
                 
         futuro.add_done_callback(callback)
         
-    def _al_completar_preview(self, resultado):
-        if isinstance(resultado, Success):
-            self.lbl_estado.setText(f"Listo: {resultado.valor.name}")
-            pixmap = QPixmap(str(resultado.valor))
+    def _al_completar_preview(self, exito: bool, msj: str):
+        if exito:
+            ruta = Path(msj)
+            self.lbl_estado.setText(f"Listo: {ruta.name}")
+            pixmap = QPixmap(msj)
             self.lbl_imagen.setPixmap(pixmap.scaled(720, 720, Qt.AspectRatioMode.KeepAspectRatio))
-        elif isinstance(resultado, Failure):
-            self.lbl_estado.setText(f"Error: {resultado.error}")
+        else:
+            self.lbl_estado.setText(f"Error: {msj}")
