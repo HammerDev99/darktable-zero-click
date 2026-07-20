@@ -1,0 +1,149 @@
+# Sprint 08 — Logs internos, progreso de renderizado y exportación flexible
+
+**Fecha inicio**: 2026-07-20
+**Objetivo**: Registro interno del procesamiento en segundo plano, progreso
+intuitivo en el visor (módulos aplicados + indicador honesto), evaluación y
+mejora del renderizado de lotes, exportación individual multi-formato, y
+selección de carpeta/resolución de exportación desde la UI.
+**Planning**: `docs/plannings/PLANNING_04_2026-07-20_logs-progreso-exportacion.md` — Fase G
+**Metodología**: SDD / CDAID v2
+
+## Estado General
+
+Sprint 08 (Fase G): `[                                        ]` 0% (0/6 SPECs)
+(G-00 ya resuelto fuera de este sprint, no cuenta en el total — ver Planning 04)
+
+| SPEC | Total | Completados |
+|------|:-----:|:-----------:|
+| G-01 — Logs internos | 1 | 0 |
+| G-05/G-06 — Carpeta y resolución de exportación | 1 | 0 |
+| G-02 — Progreso intuitivo del visor | 1 | 0 |
+| G-04 — Exportación individual multi-formato | 1 | 0 |
+| G-03 — Renderizado de lotes más ágil | 1 | 0 |
+
+## Baseline (antes de este sprint)
+
+| Métrica | Valor |
+|---|:---:|
+| Tests automatizados | 60 |
+| `ruff check` | limpio |
+| `mypy` | limpio |
+
+## Registro de Progreso
+
+| Fecha | SPEC | Descripción | Tests |
+|-------|------|-------------|:-----:|
+
+## Métricas de Verificación
+
+| Métrica | Pre-Sprint | Post-Sprint | Delta |
+|---------|:----------:|:-----------:|:-----:|
+| Tests | 60 | — | — |
+| `ruff check` | limpio | — | — |
+| `mypy` | limpio | — | — |
+
+---
+
+## SPEC-S08-G01: Sistema de logs internos
+
+| Campo | Valor |
+|-------|-------|
+| **Origen** | Planning 04, D1, G-01 |
+| **Archivos** | `src/utils/logging_config.py` (nuevo), `src/model/orquestador.py`, `src/view/main.py` |
+| **Prioridad** | P1 |
+| **Estado** | `[ ]` pendiente |
+
+**Cambios requeridos**:
+1. `configurar_logging() -> logging.Logger` en `src/utils/logging_config.py`: `RotatingFileHandler` (5MB × 3 backups) apuntando al directorio de logs del SO (macOS: `~/Library/Logs/ZeroClick/`), más un `StreamHandler` a stdout para el uso interactivo del CLI.
+2. `ejecutar_lote()` y `procesar_imagen()` (`model/orquestador.py`) reemplazan sus `print()` informativos por llamadas al logger (`info` para éxito, `warning`/`error` para fallos), sin quitar la salida visible del CLI.
+3. `iniciar_app()` (`view/main.py`) llama a `configurar_logging()` una vez al arranque.
+
+**Criterios de aceptación**:
+- [ ] `configurar_logging()` crea el directorio de logs si no existe y devuelve un logger configurado con rotación.
+- [ ] Una invocación de `procesar_imagen()` (mockeada en test) deja un registro `info`/`error` según el resultado.
+- [ ] El CLI sigue imprimiendo a stdout igual que antes (no se pierde salida interactiva).
+
+---
+
+## SPEC-S08-G05-G06: Carpeta y resolución de exportación seleccionables
+
+| Campo | Valor |
+|-------|-------|
+| **Origen** | Planning 04, D5, D6, G-05, G-06 |
+| **Archivos** | `src/view/app.py` |
+| **Prioridad** | P1 |
+| **Estado** | `[ ]` pendiente |
+
+**Cambios requeridos**:
+1. Botón "Elegir carpeta de salida" junto a "Procesar lote"; usa `QFileDialog.getExistingDirectory`, guarda la elección en `QSettings` (clave `carpeta_salida`), default `DIR_SALIDA` si nunca se eligió.
+2. `QComboBox` con "Redes (1080×1920)" / "Completa (resolución original)", mapeado a `SOCIAL`/`COMPLETO` de `model.orquestador`.
+3. `_procesar_lote()` usa la carpeta y el tamaño elegidos en vez de `DIR_SALIDA`/`SOCIAL` fijos.
+
+**Criterios de aceptación**:
+- [ ] Elegir una carpeta distinta hace que `_procesar_lote()` escriba ahí (verificable inyectando la carpeta en el test, sin diálogo real).
+- [ ] Elegir "Completa" pasa `COMPLETO` a `ejecutar_lote()` en vez de `SOCIAL`.
+- [ ] Sin ninguna elección explícita, el comportamiento por defecto es idéntico al actual (retrocompatible).
+
+---
+
+## SPEC-S08-G02: Progreso intuitivo en el visor
+
+| Campo | Valor |
+|-------|-------|
+| **Origen** | Planning 04, D2, G-02 |
+| **Archivos** | `src/model/orquestador.py` (o `presets.py`), `src/view/visor.py`, `src/view/progreso.py` |
+| **Prioridad** | P2 |
+| **Estado** | `[ ]` pendiente |
+
+**Cambios requeridos**:
+1. `modulos_de_look(look) -> list[str]`: traduce los campos activos de una `Escena` (o la base neutra + lut3d de una película) a nombres legibles.
+2. `VisorComparativo.cargar_preview()` muestra esa lista bajo "Generando preview..." apenas se encola el trabajo.
+3. Barra de progreso indeterminada (`setRange(0,0)`) en vez de porcentaje inventado; opcional contador de segundos transcurridos.
+
+**Criterios de aceptación**:
+- [ ] `modulos_de_look()` devuelve nombres legibles para al menos 2 escenas con distinta combinación de módulos activos.
+- [ ] El label de estado del visor incluye la lista de módulos al iniciar `cargar_preview()`, antes de que termine el procesamiento.
+- [ ] Ningún string en el código nuevo muestra un `%` de avance fabricado.
+
+---
+
+## SPEC-S08-G04: Exportación individual multi-formato
+
+| Campo | Valor |
+|-------|-------|
+| **Origen** | Planning 04, D4, G-04 |
+| **Archivos** | `src/model/orquestador.py` (`Tamano`, `procesar_imagen`), `src/view/app.py` o `src/view/visor.py` |
+| **Prioridad** | P2 |
+| **Estado** | `[ ]` pendiente |
+
+**Cambios requeridos**:
+1. `Tamano` gana campo `formato: str = "jpg"` (retrocompatible).
+2. `procesar_imagen()` pasa `--out-ext <formato>` a darktable-cli cuando `formato != "jpg"`, y arma el nombre base de salida sin extensión (darktable la agrega, no la reemplaza — ver Planning 04, spike).
+3. Acción "Exportar foto actual" en la UI (reusa `procesar_imagen()` directo, no pasa por `ejecutar_lote`) + combo de formato (JPEG/PNG/TIFF).
+
+**Criterios de aceptación**:
+- [ ] `Tamano(formato="png")` produce un comando con `--out-ext png` (verificable interceptando el comando construido, sin llamar a darktable real).
+- [ ] El comportamiento default (`formato="jpg"`) es idéntico al actual — sin `--out-ext`.
+- [ ] La UI puede exportar la foto seleccionada sin tener que cargar/seleccionar toda una carpeta como lote.
+
+---
+
+## SPEC-S08-G03: Renderizado de lotes más ágil
+
+| Campo | Valor |
+|-------|-------|
+| **Origen** | Planning 04, D3, G-03 |
+| **Archivos** | `src/model/orquestador.py` (`ejecutar_lote`) |
+| **Prioridad** | P3 (mayor riesgo, se ejecuta último) |
+| **Estado** | `[ ]` pendiente |
+
+**Cambios requeridos**:
+1. Agrupar los trabajos de `ejecutar_lote()` por `look.slug`.
+2. Por cada grupo, invocar `darktable-cli` una sola vez sobre una carpeta temporal con sidecars `<archivo>.<ext>.xmp` por foto (patrón verificado en el spike de Planning 04), en vez de un proceso por foto.
+3. `MAX_WORKERS` sigue paralelizando entre grupos (looks distintos), no entre fotos de un mismo grupo.
+4. Verificación visual real contra darktable-cli antes de cerrar el gate (no solo confiar en el spike del planning) — obligatorio por el riesgo P3 anotado.
+
+**Criterios de aceptación**:
+- [ ] Un lote con 2 looks distintos produce exactamente 2 invocaciones a darktable-cli (mockeado en test), no una por foto.
+- [ ] Cada foto procesada tiene el look correcto aplicado (verificado visualmente contra darktable-cli real, no solo mockeado).
+- [ ] El callback `al_completar` sigue disparando una vez por foto, con el mismo contrato que hoy (no rompe `_on_progreso_foto` de la UI).

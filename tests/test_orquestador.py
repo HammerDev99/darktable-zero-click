@@ -131,3 +131,26 @@ def test_ejecutar_lote_sin_al_completar_no_falla(tmp_path, monkeypatch):
     ok, errores = ejecutar_lote(trabajos, SOCIAL, Path("/usr/bin/darktable-cli"))
 
     assert (ok, errores) == (1, 0)
+
+
+def test_ejecutar_lote_registra_en_el_logger(tmp_path, monkeypatch, caplog):
+    """SPEC-S08-G01: el registro de fondo no depende de que alguien haya
+    visto stdout en el momento — debe quedar en el logger 'zeroclick'."""
+    def _procesar_falso(entrada, salida, look, hilos_omp, tamano, darktable_cli):
+        return entrada, entrada.name != "falla.jpg", "detalle"
+
+    monkeypatch.setattr(orquestador, "procesar_imagen", _procesar_falso)
+
+    look = look_escena("natural")
+    trabajos = [
+        (tmp_path / "a.jpg", tmp_path / "a_out.jpg", look),
+        (tmp_path / "falla.jpg", tmp_path / "falla_out.jpg", look),
+    ]
+
+    with caplog.at_level("INFO", logger="zeroclick"):
+        ejecutar_lote(trabajos, SOCIAL, Path("/usr/bin/darktable-cli"))
+
+    mensajes = [r.message for r in caplog.records]
+    assert any("a.jpg" in m for m in mensajes)
+    assert any("falla.jpg" in m for m in mensajes)
+    assert any(r.levelname == "ERROR" for r in caplog.records)
