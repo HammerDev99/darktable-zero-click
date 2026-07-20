@@ -51,7 +51,7 @@ Paquete Python instalable (`zeroclick/`, cero dependencias en runtime), un solo 
 | Películas disponibles (`luts/`) | 294 (RawTherapee CC0) + 1 propia |
 | Módulos darktable integrados | 8 (denoise, haze, toneequal, diffuse, velvia, colorbalancergb, sigmoid, lut3d) |
 | Estructura | Paquete `zeroclick/` (instalable, `pip install -e .`) + shims de CLI en la raíz |
-| Tests automatizados | 54 (pytest, portables — sin depender de `luts/HaldCLUT/` ni fotos reales) |
+| Tests automatizados | 58 (pytest, portables — sin depender de `luts/HaldCLUT/` ni fotos reales) |
 | Quality gates | `pytest -x` + `ruff check .` + `mypy` — todos limpios |
 | Verificación | Gates automatizados + `darktable-cli -d params` + revisión visual + hash SHA-256 de regresión |
 | Repo | `github.com/HammerDev99/darktable-zero-click` (privado) |
