@@ -1,0 +1,378 @@
+# EdicionFotos — Zero-Click con Darktable
+
+Automatización de revelado fotográfico en segundo plano (sin abrir la interfaz
+de Darktable) orientada a contenido de **aventura, agua y adrenalina** para
+Instagram y TikTok. Un script escanea una carpeta de fotos, aplica un look
+elegido en paralelo sobre todos los núcleos del procesador, y entrega archivos
+listos para publicar.
+
+Este documento describe qué hace el proyecto, cómo se usa, y cómo está
+construido por dentro — pensado como insumo para portarlo a una aplicación de
+escritorio con interfaz gráfica y previsualización en vivo.
+
+---
+
+## 1. Filosofía: Zero-Click
+
+El objetivo es que el usuario **nunca abra Darktable**. Todo el revelado ocurre
+por línea de comandos (`darktable-cli`), que es el mismo motor de procesamiento
+que la aplicación gráfica, sin ventana. Un "look" completo (exposición,
+reducción de ruido, recuperación de sombras/luces, color, grano de película) se
+describe como un archivo `.xmp` que se envía junto a cada foto; el motor lee la
+receta y exporta el resultado.
+
+Sobre esa base hay dos maneras de producir un look, y el proyecto ofrece ambas:
+
+- **Escenas** (`presets.py`): looks curados a mano para agua/aventura, con
+  módulos que se auto-ajustan por foto (recuperación de sombras/luces, ruido
+  perfilado por ISO).
+- **Películas** (`peliculas.py`): emulaciones de película analógica real
+  (Velvia, Portra, Kodachrome...) aplicadas como tabla de color (LUT).
+
+---
+
+## 2. Requisitos
+
+- **macOS** con **Darktable 5.6** instalado en
+  `/Applications/darktable.app` (la ruta al binario CLI está fija en
+  `orquestador.py` → `DARKTABLE_CLI`; si Darktable vive en otro sitio, es el
+  único valor que hay que cambiar).
+- **Python 3.9+** (sin dependencias externas — solo librería estándar).
+
+---
+
+## 3. Estructura de carpetas
+
+```
+EdicionFotos/
+├── orquestador.py          # punto de entrada: CLI, concurrencia, invocación de darktable-cli
+├── presets.py               # 8 "escenas" curadas + constructores de parámetros binarios
+├── peliculas.py              # sistema de películas (LUTs) + resolución de nombres
+├── luts_personalizados.py    # generador de LUTs propios (curva + split-tone)
+│
+├── fotos_raw/                 # ENTRADA: fotos RAW o JPG a procesar
+├── fotos_procesadas/           # SALIDA: fotos procesadas, listas para publicar
+│   ├── previews/                 # muestras comparativas de --previews
+│   └── previews_peliculas/       # muestras comparativas de --previews-peliculas
+│
+├── presets/                    # XMP generados por presets.py (8 escenas × raw/jpg)
+│   └── peliculas/                # XMP de películas, generados al vuelo (cache)
+│
+└── luts/                       # LUTs de emulación de película
+    ├── HaldCLUT/                 # colección RawTherapee (294 archivos, CC0)
+    └── Custom/                   # LUTs propios (luts_personalizados.py)
+```
+
+---
+
+## 4. Guía de uso
+
+Antes de la primera vez: generar los XMP de las 8 escenas.
+
+```bash
+python3 presets.py
+```
+
+### Procesar un lote
+
+```bash
+python3 orquestador.py                    # lote completo, escena 'natural'
+python3 orquestador.py oceano             # lote completo, escena 'oceano'
+python3 orquestador.py oceano --completo  # resolución original (archivo/impresión)
+python3 orquestador.py --lista            # ver las 8 escenas y su descripción
+```
+
+Por defecto exporta a **1080×1920** (9:16, el formato de Reels/TikTok/Stories)
+con calidad JPEG 88 — Instagram recomprime cualquier imagen que pase de 1080 px
+de ancho o ~1.5 MB, así que entregar el tamaño exacto evita esa doble
+compresión.
+
+### Comparar looks antes de procesar el lote
+
+```bash
+python3 orquestador.py --previews                    # 1ª foto, las 8 escenas
+python3 orquestador.py --previews IMG_0145.jpg        # foto específica
+```
+
+### Películas (emulación analógica)
+
+```bash
+python3 orquestador.py --peliculas                    # listar las 294 disponibles
+python3 orquestador.py --pelicula "velvia 50"         # lote completo con esa película
+python3 orquestador.py --pelicula "portra 400 uc"     # búsqueda por palabras
+python3 orquestador.py --previews-peliculas IMG.jpg   # 10 películas curadas, comparativa
+```
+
+Los nombres de película llevan sufijos de revelado heredados de la colección:
+`+`/`++` = más contraste (push), `-`/`--` = menos (pull).
+
+### Generar un LUT propio
+
+```bash
+python3 luts_personalizados.py     # (re)genera los LUTs de luts/Custom/
+python3 orquestador.py --pelicula "zeroclick"   # usarlo como cualquier película
+```
+
+---
+
+## 5. Arquitectura interna
+
+### 5.1 El orquestador: concurrencia y aislamiento de procesos
+
+`orquestador.py` no reimplementa revelado fotográfico — es una capa de
+**orquestación** sobre `darktable-cli`. Por cada foto lanza un proceso `darktable-cli`
+independiente vía `subprocess.run`, coordinados con `ThreadPoolExecutor`
+(`MAX_WORKERS = 3`, cada uno con una fracción de los hilos OpenMP disponibles
+vía `OMP_NUM_THREADS`, para no saturar la máquina).
+
+El detalle no obvio: **cada proceso corre con su propia base de datos y
+directorio de configuración temporales** (`--configdir <tmp>`,
+`--library :memory:`). Sin esto, dos procesos de Darktable en paralelo chocan
+al intentar bloquear la base de datos SQLite compartida (`database is locked`).
+Cada llamada crea su `tempfile.mkdtemp()`, lo usa, y lo borra en un `finally`.
+
+```python
+comando = [
+    DARKTABLE_CLI, str(entrada), str(xmp), str(salida),
+    "--width", str(ancho), "--height", str(alto),
+    "--core",
+    "--configdir", configdir,        # aislamiento: config temporal
+    "--library", ":memory:",         # aislamiento: sin BD compartida
+    "--conf", f"plugins/imageio/format/jpeg/quality={calidad}",
+    "--conf", "plugins/darkroom/workflow=scene-referred (sigmoid)",
+    "--conf", f"plugins/darkroom/lut3d/def_path={DIR_LUTS}",
+    "--conf", "opencl=FALSE",        # evita fallos de OpenCL/Metal en macOS
+]
+```
+
+`OpenCL` se desactiva a propósito: en macOS con procesos concurrentes produce
+fallos de `cl2Metal`. La pérdida de velocidad se compensa con la paralelización
+a nivel de proceso.
+
+### 5.2 Cómo se construye un XMP (el núcleo técnico del proyecto)
+
+Un `.xmp` de Darktable es XML con una lista de módulos (`<rdf:li>`), cada uno
+con un blob binario en hexadecimal (`darktable:params`) que es un **struct de C
+serializado tal cual lo usa Darktable internamente**. No hay una API pública
+para generarlos: hay que replicar el layout exacto de memoria del struct C de
+cada módulo.
+
+El método: descargar el código fuente de `release-5.6.0` en GitHub, localizar
+el `typedef struct dt_iop_<modulo>_params_t { ... }` de cada módulo, y construir
+el blob con `struct.pack` campo por campo, en el mismo orden y tipo. Ejemplo real
+(`sigmoid`, `presets.py`):
+
+```c
+// src/iop/sigmoid.c — struct real de darktable 5.6
+typedef struct dt_iop_sigmoid_params_t {
+  float middle_grey_contrast;
+  float contrast_skewness;
+  float display_white_target;
+  float display_black_target;
+  dt_iop_sigmoid_methods_type_t color_processing;  // enum -> int32
+  float hue_preservation;
+  float red_inset, red_rotation, green_inset, green_rotation,
+        blue_inset, blue_rotation;
+  float purity;
+  dt_iop_sigmoid_base_primaries_t base_primaries;  // enum -> int32
+} dt_iop_sigmoid_params_t;
+```
+
+```python
+# presets.py — construcción equivalente en Python
+def sigmoid_v3(contrast=1.5, skew=0.0):
+    p = f(contrast, skew, 100.0, 0.0152)
+    p += i(0)                      # color_processing = per channel
+    p += f(100.0)                  # hue_preservation
+    p += f(0.0) * 6                # insets/rotaciones RGB
+    p += f(0.0)                    # purity
+    p += i(0)                      # base_primaries = working profile
+    assert len(p) == 56            # verificación de tamaño exacto del struct
+    return p
+```
+
+Cada función de `presets.py` termina en un `assert len(p) == N`: es la
+verificación de que el layout coincide byte a byte con lo que Darktable espera.
+Si el tamaño no calza, Darktable descarta el módulo en silencio (esto es
+justamente lo que estaba roto en el XMP original del proyecto, construido a
+mano sin verificar contra el código fuente).
+
+El número de versión del módulo (`darktable:modversion`) también importa: cada
+struct tiene una versión asociada (`DT_MODULE_INTROSPECTION(N, ...)` en el
+fuente C) y hay que declararla igual en el XMP.
+
+Otro detalle clave del XMP raíz:
+
+```xml
+darktable:auto_presets_applied="0"
+```
+
+Con `"0"`, Darktable complementa el historial con su stack automático
+scene-referred (exposición, calibración de color por EXIF, reconstrucción de
+luces) antes de aplicar los módulos explícitos del XMP. Con `"1"` (el valor por
+defecto de un XMP "ya terminado") no lo hace — este fue otro punto de falla del
+XMP original.
+
+`build_xmp()` en `presets.py` ensambla la lista de módulos `(nombre, versión,
+params)` en el XML final; todas las escenas y películas pasan por esta misma
+función.
+
+### 5.3 Sistema de escenas (`presets.py`)
+
+`PRESETS` es un diccionario `{nombre: config}` — la fuente de verdad de las 8
+escenas. Cada entrada define:
+
+- `sigmoid`: `(contraste, skew)` — solo se aplica a RAW (el mapeo de tonos;
+  un JPG de cámara ya viene tone-mapeado).
+- `diffuse`: `"fast"` / `"normal"` / `None` — variante del preset oficial de
+  contraste local.
+- `te`: `(topología, fuerza)` — tone equalizer, recuperación de sombras/luces.
+- `haze`: fuerza de eliminación de neblina/turbidez (0 = desactivado).
+- `velvia`: intensidad del boost de saturación selectiva.
+- `cb`: parámetros de `colorbalancergb` (el módulo de gradación de color:
+  tinte y luminancia por zona tonal, saturación, contraste).
+
+`main()` ensambla, por escena, dos listas de módulos (una para RAW —que suma
+`denoiseprofile` y `sigmoid`— y otra para JPG) y escribe
+`presets/<nombre>_raw.xmp` / `presets/<nombre>_jpg.xmp`.
+
+**Lección de diseño documentada en el código:** `velvia` y `haze` corren
+*después* de `colorbalancergb` en el pipeline de Darktable, así que amplifican
+cualquier tinte cálido que ya esté en la imagen. Sobre un cielo grande y plano,
+eso convierte una calidez sutil en un naranja marcado. Las escenas cálidas
+(`profundo`, `dorado`) resolvieron esto aplicando el tinte solo en
+`midtones`/`highlights` (nunca `global_`) y con `velvia`/`haze` bajos — son
+escenas pensadas para su sujeto real (buceo en azul, atardecer), no para
+cualquier cielo.
+
+### 5.4 Sistema de películas (`peliculas.py`)
+
+La colección **RawTherapee Film Simulation** (licencia CC0, 294 archivos
+HaldCLUT `.png`) vive en `luts/HaldCLUT/`. `peliculas.py` no la reprocesa: la
+indexa y genera XMP al vuelo.
+
+- `listar_peliculas()` — recorre `luts/` (`rglob`) y devuelve
+  `{nombre_visible: ruta_relativa}`.
+- `resolver_pelicula(query)` — búsqueda difusa: normaliza (minúsculas, sin
+  tildes) y exige que **todas** las palabras del query aparezcan en el nombre.
+  Si hay una coincidencia exacta entre varias, gana; si hay una sola variante
+  "neutra" (sin sufijo `+`/`-`), se prefiere; si sigue ambiguo, devuelve la
+  lista de candidatos para que el usuario afine la búsqueda.
+- `lut3d_v3(ruta)` — construye el struct del módulo `lut3d` (12 940 bytes:
+  ruta del archivo en 512 bytes + colorspace/interpolación + buffers vacíos
+  para LUT comprimida). Darktable resuelve `ruta_relativa` contra
+  `plugins/darkroom/lut3d/def_path` (pasado por `orquestador.py` como `--conf`
+  apuntando a `luts/`).
+- `construir_xmps_pelicula(ruta, destino_raw, destino_jpg)` — monta una base
+  técnica neutra (ruido, tone equalizer suave, contraste local) + el módulo
+  `lut3d`. **Sin** `colorbalancergb` ni `velvia`: el color debe salir puro del
+  stock de película, no mezclado con gradación propia.
+
+`orquestador.py` genera estos XMP la primera vez que se pide una película y los
+deja en caché en `presets/peliculas/<slug>_{raw,jpg}.xmp`.
+
+### 5.5 LUTs propios (`luts_personalizados.py`)
+
+Complementa el sistema de películas con LUTs calculados matemáticamente (sin
+depender de ningún archivo externo). Genera un `.cube` de tamaño `N³` aplicando:
+
+1. Una curva de contraste en S (`smoothstep`) por canal.
+2. Un split-tone ponderado por luminancia (pesos Rec.709): un tinte para las
+   zonas oscuras (`sombras`) y otro para las claras (`luces`), interpolados
+   por qué tan clara es cada muestra de color.
+
+El primer LUT de esta librería, **"ZeroClick Teal Orange"**, quedó fijo en
+`luts/Custom/` y aparece en el catálogo de películas como cualquier Velvia o
+Portra (`--pelicula "zeroclick"`). Es reproducible: correr
+`python3 luts_personalizados.py` lo regenera byte a byte igual.
+
+---
+
+## 6. Decisiones y lecciones (orden cronológico resumido)
+
+1. **Diagnóstico inicial**: el XMP maestro original (`master_auto.xml`, hecho
+   a mano fuera de este proyecto) tenía parámetros binarios corruptos/fuera de
+   rango que Darktable descartaba en silencio — la foto "procesada" salía
+   idéntica a un revelado por defecto.
+2. **Reconstrucción verificada**: cada módulo se reconstruyó empaquetando bytes
+   según el struct C real de la fuente de Darktable 5.6, con `assert` de
+   tamaño como red de seguridad.
+3. **8 escenas para agua/aventura**: reemplazo de un set genérico por looks con
+   nombre y propósito (oceano, profundo, tormenta, adrenalina, dorado,
+   tropical, bn), con exportación nativa a 1080×1920 para redes.
+4. **Camino A — motor mejorado**: se sumaron tone equalizer, haze removal y
+   velvia a las 8 escenas. Encontró y resolvió el problema de amplificación de
+   tintes cálidos descrito en §5.3.
+5. **Camino B — películas reales**: se incorporó la colección CC0 de
+   RawTherapee (294 emulaciones) vía el módulo `lut3d`, con búsqueda difusa de
+   nombres y generación de XMP al vuelo.
+6. **LUT propio**: el filtro teal-orange usado para validar el módulo `lut3d`
+   antes de descargar la colección se formalizó como generador reproducible y
+   se fijó como película permanente ("ZeroClick Teal Orange").
+
+---
+
+## 7. Extender el proyecto
+
+**Agregar una escena nueva**: añadir una entrada al diccionario `PRESETS` en
+`presets.py` (copiar una existente como plantilla) y correr `python3 presets.py`.
+
+**Curar una película nueva**: añadir su nombre exacto (tal como aparece en
+`--peliculas`) a la lista `CURADAS` en `peliculas.py`.
+
+**Generar un LUT propio nuevo**: añadir una entrada a `LUTS_PERSONALIZADOS` en
+`luts_personalizados.py` con los desplazamientos de color deseados para
+`sombras` y `luces`, y correr el script.
+
+---
+
+## 8. Notas para una aplicación de escritorio
+
+Este proyecto ya es una **librería Python pura** (sin dependencias externas) —
+`orquestador.py` es a la vez el punto de entrada CLI y un módulo importable.
+Una interfaz gráfica no necesita invocar el script como subproceso: puede
+importar las funciones directamente.
+
+**Puntos de entrada útiles para una GUI:**
+
+| Función | Módulo | Para qué sirve en una GUI |
+|---|---|---|
+| `presets.PRESETS` | `presets.py` | Dict `{nombre: {desc, ...}}` — poblar un selector de escenas con descripción como tooltip |
+| `peliculas.listar_peliculas()` | `peliculas.py` | Dict `{nombre: ruta}` de las 294+ películas — poblar un buscador/lista |
+| `peliculas.resolver_pelicula(query)` | `peliculas.py` | Autocompletado: se le puede pasar el texto que el usuario va escribiendo |
+| `orquestador.procesar_imagen(entrada, salida, preset, hilos_omp, tamano)` | `orquestador.py` | Procesa **una** foto y devuelve `(entrada, exito, mensaje)` — llamarla por imagen permite actualizar una barra de progreso en vivo en vez de esperar el lote completo |
+| `orquestador.preparar_pelicula(nombre, ruta)` | `orquestador.py` | Genera el XMP de una película bajo demanda (con caché) |
+
+**Para previsualización en vivo (renderizado):**
+
+El patrón ya existe en `--previews` / `--previews-peliculas`: tomar **una**
+foto y exportarla con **N** looks candidatos en paralelo, a tamaño reducido.
+Es exactamente el flujo que necesita un panel de previsualización tipo
+"filmstrip" (miniatura por look, click para ampliar) — las hojas de contactos
+HTML generadas durante el desarrollo usan este mismo patrón de datos.
+
+Dos cosas a tener en cuenta para que la previsualización se sienta instantánea:
+
+- **Costo fijo por llamada**: cada invocación de `darktable-cli` tiene ~3-5 s
+  de arranque (carga de binario, lensfun, etc.) *independiente* del tamaño de
+  la imagen. Para previews rápidas conviene exportar a una resolución muy
+  pequeña (p. ej. 400 px de lado largo) — el costo dominante sigue siendo el
+  arranque, no el procesamiento.
+- **Paralelismo ya resuelto**: `ejecutar_lote()` reparte el trabajo en el
+  `ThreadPoolExecutor` existente; una GUI puede reusarlo tal cual para generar
+  todas las miniaturas de preview a la vez en vez de una por una.
+
+**Resolución de qué XMP usar** (`xmp_para()` en `orquestador.py`) depende de la
+extensión del archivo de entrada (RAW vs JPG) — cualquier UI que arme la lista
+de trabajos debe preservar esa distinción; es la única bifurcación que separa
+"foto cruda" de "foto ya revelada por la cámara" en todo el pipeline.
+
+---
+
+## 9. Licencias y créditos
+
+- Motor de revelado: [Darktable](https://www.darktable.org/) (GPLv3).
+- Colección de películas: [RawTherapee Film Simulation Collection](https://rawpedia.rawtherapee.com/Film_Simulation)
+  (CC0 / dominio público), descargada de rawtherapee.com.
+- Todo el código de este proyecto (`.py`) es propio, escrito para este flujo
+  de trabajo específico.
