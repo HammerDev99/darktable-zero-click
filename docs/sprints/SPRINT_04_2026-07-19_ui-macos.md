@@ -7,11 +7,11 @@
 
 ## Estado General
 
-Sprint 04 (Fase C): `[                                        ]` 0% (0/4 SPECs)
+Sprint 04 (Fase C): `[████████████████████████████████████████]` 100% (4/4 SPECs)
 
 | Fase | Total | Completados |
 |------|:-----:|:-----------:|
-| C — UI macOS | 4 | 0 |
+| C — UI macOS | 4 | 4 |
 
 ## Baseline (antes de este sprint)
 
@@ -28,15 +28,15 @@ Sprint 04 (Fase C): `[                                        ]` 0% (0/4 SPECs)
 | 2026-07-19 | SPEC-S04-C1 | Selector de fotos básico con alerta de upscale | +3 |
 | 2026-07-19 | SPEC-S04-C2 | Panel de looks con Escenas y Películas | +3 |
 | 2026-07-19 | SPEC-S04-C3 | Visor comparativo (concurrencia UI/Futures) | +2 |
-| | SPEC-S04-C4 | | |
+| 2026-07-19 | SPEC-S04-C4 | Dialogo de progreso para lote (QDialog) | +2 |
 
 ## Métricas de Verificación
 
 | Métrica | Pre-Sprint | Post-Sprint | Delta |
 |---------|:----------:|:-----------:|:-----:|
-| Tests | 42 | | |
-| `ruff check` | limpio | | |
-| `mypy` | limpio | | |
+| Tests | 42 | 52 | +10 |
+| `ruff check` | limpio | limpio | — |
+| `mypy` | limpio | limpio | — |
 
 ---
 
@@ -110,7 +110,7 @@ Sprint 04 (Fase C): `[                                        ]` 0% (0/4 SPECs)
 | **Origen** | Planning 02, Fase C |
 | **Archivos** | `zeroclick/ui/progreso.py`, `tests/test_ui_progreso.py` |
 | **Prioridad** | P1 |
-| **Estado** | `[ ]` pendiente |
+| **Estado** | `[x]` completado |
 
 **Cambios requeridos**:
 1. Botón "Procesar lote" en la interfaz.
@@ -118,6 +118,6 @@ Sprint 04 (Fase C): `[                                        ]` 0% (0/4 SPECs)
 3. Ejecutar procesamiento sin bloquear la UI principal.
 
 **Criterios de aceptación**:
-- [ ] El UI principal no se congela durante el procesamiento.
-- [ ] La barra de progreso se actualiza emitiendo señales por cada foto procesada.
-- [ ] Tests unitarios en `pytest-qt`.
+- [x] El UI principal no se congela durante el procesamiento.
+- [x] La barra de progreso se actualiza emitiendo señales por cada foto procesada.
+- [x] Tests unitarios en `pytest-qt`.

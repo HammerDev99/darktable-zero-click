@@ -67,21 +67,26 @@ archivo final), a cambio de una latencia inicial por combinación foto+look.
 (APROBADO, 8/8 puntos SDD).** Siguiente fase pendiente:
 **Fase C — Interfaz macOS (PySide6)**.
 
-### Fase C — Interfaz macOS (PySide6) ⏳ PENDIENTE
+### Fase C — Interfaz macOS (PySide6) ✅ COMPLETA
 
 | ID | Objetivo | Enfoque propuesto | Esfuerzo | Estado |
 |----|----------|-------------------|:--------:|:------:|
-| C-01 | Selector de fotos | Abrir carpeta o arrastrar archivos; grilla de miniaturas con estado (pendiente/procesada); mostrar resolución de origen y badge de aviso si la fuente es menor al objetivo social | Medio | `[ ]` |
-| C-02 | Panel de looks | Dos pestañas: Escenas (8, con descripción) y Películas (295, con búsqueda difusa ya existente en `resolver_pelicula`) | Medio | `[ ]` |
-| C-03 | Visor comparativo | Antes/después (slider o toggle); indicador de "generando preview…" con la cola visible | Alto | `[ ]` |
-| C-04 | Procesamiento y progreso | Botón "Procesar lote" → barra por foto (envuelve `procesar_imagen` unidad a unidad); export social/completo; abrir carpeta al terminar | Medio | `[ ]` |
+| C-01 | Selector de fotos | Abrir carpeta o arrastrar archivos; grilla de miniaturas con estado (pendiente/procesada); mostrar resolución de origen y badge de aviso si la fuente es menor al objetivo social | Medio | `[x]` |
+| C-02 | Panel de looks | Dos pestañas: Escenas (8, con descripción) y Películas (295, con búsqueda difusa ya existente en `resolver_pelicula`) | Medio | `[x]` |
+| C-03 | Visor comparativo | Antes/después (slider o toggle); indicador de "generando preview…" con la cola visible | Alto | `[x]` |
+| C-04 | Procesamiento y progreso | Botón "Procesar lote" → barra por foto (envuelve `procesar_imagen` unidad a unidad); export social/completo; abrir carpeta al terminar | Medio | `[x]` |
 
-### Fase D — Distribución macOS
+**→ Ver [SPRINT_04](../sprints/SPRINT_04_2026-07-19_ui-macos.md) y
+[AUDIT_06](../validate/AUDIT_06_2026-07-19_GATE_F3_UI-MACOS.md)
+(APROBADO, 8/8 puntos SDD).** Siguiente fase pendiente:
+**Fase D — Distribución macOS**.
 
-| ID | Objetivo | Enfoque propuesto | Esfuerzo |
-|----|----------|-------------------|:--------:|
-| D-01 | Empaquetado .app | briefcase o PyInstaller; darktable como prerequisito verificado al arranque | Medio |
-| D-02 | Firma y notarización | Certificado de developer; notarización para Gatekeeper | Medio |
+### Fase D — Distribución macOS ⏳ PENDIENTE
+
+| ID | Objetivo | Enfoque propuesto | Esfuerzo | Estado |
+|----|----------|-------------------|:--------:|:------:|
+| D-01 | Empaquetado .app | briefcase o PyInstaller; darktable como prerequisito verificado al arranque | Medio | `[ ]` |
+| D-02 | Firma y notarización | Certificado de developer; notarización para Gatekeeper | Medio | `[ ]` |
 
 ### Fase E — Windows (diferida, diseño ya anticipado en A-02)
 
@@ -151,3 +156,10 @@ IDs reservados:
 - `SPEC-S04-C2` (Panel de looks)
 - `SPEC-S04-C3` (Visor comparativo integrando ColaPreviews)
 - `SPEC-S04-C4` (Procesamiento, barras de progreso y exportación)
+
+## SPECs listos para el Sprint 05 (Fase D)
+
+El detalle SPEC con criterios verificables se emitirá al abrir el Sprint 05.
+IDs reservados:
+- `SPEC-S05-D1` (Empaquetado de la aplicación en .app con PyInstaller)
+- `SPEC-S05-D2` (Firma y notarización para macOS)

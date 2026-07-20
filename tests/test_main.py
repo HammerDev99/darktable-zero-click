@@ -1,6 +1,5 @@
 """Tests para el entrypoint principal (SPEC-S05-D1)."""
 
-from PySide6.QtWidgets import QApplication
 from pytestqt.qtbot import QtBot
 
 from zeroclick.ui.main import iniciar_app
