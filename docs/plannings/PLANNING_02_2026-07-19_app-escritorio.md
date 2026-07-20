@@ -54,22 +54,27 @@ archivo final), a cambio de una latencia inicial por combinación foto+look.
 (APROBADO, 8/8 puntos SDD, protocolo completo).** Siguiente fase pendiente:
 **Fase B — Motor de previsualización**.
 
-### Fase B — Motor de previsualización
+### Fase B — Motor de previsualización ✅ COMPLETA
 
-| ID | Objetivo | Enfoque propuesto | Esfuerzo |
-|----|----------|-------------------|:--------:|
-| B-01 | Servicio de previews a baja resolución | Reusar `procesar_imagen` con bounds ~720 px y calidad ~80 | Bajo |
-| B-02 | Caché en disco con invalidación | Clave: hash(foto path + mtime + look id + versión de params); LRU con tope de tamaño configurable | Medio |
-| B-03 | Cola de trabajos cancelable con prioridad | Lo que el usuario está mirando va primero; generación especulativa de looks vecinos en segundo plano; cancelación al cambiar de foto | Alto |
+| ID | Objetivo | Enfoque propuesto | Esfuerzo | Estado |
+|----|----------|-------------------|:--------:|:------:|
+| B-01 | Servicio de previews a baja resolución | Reusar `procesar_imagen` con bounds ~720 px y calidad ~80 | Bajo | `[x]` |
+| B-02 | Caché en disco con invalidación | Clave: hash(foto path + mtime + look id + versión de params); LRU con tope de tamaño configurable | Medio | `[x]` |
+| B-03 | Cola de trabajos cancelable con prioridad | Lo que el usuario está mirando va primero; generación especulativa de looks vecinos en segundo plano; cancelación al cambiar de foto | Alto | `[x]` |
 
-### Fase C — Interfaz macOS (PySide6)
+**→ Ver [SPRINT_03](../sprints/SPRINT_03_2026-07-19_motor-previsualizacion.md) y
+[AUDIT_05](../validate/AUDIT_05_2026-07-19_GATE_F2_MOTOR-PREVIEWS.md)
+(APROBADO, 8/8 puntos SDD).** Siguiente fase pendiente:
+**Fase C — Interfaz macOS (PySide6)**.
 
-| ID | Objetivo | Enfoque propuesto | Esfuerzo |
-|----|----------|-------------------|:--------:|
-| C-01 | Selector de fotos | Abrir carpeta o arrastrar archivos; grilla de miniaturas con estado (pendiente/procesada); mostrar resolución de origen y **badge de aviso si la fuente es menor al objetivo social** (política no-upscale heredada del CLI) | Medio |
-| C-02 | Panel de looks | Dos pestañas: Escenas (8, con descripción) y Películas (295, con búsqueda difusa ya existente en `resolver_pelicula`) | Medio |
-| C-03 | Visor comparativo | Antes/después (slider o toggle); indicador de "generando preview…" con la cola visible | Alto |
-| C-04 | Procesamiento y progreso | Botón "Procesar lote" → barra por foto (envuelve `procesar_imagen` unidad a unidad); export social/completo; abrir carpeta al terminar | Medio |
+### Fase C — Interfaz macOS (PySide6) ⏳ PENDIENTE
+
+| ID | Objetivo | Enfoque propuesto | Esfuerzo | Estado |
+|----|----------|-------------------|:--------:|:------:|
+| C-01 | Selector de fotos | Abrir carpeta o arrastrar archivos; grilla de miniaturas con estado (pendiente/procesada); mostrar resolución de origen y badge de aviso si la fuente es menor al objetivo social | Medio | `[ ]` |
+| C-02 | Panel de looks | Dos pestañas: Escenas (8, con descripción) y Películas (295, con búsqueda difusa ya existente en `resolver_pelicula`) | Medio | `[ ]` |
+| C-03 | Visor comparativo | Antes/después (slider o toggle); indicador de "generando preview…" con la cola visible | Alto | `[ ]` |
+| C-04 | Procesamiento y progreso | Botón "Procesar lote" → barra por foto (envuelve `procesar_imagen` unidad a unidad); export social/completo; abrir carpeta al terminar | Medio | `[ ]` |
 
 ### Fase D — Distribución macOS
 
@@ -137,3 +142,12 @@ siguiendo el template. IDs reservados: `SPEC-S02-A1` (paquete `zeroclick/`),
 `SPEC-S02-A2` (abstracción de plataforma), `SPEC-S02-A3` (quality gates + primeros
 tests de contrato sobre los constructores de params — convertir los `assert` de
 struct en tests pytest formales).
+
+## SPECs listos para el Sprint 04 (Fase C)
+
+El detalle SPEC con criterios verificables se emitirá al abrir el Sprint 04. 
+IDs reservados:
+- `SPEC-S04-C1` (Selector de fotos y arquitectura base PySide6)
+- `SPEC-S04-C2` (Panel de looks)
+- `SPEC-S04-C3` (Visor comparativo integrando ColaPreviews)
+- `SPEC-S04-C4` (Procesamiento, barras de progreso y exportación)

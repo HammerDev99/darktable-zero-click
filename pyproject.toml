@@ -3,10 +3,10 @@ name = "zeroclick"
 version = "0.2.0"
 description = "Pipeline Zero-Click de revelado fotografico con darktable-cli, para aventura/agua en Instagram/TikTok"
 requires-python = ">=3.10"
-dependencies = []
+dependencies = ["PySide6>=6.0.0"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.11"]
+dev = ["pytest>=8", "pytest-qt>=4.0.0", "ruff>=0.6", "mypy>=1.11"]
 
 [build-system]
 requires = ["setuptools>=68"]

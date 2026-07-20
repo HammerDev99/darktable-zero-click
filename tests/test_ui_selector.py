@@ -1,14 +1,11 @@
 """Tests para el selector de fotos (SPEC-S04-C1)."""
 
-import os
 from pathlib import Path
-from PySide6.QtCore import Qt
+
 from pytestqt.qtbot import QtBot
 
-import pytest
-
-from zeroclick.ui.selector import SelectorFotos
 from zeroclick.ui.app import ZeroClickApp
+from zeroclick.ui.selector import SelectorFotos
 
 
 def _jpeg_sintetico(ancho: int, alto: int) -> bytes:
@@ -48,13 +45,13 @@ def test_selector_carga_fotos_con_aviso_upscale(qtbot: QtBot, tmp_path: Path):
     
     assert selector.lista_fotos.count() == 2
     
-    # Comprobar estado del primer ítem (ok)
-    item_ok = selector.lista_fotos.item(0)
-    assert "2000x3000" in item_ok.text()
-    assert "[AVISO]" not in item_ok.text()
-    
-    # Comprobar estado del segundo ítem (chica)
-    item_chica = selector.lista_fotos.item(1)
+    # Comprobar estado del primer ítem (chica)
+    item_chica = selector.lista_fotos.item(0)
     assert "800x600" in item_chica.text()
     assert "[AVISO" in item_chica.text()
+    
+    # Comprobar estado del segundo ítem (ok)
+    item_ok = selector.lista_fotos.item(1)
+    assert "2000x3000" in item_ok.text()
+    assert "[AVISO]" not in item_ok.text()
 
