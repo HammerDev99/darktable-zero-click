@@ -8,7 +8,8 @@ navegación al final.
 
 Pipeline **Zero-Click**: revela lotes de fotos de aventura/agua con `darktable-cli`
 en segundo plano (sin abrir la GUI), con salida lista para Instagram/TikTok.
-Paquete Python instalable (`zeroclick/`, cero dependencias en runtime), un solo autor.
+Paquete Python instalable (estructura `src/` MVC — `model`/`view`/`controller`/`utils`,
+cero dependencias en runtime), un solo autor.
 
 ## 8 Reglas Críticas del Proyecto
 
@@ -36,7 +37,7 @@ Paquete Python instalable (`zeroclick/`, cero dependencias en runtime), un solo 
    forzarlos a un objeto propio rompería la trazabilidad con la fuente de
    verdad. Ver [AUDIT_03](docs/validate/AUDIT_03_2026-07-19_REFACTOR_SMELLS.md).
 8. **`Result[T,E]` para fallos esperados, no excepciones**: `Success`/`Failure`
-   propios (`zeroclick/resultado.py`, sin dependencia externa). Se usa donde
+   propios (`src/utils/resultado.py`, sin dependencia externa). Se usa donde
    un fallo es un resultado de negocio normal (p. ej. "darktable no está
    instalado" en `detectar_darktable()`), nunca como reemplazo genérico de
    `try/except`. La ruta resuelta se pasa siempre explícita por parámetro —
@@ -47,15 +48,15 @@ Paquete Python instalable (`zeroclick/`, cero dependencias en runtime), un solo 
 
 | Métrica | Valor |
 |---|---|
-| Escenas curadas (`zeroclick/presets.py`) | 8 |
-| Películas disponibles (`luts/`) | 294 (RawTherapee CC0) + 1 propia |
+| Escenas curadas (`src/model/presets.py`) | 8 |
+| Películas disponibles (`src/assets/luts/`) | 294 (RawTherapee CC0) + 1 propia |
 | Módulos darktable integrados | 8 (denoise, haze, toneequal, diffuse, velvia, colorbalancergb, sigmoid, lut3d) |
-| Estructura | Paquete `zeroclick/` (instalable, `pip install -e .`) + shims de CLI en la raíz |
-| Tests automatizados | 58 (pytest, portables — sin depender de `luts/HaldCLUT/` ni fotos reales) |
+| Estructura | `src/{model,view,controller,utils,assets}` (instalable, `pip install -e .` vía `package-dir`) + shims de CLI en la raíz + `config/` para empaquetado |
+| Tests automatizados | 60 (pytest, portables — sin depender de `src/assets/luts/HaldCLUT/` ni fotos reales) |
 | Quality gates | `pytest -x` + `ruff check .` + `mypy` — todos limpios |
 | Verificación | Gates automatizados + `darktable-cli -d params` + revisión visual + hash SHA-256 de regresión |
 | Repo | `github.com/HammerDev99/darktable-zero-click` (privado) |
-| Roadmap activo | [Planning 03](docs/plannings/PLANNING_03_2026-07-19_reestructuracion_arquitectura.md) — Reestructuración MVC y Empaquetado. (Fase E de Windows de Planning 02 ha sido diferida) |
+| Roadmap activo | Sprint 06 cerrado (ver [AUDIT_09](docs/validate/AUDIT_09_2026-07-20_GATE_F6_SRC-MVC.md)). Sprint 07 (F-03, docs MkDocs) es el siguiente paso de [Planning 03](docs/plannings/PLANNING_03_2026-07-19_reestructuracion_arquitectura.md), aún no iniciado. (Fase E de Windows de Planning 02 sigue diferida) |
 
 ## Navegación (niveles 2 y 3)
 
