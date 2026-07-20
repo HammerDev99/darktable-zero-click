@@ -74,7 +74,7 @@ Sprint 06) — compartida entre el CLI y la app de escritorio (ver §5).
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
-QT_QPA_PLATFORM=offscreen .venv/bin/pytest -x   # 60 tests, portables
+QT_QPA_PLATFORM=offscreen .venv/bin/pytest -x   # 69 tests, portables
 .venv/bin/ruff check .
 .venv/bin/mypy
 ```
@@ -124,7 +124,7 @@ EdicionFotos/
 │       ├── previews/                    # muestras comparativas de --previews
 │       └── previews_peliculas/          # muestras comparativas de --previews-peliculas
 │
-├── tests/                         # pytest — 60 tests, portables (sin datos gitignored)
+├── tests/                         # pytest — 69 tests, portables (sin datos gitignored)
 │   └── scratch/                      # herramientas de diagnóstico manual (no en el gate:
 │                                      # no matchea test_*.py, pytest no las colecciona)
 ├── docs/                          # trazabilidad PDCA (plannings/sprints/validate)
@@ -239,17 +239,33 @@ de PyInstaller, gitignored).
    la combinación foto+look+mtime). Si el archivo original es un RAW real que
    Qt no puede decodificar, el panel Original muestra un aviso de texto en
    vez de una imagen rota.
-4. **Procesar Lote** — corre `ejecutar_lote()` sobre **todas** las fotos
-   cargadas en el selector con el look activo, en un hilo de fondo (la UI no
-   se congela). Un diálogo modal (`DialogoProgreso`) muestra el avance
-   foto por foto; el botón se deshabilita mientras corre y se reactiva al
-   terminar, con un resumen final (correctas / con error) y la ruta de
-   salida (`data/fotos_procesadas/`).
+4. **Elegir resolución y carpeta de salida** (opcional) — un combo
+   "Redes (1080×1920)" / "Completa (resolución original)" controla el
+   `Tamano` del lote (mismos perfiles `SOCIAL`/`COMPLETO` que `--completo`
+   en el CLI); el botón "Elegir carpeta de salida..." abre un selector de
+   carpeta y recuerda la elección entre sesiones (`QSettings`). Sin elegir
+   nada, el comportamiento es el de siempre: `SOCIAL` y
+   `data/fotos_procesadas/`.
+5. **Procesar Lote** — corre `ejecutar_lote()` sobre **todas** las fotos
+   cargadas en el selector con el look y la resolución activos, en un hilo
+   de fondo (la UI no se congela). Un diálogo modal (`DialogoProgreso`)
+   muestra el avance foto por foto; el botón se deshabilita mientras corre
+   y se reactiva al terminar, con un resumen final (correctas / con error)
+   y la ruta de salida real usada.
 
 El progreso entre el hilo de procesamiento y los widgets viaja por señales Qt
 con tipos primitivos (`Signal(bool, str)`, `Signal(int, int)`) — PySide6 no
 puede marshalear tipos Python customizados (como `Result[T,E]`) entre hilos;
-ver §6.8 y `docs/sprints/SPRINT_06`.
+ver §6.9 y `docs/sprints/SPRINT_06`.
+
+### Registro de actividad (logs)
+
+Tanto la app como el CLI registran el procesamiento en segundo plano —
+inicio/fin de lote, resultado y duración de cada invocación de
+`darktable-cli`, errores — en un archivo con rotación (5MB × 3 backups),
+además de la consola. En macOS: `~/Library/Logs/ZeroClick/zeroclick.log`
+(ver `utils/logging_config.py`, §6.7). Útil para diagnosticar sin depender
+de haber visto la terminal en el momento.
 
 ---
 
@@ -453,7 +469,31 @@ esto una sola vez y lo pasan explícito como parámetro (`darktable_cli: Path`)
 por toda la cadena de llamadas; no hay estado global mutable, lo que lo hace
 trivial de testear por inyección (`tests/test_plataforma.py`).
 
-### 6.7 Motor de previews y cola async (`controller/motor_previews.py`)
+### 6.7 Logging interno (`utils/logging_config.py`)
+
+Registra en segundo plano lo que hace el sistema — inicio/fin de lote,
+resultado y duración de cada invocación de `darktable-cli`, errores — sin
+depender de que alguien haya visto la terminal en el momento (Sprint 08,
+`docs/plannings/PLANNING_04`).
+
+- `configurar_logging()` — configura (una sola vez; llamadas repetidas no
+  duplican handlers) el logger `"zeroclick"` con un `RotatingFileHandler`
+  (5MB × 3 backups) al directorio de logs del SO, más un `StreamHandler` a
+  consola. `logging` de stdlib, sin dependencia externa.
+- `obtener_dir_logs(sistema=None)` — igual patrón que
+  `detectar_darktable(sistema=None)`: inyectable para tests, por defecto
+  `platform.system()`. macOS: `~/Library/Logs/ZeroClick/`.
+- Conectado en `main()` (CLI, siempre) y en `iniciar_app()` (GUI, solo si
+  `test_mode=False` — llamarlo durante los tests escribiría en el directorio
+  de logs real de la máquina, el mismo tipo de efecto secundario que
+  corrompía los XMP reales antes de corregirse, ver `AUDIT_09`/G-00 en
+  `PLANNING_04`).
+- `ejecutar_lote()`/`procesar_imagen()` usan `logger.info`/`logger.error` en
+  vez de `print()`: el handler de consola reproduce el mismo mensaje que
+  antes veía el CLI, así que no se pierde salida interactiva, y además queda
+  persistido en archivo.
+
+### 6.8 Motor de previews y cola async (`controller/motor_previews.py`)
 
 Capa de coordinación entre `view/` y `model/`: genera previews a baja
 resolución (720×720, `PREVIEW_TAMANO`) sin bloquear la interfaz.
@@ -470,18 +510,22 @@ resolución (720×720, `PREVIEW_TAMANO`) sin bloquear la interfaz.
   cancela lo que no haya empezado a correr — útil cuando el usuario cambia de
   foto/look antes de que termine el preview anterior.
 
-`VisorComparativo` (§5, §6.8) es el único consumidor: registra un callback en
+`VisorComparativo` (§5, §6.9) es el único consumidor: registra un callback en
 el `Future` que emite una señal Qt con el resultado.
 
-### 6.8 Capa de vista (`view/*.py`)
+### 6.9 Capa de vista (`view/*.py`)
 
 Widgets PySide6, sin lógica de negocio propia — solo orquestan llamadas a
 `model/` y `controller/` y reaccionan a eventos de usuario:
 
 - `app.py::ZeroClickApp` (`QMainWindow`) — arma el layout (selector + panel de
-  looks + botón a la izquierda, visor a la derecha), conecta las señales, y
+  looks + combo de resolución + botón de carpeta de salida + botón de
+  procesar, a la izquierda; visor a la derecha), conecta las señales, y
   contiene `_procesar_lote()` (lanza `ejecutar_lote()` en un
-  `threading.Thread`, ver §5).
+  `threading.Thread`, ver §5). `self.carpeta_salida` (persistida en
+  `QSettings("ZeroClick","ZeroClick")`) y el `QComboBox` de resolución
+  (`SOCIAL`/`COMPLETO`) reemplazan lo que antes era `DIR_SALIDA`/`SOCIAL`
+  fijos a fuego — Sprint 08, `PLANNING_04`.
 - `main.py::iniciar_app(test_mode=False)` — valida `darktable-cli` al
   arranque (`QMessageBox.critical` + salida si falta), construye
   `ZeroClickApp` y arranca el loop de Qt. `test_mode=True` se salta la
@@ -503,7 +547,7 @@ Widgets PySide6, sin lógica de negocio propia — solo orquestan llamadas a
   `foto_procesada(exito: bool, mensaje: str)` recibe primitivos por la misma
   razón.
 
-### 6.9 Empaquetado (`config/`)
+### 6.10 Empaquetado (`config/`)
 
 `config/build_app.py` invoca PyInstaller directo (flags CLI, no el `.spec`
 como fuente de verdad — el `.spec` en `config/ZeroClick.spec` queda como
@@ -579,7 +623,7 @@ para `sombras` y `luces`, y correr el script.
 **Tocar la interfaz gráfica**: los widgets viven en `src/view/`; cualquier
 resultado que cruce de un hilo de fondo hacia un widget debe viajar por una
 señal Qt con tipos primitivos (`bool`, `str`, `int`...), nunca con `Result[T,E]`
-u otro tipo Python customizado (§6.8).
+u otro tipo Python customizado (§6.9).
 
 Tras cualquiera de estos cambios, si tocaste código (no solo datos), corre el
 gate de calidad antes de comitear: `QT_QPA_PLATFORM=offscreen .venv/bin/pytest
