@@ -17,10 +17,15 @@ import struct
 import unicodedata
 from pathlib import Path
 
-from presets import (build_xmp, denoiseprofile_v12_auto, diffuse_v2,
-                     sigmoid_v3, toneequal_v2)
+from zeroclick.presets import (
+    build_xmp,
+    denoiseprofile_v12_auto,
+    diffuse_v2,
+    sigmoid_v3,
+    toneequal_v2,
+)
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent.parent  # raiz del proyecto (fotos_raw/, luts/, presets/)
 DIR_LUTS = BASE_DIR / "luts"
 
 EXT_LUT = {".png", ".cube", ".3dl"}

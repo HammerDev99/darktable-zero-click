@@ -40,11 +40,15 @@ Librería Python pura (solo stdlib), un solo autor.
 
 | Métrica | Valor |
 |---|---|
-| Escenas curadas (`presets.py`) | 8 |
+| Escenas curadas (`zeroclick/presets.py`) | 8 |
 | Películas disponibles (`luts/`) | 294 (RawTherapee CC0) + 1 propia |
 | Módulos darktable integrados | 8 (denoise, haze, toneequal, diffuse, velvia, colorbalancergb, sigmoid, lut3d) |
-| Verificación | `assert` de struct + `darktable-cli -d params` + revisión visual + hash SHA-256 de regresión |
+| Estructura | Paquete `zeroclick/` (instalable, `pip install -e .`) + shims de CLI en la raíz |
+| Tests automatizados | 35 (pytest, portables — sin depender de `luts/HaldCLUT/` ni fotos reales) |
+| Quality gates | `pytest -x` + `ruff check .` + `mypy` — todos limpios |
+| Verificación | Gates automatizados + `darktable-cli -d params` + revisión visual + hash SHA-256 de regresión |
 | Repo | `github.com/HammerDev99/darktable-zero-click` (privado) |
+| Roadmap activo | [Planning 02](docs/plannings/PLANNING_02_2026-07-19_app-escritorio.md) — Fase A completa ([AUDIT_04](docs/validate/AUDIT_04_2026-07-19_GATE_F1_NUCLEO-PAQUETE.md)), Fase B (previews) pendiente |
 
 ## Navegación (niveles 2 y 3)
 

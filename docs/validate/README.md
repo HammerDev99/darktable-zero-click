@@ -34,3 +34,4 @@ con lo que darktable espera) y **corrección del resultado visual**.
 | 01 | 2026-07-19 | XMP base: diagnóstico del pipeline roto | APROBADO (tras reconstrucción) |
 | 02 | 2026-07-19 | Motor mejorado: regresión de color en escenas cálidas | APROBADO (tras corrección) |
 | 03 | 2026-07-19 | Refactor: code smells y patrones (skills refactoring + design-patterns) | APROBADO |
+| 04 | 2026-07-19 | Gate F1: núcleo como paquete (Planning 02, Fase A) — protocolo completo, no adaptado | APROBADO |

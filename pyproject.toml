@@ -1,0 +1,32 @@
+[project]
+name = "zeroclick"
+version = "0.2.0"
+description = "Pipeline Zero-Click de revelado fotografico con darktable-cli, para aventura/agua en Instagram/TikTok"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.11"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["zeroclick*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+files = ["zeroclick"]
+ignore_missing_imports = true
+disallow_untyped_defs = false

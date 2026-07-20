@@ -40,21 +40,38 @@ receta y exporta el resultado.
 
 Sobre esa base hay dos maneras de producir un look, y el proyecto ofrece ambas:
 
-- **Escenas** (`presets.py`): looks curados a mano para agua/aventura, con
-  módulos que se auto-ajustan por foto (recuperación de sombras/luces, ruido
-  perfilado por ISO).
-- **Películas** (`peliculas.py`): emulaciones de película analógica real
-  (Velvia, Portra, Kodachrome...) aplicadas como tabla de color (LUT).
+- **Escenas** (`zeroclick/presets.py`): looks curados a mano para agua/aventura,
+  con módulos que se auto-ajustan por foto (recuperación de sombras/luces,
+  ruido perfilado por ISO).
+- **Películas** (`zeroclick/peliculas.py`): emulaciones de película analógica
+  real (Velvia, Portra, Kodachrome...) aplicadas como tabla de color (LUT).
+
+Desde el Sprint 02 (Planning 02, Fase A), esta lógica vive en el paquete
+instalable **`zeroclick/`** — compartido entre el CLI actual y la futura app de
+escritorio (ver §8). `darktable-cli` se localiza automáticamente por
+plataforma (`zeroclick/plataforma.py`), ya no es una ruta fija en el código.
 
 ---
 
 ## 2. Requisitos
 
-- **macOS** con **Darktable 5.6** instalado en
-  `/Applications/darktable.app` (la ruta al binario CLI está fija en
-  `orquestador.py` → `DARKTABLE_CLI`; si Darktable vive en otro sitio, es el
-  único valor que hay que cambiar).
-- **Python 3.9+** (sin dependencias externas — solo librería estándar).
+- **Darktable 5.6** instalado — macOS: `/Applications/darktable.app`
+  (detectado automáticamente); Windows: diseñado pero no verificado aún
+  (Planning 02, Fase E). Si no se encuentra, el CLI lo indica con un mensaje
+  guiado.
+- **Python 3.10+**. El CLI en sí sigue sin dependencias externas (solo
+  stdlib); `pytest`/`ruff`/`mypy` son solo para desarrollo (`pip install -e ".[dev]"`).
+
+**Setup de desarrollo** (opcional — el CLI funciona con `python3` del sistema
+sin instalar nada):
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -e ".[dev]"
+.venv/bin/pytest -x          # 35 tests, portables (no requieren luts/ ni fotos reales)
+.venv/bin/ruff check .
+.venv/bin/mypy
+```
 
 ---
 
@@ -62,10 +79,19 @@ Sobre esa base hay dos maneras de producir un look, y el proyecto ofrece ambas:
 
 ```
 EdicionFotos/
-├── orquestador.py          # punto de entrada: CLI, concurrencia, invocación de darktable-cli
-├── presets.py               # 8 "escenas" curadas + constructores de parámetros binarios
-├── peliculas.py              # sistema de películas (LUTs) + resolución de nombres
-├── luts_personalizados.py    # generador de LUTs propios (curva + split-tone)
+├── zeroclick/                  # NUCLEO (paquete instalable)
+│   ├── presets.py                 # 8 "escenas" curadas + constructores de parámetros binarios
+│   ├── peliculas.py                # sistema de películas (LUTs) + resolución de nombres
+│   ├── luts_personalizados.py      # generador de LUTs propios (curva + split-tone)
+│   ├── orquestador.py              # CLI, concurrencia, invocación de darktable-cli
+│   ├── plataforma.py               # localiza darktable-cli por SO (Result[T,E])
+│   └── resultado.py                # Success/Failure minimalista, sin dependencia externa
+│
+├── orquestador.py, presets.py,     # shims de compatibilidad — `python3 orquestador.py ...`
+│   luts_personalizados.py            sigue funcionando igual que antes del paquete
+│
+├── tests/                      # pytest — 35 tests, portables (sin datos gitignored)
+├── pyproject.toml              # empaquetado + config de pytest/ruff/mypy
 │
 ├── fotos_raw/                 # ENTRADA: fotos RAW o JPG a procesar
 ├── fotos_procesadas/           # SALIDA: fotos procesadas, listas para publicar
@@ -148,6 +174,13 @@ python3 orquestador.py --pelicula "zeroclick"   # usarlo como cualquier películ
 ---
 
 ## 5. Arquitectura interna
+
+> Los módulos referenciados por nombre abajo (`orquestador.py`, `presets.py`,
+> `peliculas.py`) viven físicamente en `zeroclick/` desde el Sprint 02 — los
+> archivos del mismo nombre en la raíz son shims de una línea que preservan
+> las invocaciones `python3 orquestador.py ...` tal cual. Nuevo desde esa
+> misma fase: `zeroclick/plataforma.py` (localiza `darktable-cli` por SO) y
+> `zeroclick/resultado.py` (`Result[T,E]` propio, sin dependencia externa).
 
 ### 5.1 El orquestador: concurrencia y aislamiento de procesos
 

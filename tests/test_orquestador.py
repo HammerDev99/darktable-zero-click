@@ -1,0 +1,85 @@
+"""Tests de orquestador.py (SPEC-S02-A3).
+
+dimensiones_jpg se prueba con JPEGs sinteticos construidos byte a byte, no con
+fotos reales: fotos_raw/ esta gitignored (contenido personal), asi que un
+clon fresco del repo no las tiene. Los bytes sinteticos son validos hasta el
+marcador SOF0 (el parser retorna ahi mismo, nunca llega a necesitar datos de
+imagen reales)."""
+
+import dataclasses
+from pathlib import Path
+
+import pytest
+
+from zeroclick.orquestador import COMPLETO, SOCIAL, Look, Tamano, dimensiones_jpg, look_escena
+
+
+def _jpeg_sintetico(ancho: int, alto: int, con_app0: bool = False) -> bytes:
+    """SOI [+ APP0 JFIF opcional] + SOF0(baseline) con las dimensiones dadas."""
+    partes = [b"\xff\xd8"]  # SOI
+    if con_app0:
+        # APP0 JFIF: FFE0, longitud=16, "JFIF\0" + 11 bytes de relleno
+        partes.append(b"\xff\xe0" + (16).to_bytes(2, "big") + b"JFIF\x00" + b"\x00" * 11)
+    # SOF0: FFC0, longitud=17 (precision 1 + alto 2 + ancho 2 + Nf 1 + 3*Nf),
+    # precision=8, alto, ancho, 1 componente con 3 bytes de relleno
+    sof0 = (b"\xff\xc0" + (17).to_bytes(2, "big") + b"\x08"
+            + alto.to_bytes(2, "big") + ancho.to_bytes(2, "big") + b"\x01\x00\x00\x00")
+    partes.append(sof0)
+    return b"".join(partes)
+
+
+def test_dimensiones_jpg_lee_sof0_simple(tmp_path):
+    archivo = tmp_path / "foto.jpg"
+    archivo.write_bytes(_jpeg_sintetico(1080, 1920))
+    assert dimensiones_jpg(archivo) == (1080, 1920)
+
+
+def test_dimensiones_jpg_salta_marcador_app0_antes_del_sof0(tmp_path):
+    archivo = tmp_path / "foto.jpg"
+    archivo.write_bytes(_jpeg_sintetico(640, 360, con_app0=True))
+    assert dimensiones_jpg(archivo) == (640, 360)
+
+
+def test_dimensiones_jpg_archivo_no_jpeg_devuelve_none(tmp_path):
+    archivo = tmp_path / "no_es_foto.jpg"
+    archivo.write_bytes(b"esto no es un jpeg en absoluto")
+    assert dimensiones_jpg(archivo) is None
+
+
+def test_dimensiones_jpg_archivo_truncado_devuelve_none(tmp_path):
+    archivo = tmp_path / "truncado.jpg"
+    archivo.write_bytes(b"\xff\xd8\xff\xe0\x00")  # SOI + inicio de APP0 sin cuerpo
+    assert dimensiones_jpg(archivo) is None
+
+
+def test_dimensiones_jpg_archivo_inexistente_devuelve_none(tmp_path):
+    assert dimensiones_jpg(tmp_path / "no_existe.jpg") is None
+
+
+def test_tamano_es_inmutable():
+    with pytest.raises(dataclasses.FrozenInstanceError):
+        SOCIAL.ancho = 500  # type: ignore[misc]
+
+
+def test_social_y_completo_tienen_los_valores_documentados():
+    assert SOCIAL == Tamano(ancho=1080, alto=1920, calidad=88)
+    assert COMPLETO == Tamano(ancho=0, alto=0, calidad=95)
+
+
+def test_look_xmp_para_distingue_raw_de_jpg(tmp_path):
+    xmp_raw = tmp_path / "escena_raw.xmp"
+    xmp_jpg = tmp_path / "escena_jpg.xmp"
+    look = Look(tipo="escena", slug="escena", etiqueta="Escena",
+                xmp_raw=xmp_raw, xmp_jpg=xmp_jpg)
+
+    assert look.xmp_para(Path("foto.CR2")) == xmp_raw
+    assert look.xmp_para(Path("foto.jpg")) == xmp_jpg
+    assert look.xmp_para(Path("foto.JPEG")) == xmp_jpg
+
+
+def test_look_escena_construye_rutas_esperadas():
+    look = look_escena("natural")
+    assert look.tipo == "escena"
+    assert look.slug == "natural"
+    assert look.xmp_raw.name == "natural_raw.xmp"
+    assert look.xmp_jpg.name == "natural_jpg.xmp"

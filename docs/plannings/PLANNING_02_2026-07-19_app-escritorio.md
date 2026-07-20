@@ -120,9 +120,9 @@ aprobadas y exista necesidad real de Windows.
 - [ ] El preview es **idéntico en color** al archivo exportado final (mismo motor, misma receta)
 - [ ] Procesar un lote de 6 fotos con progreso visible por foto, sin congelar la UI
 - [ ] Export social (1080×1920 q88) y completo, seleccionables
-- [ ] Núcleo nuevo con pytest + ruff + mypy limpios (quality gates del framework)
-- [ ] El CLI actual sigue funcionando idéntico (backward compat, P3)
-- [ ] Ningún path del código nuevo asume macOS sin pasar por la abstracción de plataforma
+- [x] Núcleo nuevo con pytest + ruff + mypy limpios (quality gates del framework) — `Sprint 02`, `AUDIT_04`
+- [x] El CLI actual sigue funcionando idéntico (backward compat, P3) — `Sprint 02`, `AUDIT_04`
+- [x] Ningún path del código nuevo asume macOS sin pasar por la abstracción de plataforma — `zeroclick/plataforma.py`, `Sprint 02`
 - [ ] La UI muestra la resolución de cada foto y advierte visualmente cuando la fuente es menor al objetivo social (sin ampliar nunca — política no-upscale)
 
 ## SPECs listos para el Sprint 02 (Fase A)

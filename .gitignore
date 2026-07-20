@@ -4,6 +4,11 @@
 # Python
 __pycache__/
 *.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
 
 # Configuracion local de Claude Code (rutas de maquina, no es codigo del proyecto)
 .claude/
