@@ -58,4 +58,14 @@ def configurar_logging(nivel: int = logging.INFO) -> logging.Logger:
     handler_consola.setFormatter(logging.Formatter("%(message)s"))
     logger.addHandler(handler_consola)
 
+    # Marca de inicio: el archivo rota y acumula varias ejecuciones, sin esta
+    # linea no hay frontera visible entre una sesion y la siguiente (AUDIT_11).
+    # Solo al archivo — en consola seria ruido para el uso interactivo del CLI.
+    handler_archivo.handle(
+        logger.makeRecord(
+            NOMBRE_LOGGER, logging.INFO, __file__, 0,
+            "--- sesion iniciada ---", (), None,
+        )
+    )
+
     return logger

@@ -79,3 +79,22 @@ def test_configurar_logging_no_duplica_handlers_en_llamadas_repetidas(tmp_path, 
     total_tras_segunda = len(logging.getLogger("zeroclick").handlers)
 
     assert total_tras_primera == total_tras_segunda
+
+
+def test_configurar_logging_registra_el_arranque_de_sesion(tmp_path, monkeypatch):
+    """AUDIT_11 / DEFECTO-03: el Planning 04 pedia registrar el arranque de la
+    app. Sin una marca de inicio, un archivo rotado deja lineas de varias
+    sesiones distintas sin frontera visible entre ellas."""
+    dir_logs = tmp_path / "logs"
+    monkeypatch.setattr(
+        "utils.logging_config.obtener_dir_logs", lambda sistema=None: dir_logs
+    )
+    logger = logging.getLogger("zeroclick")
+    logger.handlers.clear()
+
+    configurar_logging()
+
+    for handler in logger.handlers:
+        handler.flush()
+    contenido = (dir_logs / "zeroclick.log").read_text(encoding="utf-8")
+    assert "sesion" in contenido.lower()
