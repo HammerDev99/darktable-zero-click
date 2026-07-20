@@ -20,6 +20,7 @@ from model.orquestador import (
     dimensiones_jpg,
     ejecutar_lote,
     look_escena,
+    modulos_de_look,
     procesar_imagen,
 )
 
@@ -226,3 +227,74 @@ def test_procesar_imagen_registra_el_comando_al_fallar(tmp_path, monkeypatch, ca
     assert any("--configdir" in m for m in errores), (
         "el registro de error no incluye el comando ejecutado"
     )
+
+
+# --- SPEC-S08-G02: modulos_de_look ---
+
+def test_modulos_de_look_escena_con_haze_incluye_eliminacion_de_neblina():
+    """'oceano' tiene haze=0.25 (activo)."""
+    modulos = modulos_de_look(look_escena("oceano"), Path("foto.jpg"))
+    assert "Eliminación de neblina" in modulos
+
+
+def test_modulos_de_look_escena_sin_haze_no_incluye_eliminacion_de_neblina():
+    """'dorado' tiene haze=0.0 (desactivado a proposito, ver presets.py)."""
+    modulos = modulos_de_look(look_escena("dorado"), Path("foto.jpg"))
+    assert "Eliminación de neblina" not in modulos
+
+
+def test_modulos_de_look_escena_sin_velvia_no_incluye_velvia():
+    """'bn' (blanco y negro) tiene velvia=0.0: no tiene sentido saturar selectivamente."""
+    modulos = modulos_de_look(look_escena("bn"), Path("foto.jpg"))
+    assert not any("Velvia" in m for m in modulos)
+
+
+def test_modulos_de_look_dos_escenas_con_distinta_combinacion_dan_listas_distintas():
+    modulos_oceano = modulos_de_look(look_escena("oceano"), Path("foto.jpg"))
+    modulos_dorado = modulos_de_look(look_escena("dorado"), Path("foto.jpg"))
+    assert modulos_oceano != modulos_dorado
+
+
+def test_modulos_de_look_balance_de_color_siempre_presente_en_escenas():
+    """colorbalancergb corre incondicional para toda escena (ensamblar_escena
+    lo agrega sin 'if'), incluso si cb={} — nunca deberia faltar en la lista."""
+    for slug in ("natural", "oceano", "dorado", "bn"):
+        modulos = modulos_de_look(look_escena(slug), Path("foto.jpg"))
+        assert "Balance de color" in modulos, f"falta en '{slug}': {modulos}"
+
+
+def test_modulos_de_look_raw_suma_reduccion_de_ruido_y_mapeo_de_tonos():
+    modulos_jpg = modulos_de_look(look_escena("natural"), Path("foto.jpg"))
+    modulos_raw = modulos_de_look(look_escena("natural"), Path("foto.CR2"))
+
+    assert "Reducción de ruido" not in modulos_jpg
+    assert "Mapeo de tonos" not in modulos_jpg
+    assert "Reducción de ruido" in modulos_raw
+    assert "Mapeo de tonos" in modulos_raw
+
+
+def test_modulos_de_look_pelicula_menciona_su_nombre_sin_color_propio(tmp_path):
+    """Las peliculas no llevan velvia ni balance de color: el color debe salir
+    puro del stock de la propia pelicula (ver construir_xmps_pelicula)."""
+    xmp = tmp_path / "look.xmp"
+    xmp.write_bytes(b"xmp")
+    look = Look(tipo="pelicula", slug="ektar-100", etiqueta="Kodak Ektar 100",
+                xmp_raw=xmp, xmp_jpg=xmp)
+
+    modulos = modulos_de_look(look, Path("foto.jpg"))
+
+    assert any("Ektar" in m for m in modulos)
+    assert not any("Velvia" in m or "Balance de color" in m for m in modulos)
+
+
+def test_modulos_de_look_look_desconocido_no_revienta(tmp_path):
+    """Un slug que no existe en PRESETS (dato corrupto o futuro) no debe lanzar
+    KeyError: mejor una lista vacia o generica que romper el visor."""
+    xmp = tmp_path / "look.xmp"
+    xmp.write_bytes(b"xmp")
+    look = Look(tipo="escena", slug="no-existe-este-slug", etiqueta="Rara",
+                xmp_raw=xmp, xmp_jpg=xmp)
+
+    modulos = modulos_de_look(look, Path("foto.jpg"))
+
+    assert isinstance(modulos, list)
