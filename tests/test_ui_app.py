@@ -55,3 +55,74 @@ def test_procesar_lote_ejecuta_en_hilo_y_reporta_resultado(qtbot: QtBot, tmp_pat
     assert len(avisos) == 1
     assert app.btn_procesar.isEnabled()
     assert app._dialogo_lote is None
+
+
+def test_procesar_lote_usa_carpeta_de_salida_elegida(qtbot: QtBot, tmp_path, monkeypatch):
+    """SPEC-S08-G05: sin elegir carpeta, usa el default; si se eligió una
+    (simulado sin abrir el QFileDialog real), la usa en vez de DIR_SALIDA."""
+    monkeypatch.setattr(QMessageBox, "information", lambda *a, **k: None)
+
+    llamadas = []
+
+    def _ejecutar_lote_falso(trabajos, tamano, darktable_cli, al_completar=None):
+        llamadas.append(trabajos)
+        for entrada, _salida, _look in trabajos:
+            if al_completar is not None:
+                al_completar(entrada, True, "ok")
+        return len(trabajos), 0
+
+    monkeypatch.setattr("model.orquestador.ejecutar_lote", _ejecutar_lote_falso)
+
+    app = ZeroClickApp(dt_cli=Path("/dummy/darktable-cli"))
+    qtbot.addWidget(app)
+
+    carpeta_custom = tmp_path / "mi_salida"
+    carpeta_custom.mkdir()
+    app.carpeta_salida = carpeta_custom
+
+    foto = tmp_path / "foto.jpg"
+    foto.write_bytes(b"data")
+    item = QListWidgetItem("foto.jpg")
+    item.setData(Qt.ItemDataRole.UserRole, str(foto))
+    app.selector.lista_fotos.addItem(item)
+
+    app._procesar_lote()
+
+    trabajos_usados = llamadas[0]
+    assert trabajos_usados[0][1].parent == carpeta_custom
+
+
+def test_procesar_lote_usa_resolucion_seleccionada(qtbot: QtBot, tmp_path, monkeypatch):
+    """SPEC-S08-G06: el combo de resolución controla el Tamano pasado a
+    ejecutar_lote(), en vez de SOCIAL fijo."""
+    from model.orquestador import COMPLETO
+
+    monkeypatch.setattr(QMessageBox, "information", lambda *a, **k: None)
+
+    llamadas = []
+
+    def _ejecutar_lote_falso(trabajos, tamano, darktable_cli, al_completar=None):
+        llamadas.append(tamano)
+        for entrada, _salida, _look in trabajos:
+            if al_completar is not None:
+                al_completar(entrada, True, "ok")
+        return len(trabajos), 0
+
+    monkeypatch.setattr("model.orquestador.ejecutar_lote", _ejecutar_lote_falso)
+
+    app = ZeroClickApp(dt_cli=Path("/dummy/darktable-cli"))
+    qtbot.addWidget(app)
+
+    indice_completa = app.combo_resolucion.findData(COMPLETO)
+    assert indice_completa != -1
+    app.combo_resolucion.setCurrentIndex(indice_completa)
+
+    foto = tmp_path / "foto.jpg"
+    foto.write_bytes(b"data")
+    item = QListWidgetItem("foto.jpg")
+    item.setData(Qt.ItemDataRole.UserRole, str(foto))
+    app.selector.lista_fotos.addItem(item)
+
+    app._procesar_lote()
+
+    assert llamadas[0] is COMPLETO
