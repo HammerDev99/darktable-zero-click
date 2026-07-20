@@ -1,4 +1,3 @@
-import os
 from pathlib import Path
 
 
@@ -15,14 +14,19 @@ def test_mkdocs_estructura_basica():
     assert index_md_path.exists(), "docs/source/index.md no existe"
 
     # 2. Verificar que mkdocs.yml apunta a docs/source
-    with open(mkdocs_yml_path, "r", encoding="utf-8") as f:
+    with open(mkdocs_yml_path, encoding="utf-8") as f:
         mkdocs_content = f.read()
     
-    assert "docs_dir: docs/source" in mkdocs_content or "docs_dir: 'docs/source'" in mkdocs_content or 'docs_dir: "docs/source"' in mkdocs_content, "mkdocs.yml no tiene docs_dir configurado a docs/source"
+    docs_dir_valid = (
+        "docs_dir: docs/source" in mkdocs_content or 
+        "docs_dir: 'docs/source'" in mkdocs_content or 
+        'docs_dir: "docs/source"' in mkdocs_content
+    )
+    assert docs_dir_valid, "mkdocs.yml no tiene docs_dir configurado a docs/source"
 
     # 3. Verificar que pyproject.toml tiene las dependencias correctas
     pyproject_path = root_dir / "pyproject.toml"
-    with open(pyproject_path, "r", encoding="utf-8") as f:
+    with open(pyproject_path, encoding="utf-8") as f:
         content = f.read()
     
     assert "mkdocs" in content, "mkdocs no fue agregado a pyproject.toml"

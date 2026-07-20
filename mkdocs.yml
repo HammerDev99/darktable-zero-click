@@ -1,0 +1,8 @@
+site_name: darktable-zero-click
+docs_dir: docs/source
+
+theme:
+  name: material
+
+nav:
+  - Inicio: index.md
