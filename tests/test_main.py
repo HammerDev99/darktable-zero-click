@@ -7,9 +7,10 @@ from zeroclick.ui.main import iniciar_app
 
 def test_main_inicializa_app(qtbot: QtBot):
     # Mockear dt_cli para el test
-    from unittest.mock import patch
-    from zeroclick.resultado import Success
     from pathlib import Path
+    from unittest.mock import patch
+
+    from zeroclick.resultado import Success
     
     with patch("zeroclick.ui.main.detectar_darktable") as mock_detectar:
         mock_detectar.return_value = Success(Path("/mock/darktable-cli"))

@@ -9,7 +9,7 @@ from PySide6.QtWidgets import QLabel, QVBoxLayout, QWidget
 
 from zeroclick.motor_previews import ColaPreviews
 from zeroclick.orquestador import Look
-from zeroclick.resultado import Failure, Success
+from zeroclick.resultado import Success
 
 
 class VisorComparativo(QWidget):

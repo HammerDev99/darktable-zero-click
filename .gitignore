@@ -34,3 +34,7 @@ build/
 dist/
 .eggs/
 *.egg
+
+# Salidas sueltas de scratch/debug_dt.py, no son artefactos del proyecto
+test_output.jpg
+test_output_nat.jpg
