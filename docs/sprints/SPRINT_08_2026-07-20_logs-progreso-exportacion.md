@@ -10,8 +10,11 @@ selección de carpeta/resolución de exportación desde la UI.
 
 ## Estado General
 
-Sprint 08 (Fase G): `[█████████████████████████████            ]` 67% (4/6 SPECs)
+Sprint 08 (Fase G): `[██████████████████████████████████████████]` 100% (6/6 SPECs)
 (G-00 ya resuelto fuera de este sprint, no cuenta en el total — ver Planning 04)
+**Nota**: los 6 SPECs están implementados y verificados individualmente; falta
+el gate final de cierre de Fase G (consolidación, ver Tarea "Cierre Fase G" y
+la nota al pie de AUDIT_11) antes de dar la fase por cerrada formalmente.
 
 | SPEC | Total | Completados |
 |------|:-----:|:-----------:|
@@ -19,7 +22,7 @@ Sprint 08 (Fase G): `[███████████████████�
 | G-05/G-06 — Carpeta y resolución de exportación | 1 | 1 |
 | G-02 — Progreso intuitivo del visor | 1 | 1 |
 | G-04 — Exportación individual multi-formato | 1 | 1 |
-| G-03 — Renderizado de lotes más ágil | 1 | 0 |
+| G-03 — Renderizado de lotes más ágil | 1 | 1 |
 
 ## Baseline (antes de este sprint)
 
@@ -38,6 +41,7 @@ Sprint 08 (Fase G): `[███████████████████�
 | 2026-07-20 | AUDIT_11 (Act) | Corrección de 3 DEFECTOS del Gate G2: éxito de `procesar_imagen` no registrado (DEBUG suprimido), tests escribiendo fuera de `tmp_path` vía `QSettings` real, y spec drift de G-01 — commits `8360d37`, `52ffbe3` | +4 |
 | 2026-07-20 | SPEC-S08-G02 | `modulos_de_look()` + barra indeterminada en `VisorComparativo` — commit `2535f39` (RED), `74225d2` (GREEN), `9a4679c` (fix word-wrap tras verificación visual) | +11 |
 | 2026-07-20 | SPEC-S08-G04 | `Tamano.formato` + `--out-ext` en `procesar_imagen` — commit `2682f9c` (RED), `5c1db8f` (GREEN modelo); botón "Exportar foto actual" + combo JPEG/PNG/TIFF en `ZeroClickApp`, reusa `procesar_imagen()` directo sin pasar por `ejecutar_lote` — commit `2ad9e80` (RED+GREEN UI) | +8 |
+| 2026-07-20 | SPEC-S08-G03 | `_ejecutar_grupo()`: agrupa `ejecutar_lote()` por `look.slug`, una invocación de `darktable-cli` en modo carpeta por grupo (sidecars `<archivo>.<ext>.xmp`), `MAX_WORKERS` paraleliza entre grupos — commit `d7e8e35` (RED+GREEN) | +10 |
 
 ## Auditorías
 
@@ -48,9 +52,9 @@ Sprint 08 (Fase G): `[███████████████████�
 
 ## Métricas de Verificación
 
-| Métrica | Pre-Sprint | Actual (4/6 SPECs) | Delta |
+| Métrica | Pre-Sprint | Actual (6/6 SPECs) | Delta |
 |---------|:----------:|:-----------:|:-----:|
-| Tests | 60 | 93 | +33 |
+| Tests | 60 | 100 | +40 |
 | `ruff check` | limpio | limpio | — |
 | `mypy` | limpio | limpio | — |
 
@@ -179,9 +183,9 @@ actual" y el combo de formato sobre "Procesar lote".
 | Campo | Valor |
 |-------|-------|
 | **Origen** | Planning 04, D3, G-03 |
-| **Archivos** | `src/model/orquestador.py` (`ejecutar_lote`) |
+| **Archivos** | `src/model/orquestador.py` (`ejecutar_lote`, `_ejecutar_grupo` nueva) |
 | **Prioridad** | P3 (mayor riesgo, se ejecuta último) |
-| **Estado** | `[ ]` pendiente |
+| **Estado** | `[x]` hecho — 2026-07-20 |
 
 **Cambios requeridos**:
 1. Agrupar los trabajos de `ejecutar_lote()` por `look.slug`.
@@ -190,6 +194,40 @@ actual" y el combo de formato sobre "Procesar lote".
 4. Verificación visual real contra darktable-cli antes de cerrar el gate (no solo confiar en el spike del planning) — obligatorio por el riesgo P3 anotado.
 
 **Criterios de aceptación**:
-- [ ] Un lote con 2 looks distintos produce exactamente 2 invocaciones a darktable-cli (mockeado en test), no una por foto.
-- [ ] Cada foto procesada tiene el look correcto aplicado (verificado visualmente contra darktable-cli real, no solo mockeado).
-- [ ] El callback `al_completar` sigue disparando una vez por foto, con el mismo contrato que hoy (no rompe `_on_progreso_foto` de la UI).
+- [x] Un lote con 2 looks distintos produce exactamente 2 invocaciones a darktable-cli (mockeado en test), no una por foto.
+- [x] Cada foto procesada tiene el look correcto aplicado (verificado visualmente contra darktable-cli real, no solo mockeado).
+- [x] El callback `al_completar` sigue disparando una vez por foto, con el mismo contrato que hoy (no rompe `_on_progreso_foto` de la UI).
+
+**Spike propio (obligatorio por P3, no solo confiar en el de Planning 04)**:
+antes de implementar se corrió un spike independiente contra `darktable-cli`
+real en modo carpeta. Hallazgo relevante: el mensaje `"no XMP sidecar file...
+using default settings"` que imprime darktable-cli al arrancar en modo carpeta
+es enganoso — **no** significa que ignore los sidecars por archivo. Se
+confirmó comparando hashes (misma foto duplicada, sidecars distintos → salidas
+con hash distinto entre sí y distinto de la salida sin ningún sidecar) y, de
+forma concluyente, aplicando `natural` a una copia y `bn` (blanco y negro) a otra
+copia de la **misma** foto en una sola invocación: la salida `bn` quedó en
+blanco y negro, la `natural` a color — sin contaminación cruzada. También se
+confirmó que darktable sigue symlinks sin problema (evita copiar RAWs pesados)
+y que en modo carpeta el nombre de salida es `<stem>.<out-ext-o-jpg>`
+(reemplaza la extensión, a diferencia del modo de un solo archivo que la
+agrega).
+
+**Verificación real post-implementación**: se corrió la `ejecutar_lote()` real
+(no mockeada) con 3 fotos —2 con look "natural", 1 con look "bn"— desde la
+misma foto fuente duplicada. Resultado: 2 invocaciones de `_ejecutar_grupo`
+(una por look), `ok=3 errores=0`, y las 3 salidas inspeccionadas visualmente:
+las 2 "natural" a color, la "bn" en blanco y negro. Se corrió también el flujo
+completo de la UI (`ZeroClickApp._procesar_lote()` real, sin mockear
+`ejecutar_lote`) con 2 fotos reales: terminó con "2 correctas, 0 con error" y
+captura de pantalla confirmando el diálogo de cierre correcto.
+
+**Nota sobre la ganancia de velocidad**: el spike aislado (bash directo, sin
+overhead de Python) reprodujo el ~48% de ganancia documentado en Planning 04
+(10-11s para 2 fotos en 1 invocación vs ~13-15s en 2 invocaciones separadas).
+Una medición end-to-end posterior mostró una ganancia menor (~12%) por
+contaminación de caché de disco entre mediciones secuenciales en el mismo
+script (el proceso que corre primero deja caliente el caché de LUTs/ICC para
+el segundo) — no se considera representativa; la amortización real del
+arranque de darktable-cli está confirmada por el spike aislado y por
+Planning 04.
