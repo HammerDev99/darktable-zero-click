@@ -96,12 +96,24 @@ def test_look_escena_construye_rutas_esperadas():
     assert look.xmp_jpg.name == "natural_jpg.xmp"
 
 
+def _ejecutar_grupo_falso(resultados_por_nombre):
+    """_ejecutar_grupo() falso (SPEC-S08-G03): ejecutar_lote() ya no llama a
+    procesar_imagen() directo por cada foto, sino que agrupa por look.slug y
+    delega en _ejecutar_grupo() una vez por grupo — este stub reemplaza esa
+    delegacion para aislar la logica de agrupacion/logging de ejecutar_lote()
+    de la invocacion real a darktable-cli (que _ejecutar_grupo() prueba aparte)."""
+    def _grupo(grupo, tamano, darktable_cli, hilos_omp):
+        return [(entrada, *resultados_por_nombre[entrada.name]) for entrada, _s, _lk in grupo]
+
+    return _grupo
+
+
 def test_ejecutar_lote_invoca_al_completar_por_cada_trabajo(tmp_path, monkeypatch):
     """La UI necesita progreso incremental, no solo el resumen final por stdout."""
-    def _procesar_falso(entrada, salida, look, hilos_omp, tamano, darktable_cli):
-        return entrada, entrada.name != "falla.jpg", "detalle"
-
-    monkeypatch.setattr(orquestador, "procesar_imagen", _procesar_falso)
+    monkeypatch.setattr(orquestador, "_ejecutar_grupo", _ejecutar_grupo_falso({
+        "a.jpg": (True, "detalle"),
+        "falla.jpg": (False, "detalle"),
+    }))
 
     look = look_escena("natural")
     trabajos = [
@@ -122,10 +134,9 @@ def test_ejecutar_lote_invoca_al_completar_por_cada_trabajo(tmp_path, monkeypatc
 
 
 def test_ejecutar_lote_sin_al_completar_no_falla(tmp_path, monkeypatch):
-    def _procesar_falso(entrada, salida, look, hilos_omp, tamano, darktable_cli):
-        return entrada, True, "detalle"
-
-    monkeypatch.setattr(orquestador, "procesar_imagen", _procesar_falso)
+    monkeypatch.setattr(orquestador, "_ejecutar_grupo", _ejecutar_grupo_falso({
+        "a.jpg": (True, "detalle"),
+    }))
 
     look = look_escena("natural")
     trabajos = [(tmp_path / "a.jpg", tmp_path / "a_out.jpg", look)]
@@ -138,10 +149,10 @@ def test_ejecutar_lote_sin_al_completar_no_falla(tmp_path, monkeypatch):
 def test_ejecutar_lote_registra_en_el_logger(tmp_path, monkeypatch, caplog):
     """SPEC-S08-G01: el registro de fondo no depende de que alguien haya
     visto stdout en el momento — debe quedar en el logger 'zeroclick'."""
-    def _procesar_falso(entrada, salida, look, hilos_omp, tamano, darktable_cli):
-        return entrada, entrada.name != "falla.jpg", "detalle"
-
-    monkeypatch.setattr(orquestador, "procesar_imagen", _procesar_falso)
+    monkeypatch.setattr(orquestador, "_ejecutar_grupo", _ejecutar_grupo_falso({
+        "a.jpg": (True, "detalle"),
+        "falla.jpg": (False, "detalle"),
+    }))
 
     look = look_escena("natural")
     trabajos = [
@@ -156,6 +167,33 @@ def test_ejecutar_lote_registra_en_el_logger(tmp_path, monkeypatch, caplog):
     assert any("a.jpg" in m for m in mensajes)
     assert any("falla.jpg" in m for m in mensajes)
     assert any(r.levelname == "ERROR" for r in caplog.records)
+
+
+def test_ejecutar_lote_agrupa_por_look_una_invocacion_por_grupo(tmp_path, monkeypatch):
+    """SPEC-S08-G03: 3 fotos con 2 looks distintos (2+1) producen exactamente 2
+    invocaciones de _ejecutar_grupo(), no 3 — MAX_WORKERS sigue paralelizando
+    entre grupos (looks distintos), no entre fotos de un mismo grupo."""
+    llamadas_grupo = []
+
+    def _ejecutar_grupo_falso(grupo, tamano, darktable_cli, hilos_omp):
+        llamadas_grupo.append(sorted(e.name for e, _s, _lk in grupo))
+        return [(entrada, True, "ok") for entrada, _salida, _look in grupo]
+
+    monkeypatch.setattr(orquestador, "_ejecutar_grupo", _ejecutar_grupo_falso)
+
+    look_x = look_escena("natural")
+    look_y = look_escena("oceano")
+    trabajos = [
+        (tmp_path / "a.jpg", tmp_path / "a_out.jpg", look_x),
+        (tmp_path / "b.jpg", tmp_path / "b_out.jpg", look_y),
+        (tmp_path / "c.jpg", tmp_path / "c_out.jpg", look_x),
+    ]
+
+    ok, errores = ejecutar_lote(trabajos, SOCIAL, Path("/usr/bin/darktable-cli"))
+
+    assert (ok, errores) == (3, 0)
+    assert len(llamadas_grupo) == 2
+    assert sorted(llamadas_grupo) == [["a.jpg", "c.jpg"], ["b.jpg"]]
 
 
 def _stub_subprocess_ok(salida: Path):
@@ -395,3 +433,206 @@ def test_procesar_imagen_normaliza_extension_de_salida_al_formato_pedido(tmp_pat
     assert exito
     assert (tmp_path / "salida.png").exists()
     assert mensaje == "salida.png"
+
+
+# --- SPEC-S08-G03: _ejecutar_grupo (modo carpeta, una invocacion por look) ---
+
+def _stub_subprocess_carpeta_ok(llamadas=None):
+    """subprocess.run falso que simula darktable-cli en modo carpeta: por cada
+    sidecar <archivo_con_ext>.xmp en el dir de entrada (2do arg posicional),
+    escribe <archivo_sin_ext>.<out-ext-o-jpg> en el dir de salida (3er arg
+    posicional) — mismo patron de nombres verificado contra darktable-cli real
+    en el spike de este SPEC (Planning 04 + verificacion propia Sprint 08)."""
+    class _Resultado:
+        returncode = 0
+        stderr = ""
+
+    def _run(comando, **kwargs):
+        if llamadas is not None:
+            llamadas.append(comando)
+        dir_entrada = Path(comando[1])
+        dir_salida = Path(comando[2])
+        formato = comando[comando.index("--out-ext") + 1] if "--out-ext" in comando else "jpg"
+        for xmp in dir_entrada.glob("*.xmp"):
+            nombre_base = Path(xmp.stem).stem  # quita ".xmp" y luego la ext original de la foto
+            (dir_salida / f"{nombre_base}.{formato}").write_bytes(b"resultado")
+        return _Resultado()
+
+    return _run
+
+
+def test_ejecutar_grupo_una_sola_invocacion_para_varias_fotos(tmp_path, monkeypatch):
+    xmp = tmp_path / "look.xmp"
+    xmp.write_bytes(b"xmp")
+    look = Look(tipo="escena", slug="dummy", etiqueta="Dummy", xmp_raw=xmp, xmp_jpg=xmp)
+
+    grupo = []
+    for nombre in ("a.jpg", "b.jpg"):
+        f = tmp_path / nombre
+        f.write_bytes(b"origen")
+        grupo.append((f, tmp_path / f"{f.stem}_out.jpg", look))
+
+    llamadas = []
+    monkeypatch.setattr(orquestador.subprocess, "run", _stub_subprocess_carpeta_ok(llamadas))
+
+    resultados = orquestador._ejecutar_grupo(grupo, SOCIAL, Path("/usr/bin/darktable-cli"), 2)
+
+    assert len(llamadas) == 1  # UNA sola invocacion para las 2 fotos del grupo
+    assert len(resultados) == 2
+    assert all(exito for _e, exito, _m in resultados)
+
+
+def test_ejecutar_grupo_usa_xmp_raw_o_jpg_segun_extension_de_cada_foto(tmp_path, monkeypatch):
+    """Un grupo puede mezclar RAW y JPG del mismo look: cada sidecar debe usar
+    la variante correcta (xmp_raw/xmp_jpg), igual que procesar_imagen()."""
+    xmp_raw = tmp_path / "escena_raw.xmp"
+    xmp_jpg = tmp_path / "escena_jpg.xmp"
+    xmp_raw.write_bytes(b"contenido-raw")
+    xmp_jpg.write_bytes(b"contenido-jpg")
+    look = Look(tipo="escena", slug="dummy", etiqueta="Dummy", xmp_raw=xmp_raw, xmp_jpg=xmp_jpg)
+
+    foto_raw = tmp_path / "foto.CR2"
+    foto_raw.write_bytes(b"raw-origen")
+    foto_jpg = tmp_path / "foto.jpg"
+    foto_jpg.write_bytes(b"jpg-origen")
+
+    grupo = [
+        (foto_raw, tmp_path / "raw_out.jpg", look),
+        (foto_jpg, tmp_path / "jpg_out.jpg", look),
+    ]
+
+    sidecars_vistos = {}
+
+    class _Resultado:
+        returncode = 0
+        stderr = ""
+
+    def _run(comando, **kwargs):
+        dir_entrada = Path(comando[1])
+        dir_salida = Path(comando[2])
+        for xmp_sidecar in dir_entrada.glob("*.xmp"):
+            sidecars_vistos[xmp_sidecar.stem] = xmp_sidecar.read_bytes()
+            nombre_base = Path(xmp_sidecar.stem).stem
+            (dir_salida / f"{nombre_base}.jpg").write_bytes(b"resultado")
+        return _Resultado()
+
+    monkeypatch.setattr(orquestador.subprocess, "run", _run)
+
+    orquestador._ejecutar_grupo(grupo, SOCIAL, Path("/usr/bin/darktable-cli"), 2)
+
+    contenidos = list(sidecars_vistos.values())
+    assert b"contenido-raw" in contenidos
+    assert b"contenido-jpg" in contenidos
+
+
+def test_ejecutar_grupo_respeta_formato_no_jpg(tmp_path, monkeypatch):
+    xmp = tmp_path / "look.xmp"
+    xmp.write_bytes(b"xmp")
+    look = Look(tipo="escena", slug="dummy", etiqueta="Dummy", xmp_raw=xmp, xmp_jpg=xmp)
+
+    foto = tmp_path / "a.jpg"
+    foto.write_bytes(b"origen")
+    grupo = [(foto, tmp_path / "a_out.jpg", look)]  # llamador pide .jpg, tamano pide png
+
+    llamadas = []
+    monkeypatch.setattr(orquestador.subprocess, "run", _stub_subprocess_carpeta_ok(llamadas))
+
+    tamano_png = Tamano(ancho=800, alto=800, calidad=90, formato="png")
+    resultados = orquestador._ejecutar_grupo(grupo, tamano_png, Path("/usr/bin/darktable-cli"), 2)
+
+    assert "--out-ext" in llamadas[0]
+    assert llamadas[0][llamadas[0].index("--out-ext") + 1] == "png"
+    entrada, exito, mensaje = resultados[0]
+    assert exito
+    assert mensaje == "a_out.png"
+    assert (tmp_path / "a_out.png").exists()
+
+
+def test_ejecutar_grupo_omite_fotos_que_ya_existen(tmp_path, monkeypatch):
+    xmp = tmp_path / "look.xmp"
+    xmp.write_bytes(b"xmp")
+    look = Look(tipo="escena", slug="dummy", etiqueta="Dummy", xmp_raw=xmp, xmp_jpg=xmp)
+
+    foto_existente = tmp_path / "a.jpg"
+    foto_existente.write_bytes(b"origen")
+    salida_existente = tmp_path / "a_out.jpg"
+    salida_existente.write_bytes(b"ya estaba")
+
+    foto_nueva = tmp_path / "b.jpg"
+    foto_nueva.write_bytes(b"origen")
+
+    grupo = [
+        (foto_existente, salida_existente, look),
+        (foto_nueva, tmp_path / "b_out.jpg", look),
+    ]
+
+    llamadas = []
+    monkeypatch.setattr(orquestador.subprocess, "run", _stub_subprocess_carpeta_ok(llamadas))
+
+    resultados = orquestador._ejecutar_grupo(grupo, SOCIAL, Path("/usr/bin/darktable-cli"), 2)
+
+    resultados_por_nombre = {e.name: (exito, mensaje) for e, exito, mensaje in resultados}
+    assert resultados_por_nombre["a.jpg"] == (True, "ya existia (omitida)")
+    assert resultados_por_nombre["b.jpg"][0] is True
+    assert len(llamadas) == 1  # la que ya existia no debia entrar a la invocacion
+
+
+def test_ejecutar_grupo_todas_las_fotos_ya_existen_no_invoca_darktable(tmp_path, monkeypatch):
+    xmp = tmp_path / "look.xmp"
+    xmp.write_bytes(b"xmp")
+    look = Look(tipo="escena", slug="dummy", etiqueta="Dummy", xmp_raw=xmp, xmp_jpg=xmp)
+
+    foto = tmp_path / "a.jpg"
+    foto.write_bytes(b"origen")
+    salida = tmp_path / "a_out.jpg"
+    salida.write_bytes(b"ya estaba")
+
+    llamadas = []
+    monkeypatch.setattr(orquestador.subprocess, "run", _stub_subprocess_carpeta_ok(llamadas))
+
+    resultados = orquestador._ejecutar_grupo(
+        [(foto, salida, look)], SOCIAL, Path("/usr/bin/darktable-cli"), 2
+    )
+
+    assert resultados == [(foto, True, "ya existia (omitida)")]
+    assert llamadas == []
+
+
+def test_ejecutar_grupo_reporta_fallo_por_foto_si_no_se_genera_su_archivo(tmp_path, monkeypatch):
+    """Si darktable-cli termina pero no genero el archivo esperado de UNA foto
+    del grupo (p. ej. un XMP corrupto puntual), esa foto reporta fallo sin
+    arrastrar a las demas del mismo grupo."""
+    xmp = tmp_path / "look.xmp"
+    xmp.write_bytes(b"xmp")
+    look = Look(tipo="escena", slug="dummy", etiqueta="Dummy", xmp_raw=xmp, xmp_jpg=xmp)
+
+    foto_ok = tmp_path / "ok.jpg"
+    foto_ok.write_bytes(b"origen")
+    foto_falla = tmp_path / "falla.jpg"
+    foto_falla.write_bytes(b"origen")
+
+    grupo = [
+        (foto_ok, tmp_path / "ok_out.jpg", look),
+        (foto_falla, tmp_path / "falla_out.jpg", look),
+    ]
+
+    class _Resultado:
+        returncode = 0
+        stderr = "aviso sin importancia"
+
+    def _run(comando, **kwargs):
+        dir_entrada = Path(comando[1])
+        dir_salida = Path(comando[2])
+        for xmp_sidecar in dir_entrada.glob("*.xmp"):
+            nombre_base = Path(xmp_sidecar.stem).stem
+            if "falla" in nombre_base:
+                continue  # simula que esta foto puntual no se genero
+            (dir_salida / f"{nombre_base}.jpg").write_bytes(b"resultado")
+        return _Resultado()
+
+    monkeypatch.setattr(orquestador.subprocess, "run", _run)
+
+    resultados = orquestador._ejecutar_grupo(grupo, SOCIAL, Path("/usr/bin/darktable-cli"), 2)
+
+    resultados_por_nombre = {e.name: exito for e, exito, _m in resultados}
+    assert resultados_por_nombre == {"ok.jpg": True, "falla.jpg": False}

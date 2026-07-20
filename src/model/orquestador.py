@@ -261,31 +261,148 @@ def procesar_imagen(entrada: Path, salida: Path, look: Look, hilos_omp: int,
         shutil.rmtree(configdir, ignore_errors=True)
 
 
+def _ejecutar_grupo(
+    grupo: list[tuple[Path, Path, Look]], tamano: Tamano, darktable_cli: Path, hilos_omp: int,
+) -> list[tuple[Path, bool, str]]:
+    """Procesa fotos que comparten look en UNA sola invocacion de darktable-cli
+    en modo carpeta (SPEC-S08-G03): sidecars `<archivo>.<ext>.xmp` por foto en
+    una carpeta temporal, en vez de un proceso por foto. Amortiza el arranque
+    del binario (~6.5-7.5s) a ~3.4s marginales por foto adicional en el mismo
+    grupo (Planning 04, spike; confirmado en el spike propio de este SPEC:
+    misma foto duplicada con sidecars 'natural' y 'bn' en una sola invocacion
+    produjo una salida a color y otra en blanco y negro — sin contaminacion
+    cruzada entre fotos del mismo grupo).
+
+    darktable nombra la salida como `<nombre-sin-extension-original>.<out-ext-
+    o-jpg>` (verificado empiricamente: distinto del modo de un solo archivo,
+    que AGREGA la extension en vez de reemplazarla). Devuelve (entrada, exito,
+    mensaje) por foto, en el mismo orden y contrato que procesar_imagen(),
+    aunque el proceso corra una sola vez para todo el grupo."""
+    resultados: dict[Path, tuple[Path, bool, str]] = {}
+    pendientes: list[tuple[Path, Path, Look]] = []
+
+    for entrada, salida, look in grupo:
+        salida_norm = (salida.with_suffix(f".{tamano.formato}")
+                       if tamano.formato != "jpg" else salida)
+        if salida_norm.exists():
+            resultados[entrada] = (entrada, True, "ya existia (omitida)")
+        else:
+            pendientes.append((entrada, salida_norm, look))
+
+    if not pendientes:
+        return [resultados[e] for e, _s, _lk in grupo]
+
+    dir_grupo = Path(tempfile.mkdtemp(prefix="dt_zeroclick_grupo_"))
+    dir_entrada = dir_grupo / "entrada"
+    dir_salida_tmp = dir_grupo / "salida"
+    dir_entrada.mkdir()
+    dir_salida_tmp.mkdir()
+    configdir = tempfile.mkdtemp(prefix="dt_zeroclick_")
+
+    # Nombre temporal unico por indice: evita colisiones si dos fotos de
+    # carpetas distintas comparten el mismo nombre de archivo.
+    nombres: dict[str, tuple[Path, Path]] = {}
+    for i, (entrada, salida_norm, look) in enumerate(pendientes):
+        temp_stem = f"{i:04d}_{entrada.stem}"
+        (dir_entrada / f"{temp_stem}{entrada.suffix}").symlink_to(entrada)
+        xmp_origen = look.xmp_para(entrada)
+        (dir_entrada / f"{temp_stem}{entrada.suffix}.xmp").write_bytes(xmp_origen.read_bytes())
+        nombres[temp_stem] = (entrada, salida_norm)
+
+    flags_formato = ["--out-ext", tamano.formato] if tamano.formato != "jpg" else []
+    comando = [
+        str(darktable_cli),
+        str(dir_entrada),
+        str(dir_salida_tmp),
+        "--width", str(tamano.ancho),
+        "--height", str(tamano.alto),
+        "--upscale", "false",
+        *flags_formato,
+        "--core",
+        "--configdir", configdir,
+        "--library", ":memory:",
+        "--conf", f"plugins/imageio/format/jpeg/quality={tamano.calidad}",
+        "--conf", "plugins/darkroom/workflow=scene-referred (sigmoid)",
+        "--conf", f"plugins/darkroom/lut3d/def_path={DIR_LUTS}",
+        "--conf", "opencl=FALSE",
+    ]
+    env = os.environ | {"OMP_NUM_THREADS": str(hilos_omp)}
+
+    inicio = time.monotonic()
+    mensaje_error_grupo = "no se genero el archivo de salida"
+    try:
+        resultado = subprocess.run(comando, capture_output=True, text=True, env=env,
+                                   timeout=600 * len(pendientes))
+        duracion = time.monotonic() - inicio
+        if resultado.returncode != 0:
+            detalle = resultado.stderr.strip().splitlines()
+            mensaje_error_grupo = detalle[-1] if detalle else "error desconocido"
+            logger.error(
+                "darktable-cli (grupo de %d) fallo en %.1fs (codigo %s): %s | comando: %s",
+                len(pendientes), duracion, resultado.returncode, mensaje_error_grupo,
+                " ".join(comando),
+            )
+        else:
+            logger.info("darktable-cli (grupo de %d) OK en %.1fs", len(pendientes), duracion)
+    except subprocess.TimeoutExpired:
+        mensaje_error_grupo = f"timeout ({600 * len(pendientes) // 60} min)"
+        logger.error("darktable-cli (grupo de %d) timeout para %s", len(pendientes),
+                     ", ".join(e.name for e, _s, _lk in pendientes))
+    finally:
+        shutil.rmtree(configdir, ignore_errors=True)
+
+    for temp_stem, (entrada, salida_norm) in nombres.items():
+        producido = dir_salida_tmp / f"{temp_stem}.{tamano.formato}"
+        if producido.exists():
+            salida_norm.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(producido), str(salida_norm))
+            mensaje = salida_norm.name
+            if tamano.ancho:  # modo social: verificar que la fuente alcanzo el objetivo
+                dims = dimensiones_jpg(salida_norm)
+                if dims and max(dims) < LADO_LARGO_REDES:
+                    mensaje += (f"  [AVISO: {dims[0]}x{dims[1]} — la foto original es "
+                                f"menor al objetivo de redes; se exporto sin ampliar]")
+            resultados[entrada] = (entrada, True, mensaje)
+        else:
+            resultados[entrada] = (entrada, False, mensaje_error_grupo)
+
+    shutil.rmtree(dir_grupo, ignore_errors=True)
+    return [resultados[e] for e, _s, _lk in grupo]
+
+
 def ejecutar_lote(
     trabajos: list[tuple[Path, Path, Look]], tamano: Tamano, darktable_cli: Path,
     al_completar: Callable[[Path, bool, str], None] | None = None,
 ) -> tuple[int, int]:
     """trabajos: lista de (entrada, salida, look). Devuelve (ok, errores).
 
-    Si se pasa al_completar, se invoca por cada trabajo terminado (permite a la
-    UI reflejar progreso sin depender de la salida por stdout)."""
+    Agrupa los trabajos por look.slug (SPEC-S08-G03): cada grupo se procesa en
+    una sola invocacion de darktable-cli (ver _ejecutar_grupo), y MAX_WORKERS
+    paraleliza entre grupos (looks distintos), no entre fotos de un mismo
+    grupo. Si se pasa al_completar, se invoca por cada trabajo terminado
+    (permite a la UI reflejar progreso sin depender de la salida por stdout)."""
     hilos_omp = max(1, (os.cpu_count() or 4) // MAX_WORKERS)
     inicio = time.monotonic()
     ok = errores = 0
     logger.info("Iniciando lote de %d trabajos", len(trabajos))
+
+    grupos: dict[str, list[tuple[Path, Path, Look]]] = {}
+    for trabajo in trabajos:
+        grupos.setdefault(trabajo[2].slug, []).append(trabajo)
+
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
-        futuros = [executor.submit(procesar_imagen, e, s, lk, hilos_omp, tamano, darktable_cli)
-                   for e, s, lk in trabajos]
+        futuros = [executor.submit(_ejecutar_grupo, grupo, tamano, darktable_cli, hilos_omp)
+                   for grupo in grupos.values()]
         for futuro in futuros:
-            entrada, exito, mensaje = futuro.result()
-            if exito:
-                ok += 1
-                logger.info("[OK]    %s -> %s", entrada.name, mensaje)
-            else:
-                errores += 1
-                logger.error("[ERROR] %s: %s", entrada.name, mensaje)
-            if al_completar is not None:
-                al_completar(entrada, exito, mensaje)
+            for entrada, exito, mensaje in futuro.result():
+                if exito:
+                    ok += 1
+                    logger.info("[OK]    %s -> %s", entrada.name, mensaje)
+                else:
+                    errores += 1
+                    logger.error("[ERROR] %s: %s", entrada.name, mensaje)
+                if al_completar is not None:
+                    al_completar(entrada, exito, mensaje)
     duracion = time.monotonic() - inicio
     logger.info("Finalizado en %.1fs: %d correctas, %d con error.", duracion, ok, errores)
     return ok, errores
