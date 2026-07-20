@@ -37,6 +37,24 @@ Cotejo campo por campo: 8 puntos (P1-P8). Baseline inicial: 70 tests (100% GREEN
 2. **Code Reviewer**: Detectó omisión de type hints en `orquestador.py` (`trabajos` en `ejecutar_lote`) y en slots internos de `app.py`. Detectó `print` heredados en los comandos de CLI dentro de `model`. (El type hint de `trabajos` fue corregido inmediatamente).
 3. **Architect**: Confirmó que `utils` (logging) está limpio y no depende de capas superiores. Sugirió mover la orquestación del background thread desde la vista (`app.py`) hacia el controlador para cerrar las brechas del SRP.
 
+## Evaluación Profunda (Skills: Refactoring & Design Patterns)
+
+Tras activar las capacidades de análisis estructural avanzado (Gang of Four, SOLID, Fowler's Code Smells), se han identificado las siguientes áreas de deuda técnica en el código tocado:
+
+### 1. Code Smells (Refactoring)
+- **God Module / Divergent Change** (`orquestador.py`): El módulo tiene más de 390 líneas y múltiples razones para cambiar. Mezcla parsing de CLI (`argparse`), ejecución asíncrona (`ThreadPoolExecutor`), manipulación de rutas, parseo binario de JPEGs (`dimensiones_jpg`) y objetos de dominio (`Tamano`, `Look`).
+  - *Tratamiento*: **Extract Class / Extract Module**. El CLI debe vivir en `controller/cli.py`, y la lógica binaria en `utils/image.py`.
+- **Feature Envy** (`app.py`): `_procesar_lote` tiene envidia de las responsabilidades del controlador. Instancia hilos (`threading.Thread`) y accede a constantes internas del modelo (`DIR_SALIDA`).
+  - *Tratamiento*: **Move Method / Extract Class**. Crear un `AppController` que exponga métodos asíncronos limpios.
+
+### 2. Design Patterns & SOLID
+- **Falta de Facade / DI Invertida**: Actualmente `main.py` inyecta `dt_cli` a `ZeroClickApp`, y la vista se lo pasa de vuelta al modelo (`ejecutar_lote`). La vista no debería conocer `dt_cli`.
+  - *Solución*: Implementar el patrón **Facade** en el controlador, inyectando `dt_cli` al controlador y ocultando esa complejidad a la vista (Dependency Inversion).
+- **Command Pattern**: Los subcomandos CLI (`cmd_lista`, `cmd_lote`) son funciones sueltas con lógica de salida (I/O) incrustada. 
+  - *Solución*: Usar objetos **Command** o funciones puras (idioma nativo de Python) que devuelvan `Result[T,E]` en lugar de imprimir directamente, permitiendo testabilidad total.
+
+*(Estos hallazgos extienden la justificación técnica para DIF-04-04 y DIF-04-05, proporcionando el roadmap exacto de refactorización cuando se decida abordarlos).*
+
 ## Resumen General
 
 | Clasificación | Cantidad |
