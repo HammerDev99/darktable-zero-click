@@ -34,10 +34,25 @@ atacan las debilidades tipicas del contenido de agua/accion:
 
 import math
 import struct
+from dataclasses import dataclass, field
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 DIR_PRESETS = BASE_DIR / "presets"
+
+
+@dataclass(frozen=True)
+class Escena:
+    """Definicion declarativa de un look. Congelada y con campos tipados:
+    un typo en un nombre de campo falla de inmediato (TypeError) en vez de
+    ignorarse en silencio y producir un look mal generado."""
+    desc: str
+    sigmoid: tuple[float, float]        # (contraste, skew) — solo RAW
+    diffuse: str | None                 # "fast" | "normal" | None
+    te: tuple[str, float] | None        # (topologia, fuerza) del tone equalizer
+    haze: float                         # 0 = desactivado
+    velvia: float                       # 0 = desactivado
+    cb: dict = field(default_factory=dict)  # kwargs de colorbalancergb_v5
 
 
 def f(*vals):
@@ -163,20 +178,20 @@ def velvia_v2(strength=25.0, bias=1.0):
 # lo aporta el propio color balance rgb (los JPG ya vienen tone-mapeados).
 
 PRESETS = {
-    "natural": dict(
+    "natural": Escena(
         desc="Base segura para cualquier publicacion: neutro con punch sutil",
         sigmoid=(1.5, 0.0), diffuse="fast",
         te=("soft", 0.25), haze=0.15, velvia=18.0,
         cb=dict(sat_global=0.06, vibrance=0.07, contrast=0.05),
     ),
-    "oceano": dict(
+    "oceano": Escena(
         desc="Superficie del mar, olas, snorkel: teal vibrante con punch",
         sigmoid=(1.7, 0.0), diffuse="fast",
         te=("soft", 0.25), haze=0.25, velvia=28.0,
         cb=dict(sat_global=0.12, vibrance=0.12, contrast=0.10,
                 chroma_global=0.04, shadows=(0.0, 0.015, 195.0)),
     ),
-    "profundo": dict(
+    "profundo": Escena(
         desc="Buceo y apnea bajo el agua: devuelve los rojos que absorbe el agua",
         sigmoid=(1.65, 0.0), diffuse="fast",
         # La calidez que devuelve el rojo va SOLO en los medios tonos (el cuerpo de
@@ -186,14 +201,14 @@ PRESETS = {
         cb=dict(sat_global=0.10, vibrance=0.08, contrast=0.10,
                 midtones=(0.0, 0.016, 28.0), shadows=(0.0, 0.010, 25.0)),
     ),
-    "tormenta": dict(
+    "tormenta": Escena(
         desc="Lluvia y mar gris: drama frio, textura fuerte de gotas y agua",
         sigmoid=(1.8, 0.0), diffuse="normal",
         te=("medium", 0.45), haze=0.20, velvia=12.0,
         cb=dict(sat_global=0.0, vibrance=0.04, contrast=0.14,
                 shadows=(0.0, 0.02, 210.0), highlights=(0.0, 0.008, 220.0)),
     ),
-    "adrenalina": dict(
+    "adrenalina": Escena(
         desc="Accion y deporte: grit, contraste alto, teal & orange sutil",
         sigmoid=(1.9, 0.0), diffuse="normal",
         te=("strong", 0.60), haze=0.20, velvia=15.0,
@@ -201,7 +216,7 @@ PRESETS = {
                 shadows=(0.0, 0.02, 205.0), highlights=(0.0, 0.015, 40.0),
                 sat_shadows=-0.08),
     ),
-    "dorado": dict(
+    "dorado": Escena(
         desc="Atardecer en el agua: luces ambar, sombras teal cinematograficas",
         sigmoid=(1.65, 0.0), diffuse="fast",
         # Ambar solo en altas luces + teal en sombras (look atardecer). Sin calidez
@@ -210,7 +225,7 @@ PRESETS = {
         cb=dict(sat_global=0.08, vibrance=0.07, contrast=0.08,
                 highlights=(0.0, 0.014, 42.0), shadows=(0.0, 0.020, 210.0)),
     ),
-    "tropical": dict(
+    "tropical": Escena(
         desc="Isla y playa a pleno dia: aireado, sombras abiertas, turquesas vivos",
         sigmoid=(1.45, 0.0), diffuse="fast",
         te=("soft", 0.25), haze=0.20, velvia=30.0,
@@ -218,7 +233,7 @@ PRESETS = {
                 chroma_global=0.05, highlights=(0.0, 0.01, 55.0),
                 brilliance_shadows=0.06),
     ),
-    "bn": dict(
+    "bn": Escena(
         desc="Blanco y negro dramatico para accion: contraste y textura fuertes",
         sigmoid=(1.8, 0.0), diffuse="normal",
         te=("medium", 0.45), haze=0.15, velvia=0.0,
@@ -262,35 +277,36 @@ def build_xmp(items):
 """
 
 
+def ensamblar_escena(escena: Escena) -> tuple[list, list]:
+    """Devuelve (raw_items, jpg_items): las listas de modulos de una escena."""
+    # Modulos "auto-inteligentes" comunes a RAW y JPG (Camino A).
+    comunes = []
+    if escena.haze:
+        comunes.append(("hazeremoval", 3, hazeremoval_v3(strength=escena.haze)))
+    if escena.te:
+        comunes.append(("toneequal", 2, toneequal_v2(*escena.te)))
+    if escena.diffuse:
+        comunes.append(("diffuse", 2, diffuse_v2(escena.diffuse)))
+    if escena.velvia:
+        comunes.append(("velvia", 2, velvia_v2(strength=escena.velvia)))
+    comunes.append(("colorbalancergb", 5, colorbalancergb_v5(**escena.cb)))
+
+    # RAW suma reduccion de ruido perfilada + mapeo de tonos sigmoid.
+    raw_items = [("denoiseprofile", 12, denoiseprofile_v12_auto())]
+    raw_items += comunes
+    raw_items.append(("sigmoid", 3, sigmoid_v3(*escena.sigmoid)))
+
+    # JPG ya viene tone-mapeado: mismos modulos comunes, sin denoise ni sigmoid.
+    return raw_items, list(comunes)
+
+
 def main():
     DIR_PRESETS.mkdir(exist_ok=True)
-    for nombre, cfg in PRESETS.items():
-        cb_params = colorbalancergb_v5(**cfg["cb"])
-        diffuse_var = cfg["diffuse"]
-
-        # Modulos "auto-inteligentes" comunes a RAW y JPG (Camino A).
-        comunes = []
-        if cfg.get("haze"):
-            comunes.append(("hazeremoval", 3, hazeremoval_v3(strength=cfg["haze"])))
-        if cfg.get("te"):
-            comunes.append(("toneequal", 2, toneequal_v2(*cfg["te"])))
-        if diffuse_var:
-            comunes.append(("diffuse", 2, diffuse_v2(diffuse_var)))
-        if cfg.get("velvia"):
-            comunes.append(("velvia", 2, velvia_v2(strength=cfg["velvia"])))
-        comunes.append(("colorbalancergb", 5, cb_params))
-
-        # RAW suma reduccion de ruido perfilada + mapeo de tonos sigmoid.
-        raw_items = [("denoiseprofile", 12, denoiseprofile_v12_auto())]
-        raw_items += comunes
-        raw_items.append(("sigmoid", 3, sigmoid_v3(*cfg["sigmoid"])))
-
-        # JPG ya viene tone-mapeado: mismos modulos comunes, sin denoise ni sigmoid.
-        jpg_items = list(comunes)
-
+    for nombre, escena in PRESETS.items():
+        raw_items, jpg_items = ensamblar_escena(escena)
         (DIR_PRESETS / f"{nombre}_raw.xmp").write_text(build_xmp(raw_items))
         (DIR_PRESETS / f"{nombre}_jpg.xmp").write_text(build_xmp(jpg_items))
-        print(f"  {nombre:12s} -> {cfg['desc']}")
+        print(f"  {nombre:12s} -> {escena.desc}")
     print(f"\n{len(PRESETS)} presets generados en {DIR_PRESETS}")
 
 

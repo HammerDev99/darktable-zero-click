@@ -58,25 +58,51 @@ def listar_peliculas():
     return resultado
 
 
+def _filtrar_por_palabras(catalogo, query_normalizada):
+    """Candidatos cuyo nombre contiene TODAS las palabras del query."""
+    palabras = query_normalizada.split()
+    return {n: r for n, r in catalogo.items()
+            if all(p in _normalizar(n) for p in palabras)}
+
+
+def _candidato_exacto(candidatos, query_normalizada):
+    """Si algun candidato coincide con el query completo (ignorando may/tildes),
+    ese gana sobre cualquier otro por ambiguo que sea el conjunto."""
+    for nombre, ruta in candidatos.items():
+        if _normalizar(nombre) == query_normalizada:
+            return nombre, ruta
+    return None
+
+
+def _candidato_neutro_unico(candidatos):
+    """Si solo una variante no lleva sufijo de push/pull (+/-), es la eleccion
+    natural: 'velvia 50' debe resolver a la version neutra, no a un pull '-'."""
+    neutras = [n for n in candidatos if not n.rstrip().endswith(("+", "-"))]
+    if len(neutras) == 1:
+        nombre = neutras[0]
+        return nombre, candidatos[nombre]
+    return None
+
+
 def resolver_pelicula(nombre):
     """Busqueda difusa: todas las palabras del query deben aparecer en el nombre.
-    Devuelve (nombre_visible, ruta_relativa) o lista de candidatos si es ambiguo."""
-    peliculas = listar_peliculas()
-    query = _normalizar(nombre).split()
-    candidatos = {n: r for n, r in peliculas.items()
-                  if all(q in _normalizar(n) for q in query)}
+    Devuelve (nombre_visible, ruta_relativa) o lista de candidatos si es ambiguo.
+
+    Cadena de prioridad cuando hay mas de un candidato: coincidencia exacta del
+    texto completo > variante neutra unica (sin sufijo +/-) > ambiguo (se
+    devuelve la lista para que el usuario afine la busqueda)."""
+    query_normalizada = _normalizar(nombre)
+    candidatos = _filtrar_por_palabras(listar_peliculas(), query_normalizada)
+
     if not candidatos:
         return None, []
     if len(candidatos) == 1:
         return next(iter(candidatos.items())), []
-    # exacto gana sobre ambiguo
-    for n, r in candidatos.items():
-        if _normalizar(n) == _normalizar(nombre):
-            return (n, r), []
-    # preferir la variante "neutra" (sin push/pull +/-) mas corta
-    neutras = [n for n in candidatos if not n.rstrip().endswith(("+", "-"))]
-    if len(neutras) == 1:
-        return (neutras[0], candidatos[neutras[0]]), []
+
+    resuelto = (_candidato_exacto(candidatos, query_normalizada)
+                or _candidato_neutro_unico(candidatos))
+    if resuelto:
+        return resuelto, []
     return None, sorted(candidatos)
 
 

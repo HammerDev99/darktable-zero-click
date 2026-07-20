@@ -28,6 +28,13 @@ Librería Python pura (solo stdlib), un solo autor.
    del color balance en el pipeline y amplifican tintes globales hasta reventar
    cielos planos en naranja. Ver [AUDIT_02](docs/validate/AUDIT_02_2026-07-19_MOTOR-MEJORADO.md).
 6. **Commits en español**, formato convencional, **sin firma de IA**.
+7. **Value Objects sobre dicts sueltos**: escenas (`Escena`), tamaños de export
+   (`Tamano`) y looks (`Look`) son `@dataclass(frozen=True)` con campos tipados
+   — un typo falla en el momento (`TypeError`), no en silencio. Excepción
+   consciente: los constructores de params binarios (`colorbalancergb_v5`, etc.)
+   mantienen su lista larga de parámetros porque mapean 1:1 el struct C real;
+   forzarlos a un objeto propio rompería la trazabilidad con la fuente de
+   verdad. Ver [AUDIT_03](docs/validate/AUDIT_03_2026-07-19_REFACTOR_SMELLS.md).
 
 ## Estado Actual
 
@@ -36,7 +43,7 @@ Librería Python pura (solo stdlib), un solo autor.
 | Escenas curadas (`presets.py`) | 8 |
 | Películas disponibles (`luts/`) | 294 (RawTherapee CC0) + 1 propia |
 | Módulos darktable integrados | 8 (denoise, haze, toneequal, diffuse, velvia, colorbalancergb, sigmoid, lut3d) |
-| Verificación | Manual: `assert` de struct + `darktable-cli -d params` + revisión visual de render |
+| Verificación | `assert` de struct + `darktable-cli -d params` + revisión visual + hash SHA-256 de regresión |
 | Repo | `github.com/HammerDev99/darktable-zero-click` (privado) |
 
 ## Navegación (niveles 2 y 3)
