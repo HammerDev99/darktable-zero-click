@@ -25,7 +25,7 @@ Sprint 04 (Fase C): `[                                        ]` 0% (0/4 SPECs)
 
 | Fecha | SPEC | Descripción | Tests |
 |-------|------|-------------|:-----:|
-| | SPEC-S04-C1 | | |
+| 2026-07-19 | SPEC-S04-C1 | Selector de fotos básico con alerta de upscale | +3 |
 | | SPEC-S04-C2 | | |
 | | SPEC-S04-C3 | | |
 | | SPEC-S04-C4 | | |
@@ -47,7 +47,7 @@ Sprint 04 (Fase C): `[                                        ]` 0% (0/4 SPECs)
 | **Origen** | Planning 02, Fase C |
 | **Archivos** | `zeroclick/ui/selector.py`, `tests/test_ui_selector.py`, `zeroclick/ui/app.py` |
 | **Prioridad** | P1 |
-| **Estado** | `[ ]` pendiente |
+| **Estado** | `[x]` completado |
 
 **Cambios requeridos**:
 1. Crear base para la aplicación PySide6.
@@ -55,9 +55,9 @@ Sprint 04 (Fase C): `[                                        ]` 0% (0/4 SPECs)
 3. Mostrar resolución de origen y badge de aviso si la fuente es menor a 1080px (política no-upscale).
 
 **Criterios de aceptación**:
-- [ ] Widget selector capaz de mostrar al menos una carpeta de fotos (RAW y JPG).
-- [ ] Detecta resoluciones menores a 1080px.
-- [ ] Tests usando `pytest-qt` garantizan instanciación y comportamiento básico.
+- [x] Widget selector capaz de mostrar al menos una carpeta de fotos (RAW y JPG).
+- [x] Detecta resoluciones menores a 1080px.
+- [x] Tests usando `pytest-qt` garantizan instanciación y comportamiento básico.
 
 ---
 

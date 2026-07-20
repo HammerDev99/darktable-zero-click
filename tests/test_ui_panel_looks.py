@@ -1,6 +1,5 @@
 """Tests para el panel de looks (SPEC-S04-C2)."""
 
-from PySide6.QtCore import Qt
 from pytestqt.qtbot import QtBot
 
 from zeroclick.ui.panel_looks import PanelLooks
