@@ -61,7 +61,7 @@ archivo final), a cambio de una latencia inicial por combinación foto+look.
 
 | ID | Objetivo | Enfoque propuesto | Esfuerzo |
 |----|----------|-------------------|:--------:|
-| C-01 | Selector de fotos | Abrir carpeta o arrastrar archivos; grilla de miniaturas con estado (pendiente/procesada) | Medio |
+| C-01 | Selector de fotos | Abrir carpeta o arrastrar archivos; grilla de miniaturas con estado (pendiente/procesada); mostrar resolución de origen y **badge de aviso si la fuente es menor al objetivo social** (política no-upscale heredada del CLI) | Medio |
 | C-02 | Panel de looks | Dos pestañas: Escenas (8, con descripción) y Películas (295, con búsqueda difusa ya existente en `resolver_pelicula`) | Medio |
 | C-03 | Visor comparativo | Antes/después (slider o toggle); indicador de "generando preview…" con la cola visible | Alto |
 | C-04 | Procesamiento y progreso | Botón "Procesar lote" → barra por foto (envuelve `procesar_imagen` unidad a unidad); export social/completo; abrir carpeta al terminar | Medio |
@@ -123,6 +123,7 @@ aprobadas y exista necesidad real de Windows.
 - [ ] Núcleo nuevo con pytest + ruff + mypy limpios (quality gates del framework)
 - [ ] El CLI actual sigue funcionando idéntico (backward compat, P3)
 - [ ] Ningún path del código nuevo asume macOS sin pasar por la abstracción de plataforma
+- [ ] La UI muestra la resolución de cada foto y advierte visualmente cuando la fuente es menor al objetivo social (sin ampliar nunca — política no-upscale)
 
 ## SPECs listos para el Sprint 02 (Fase A)
 

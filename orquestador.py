@@ -56,6 +56,36 @@ SOCIAL = dict(ancho=1080, alto=1920, calidad=88)
 COMPLETO = dict(ancho=0, alto=0, calidad=95)
 
 
+def dimensiones_jpg(ruta: Path) -> tuple[int, int] | None:
+    """Lee (ancho, alto) de un JPEG parseando su marcador SOF (solo stdlib)."""
+    SIN_PAYLOAD = set(range(0xD0, 0xDA)) | {0x00, 0x01, 0xFF}  # RST, SOI, EOI, relleno
+    SOF = set(range(0xC0, 0xD0)) - {0xC4, 0xC8, 0xCC}          # SOF0-15 menos DHT/JPG/DAC
+    try:
+        with open(ruta, "rb") as fh:
+            if fh.read(2) != b"\xff\xd8":
+                return None
+            while True:
+                byte = fh.read(1)
+                if not byte:
+                    return None
+                if byte != b"\xff":
+                    continue
+                marcador = fh.read(1)
+                if not marcador or marcador[0] in SIN_PAYLOAD:
+                    continue
+                if marcador[0] in SOF:
+                    fh.read(3)  # longitud (2) + precision (1)
+                    alto = int.from_bytes(fh.read(2), "big")
+                    ancho = int.from_bytes(fh.read(2), "big")
+                    return ancho, alto
+                longitud = int.from_bytes(fh.read(2), "big")
+                if longitud < 2:
+                    return None
+                fh.seek(longitud - 2, 1)
+    except OSError:
+        return None
+
+
 def xmp_para(entrada: Path, preset: str) -> Path:
     tipo = "raw" if entrada.suffix.lower() in EXT_RAW else "jpg"
     if preset.startswith("pelicula:"):
@@ -93,6 +123,10 @@ def procesar_imagen(entrada: Path, salida: Path, preset: str,
         str(salida),
         "--width", str(tamano["ancho"]),
         "--height", str(tamano["alto"]),
+        # Politica de resolucion: NUNCA escalar hacia arriba — inventar pixeles
+        # degrada la calidad. Si la fuente es menor al objetivo, se exporta tal
+        # cual y se avisa (ver chequeo post-export).
+        "--upscale", "false",
         "--core",
         "--configdir", configdir,
         "--library", ":memory:",
@@ -109,7 +143,13 @@ def procesar_imagen(entrada: Path, salida: Path, preset: str,
         if resultado.returncode != 0 or not salida.exists():
             detalle = resultado.stderr.strip().splitlines()
             return entrada, False, detalle[-1] if detalle else "error desconocido"
-        return entrada, True, salida.name
+        mensaje = salida.name
+        if tamano["ancho"]:  # modo social: verificar que la fuente alcanzo el objetivo
+            dims = dimensiones_jpg(salida)
+            if dims and max(dims) < 1080:
+                mensaje += (f"  [AVISO: {dims[0]}x{dims[1]} — la foto original es "
+                            f"menor al objetivo de redes; se exporto sin ampliar]")
+        return entrada, True, mensaje
     except subprocess.TimeoutExpired:
         return entrada, False, "timeout (10 min)"
     finally:

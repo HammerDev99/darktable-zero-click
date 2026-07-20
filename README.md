@@ -104,6 +104,21 @@ con calidad JPEG 88 — Instagram recomprime cualquier imagen que pase de 1080 p
 de ancho o ~1.5 MB, así que entregar el tamaño exacto evita esa doble
 compresión.
 
+**Política de resolución**: el pipeline **nunca escala hacia arriba**
+(`--upscale false` explícito) — ampliar inventa píxeles y degrada la calidad.
+Tres casos posibles:
+
+| Fuente vs. objetivo (1080×1920) | Resultado |
+|---|---|
+| Mayor (lo normal: Insta360 = 2250×4000) | Se reduce para encajar en el objetivo |
+| Igual o similar | Pasa casi intacta |
+| **Menor** (recortes, capturas, fotos viejas) | Se exporta tal cual **y el lote lo avisa**: `[AVISO: WxH — la foto original es menor al objetivo de redes; se exportó sin ampliar]` |
+
+El chequeo se hace sobre el archivo exportado (parser JPEG propio en
+`orquestador.py::dimensiones_jpg`, solo stdlib) cuando el lado largo queda por
+debajo de 1080 px. En modo `--completo` no aplica: ahí siempre sale la
+resolución original.
+
 ### Comparar looks antes de procesar el lote
 
 ```bash
