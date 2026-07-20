@@ -12,6 +12,7 @@ __pycache__/
 
 # Configuracion local de Claude Code (rutas de maquina, no es codigo del proyecto)
 .claude/
+.agents/
 
 # XMP roto de la version inicial, superseded por presets.py (ver README)
 master_auto.xml
