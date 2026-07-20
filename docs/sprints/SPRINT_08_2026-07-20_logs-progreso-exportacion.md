@@ -10,7 +10,7 @@ selección de carpeta/resolución de exportación desde la UI.
 
 ## Estado General
 
-Sprint 08 (Fase G): `[████████████████████                    ]` 50% (3/6 SPECs)
+Sprint 08 (Fase G): `[█████████████████████████████            ]` 67% (4/6 SPECs)
 (G-00 ya resuelto fuera de este sprint, no cuenta en el total — ver Planning 04)
 
 | SPEC | Total | Completados |
@@ -18,7 +18,7 @@ Sprint 08 (Fase G): `[███████████████████�
 | G-01 — Logs internos | 1 | 1 |
 | G-05/G-06 — Carpeta y resolución de exportación | 1 | 1 |
 | G-02 — Progreso intuitivo del visor | 1 | 1 |
-| G-04 — Exportación individual multi-formato | 1 | 0 |
+| G-04 — Exportación individual multi-formato | 1 | 1 |
 | G-03 — Renderizado de lotes más ágil | 1 | 0 |
 
 ## Baseline (antes de este sprint)
@@ -37,6 +37,7 @@ Sprint 08 (Fase G): `[███████████████████�
 | 2026-07-20 | SPEC-S08-G05-G06 | Carpeta de salida (`QFileDialog`+`QSettings`) y resolución (`QComboBox` SOCIAL/COMPLETO) seleccionables en `_procesar_lote()` — commit `c980797` (RED), `3037fec` (GREEN) | +2 |
 | 2026-07-20 | AUDIT_11 (Act) | Corrección de 3 DEFECTOS del Gate G2: éxito de `procesar_imagen` no registrado (DEBUG suprimido), tests escribiendo fuera de `tmp_path` vía `QSettings` real, y spec drift de G-01 — commits `8360d37`, `52ffbe3` | +4 |
 | 2026-07-20 | SPEC-S08-G02 | `modulos_de_look()` + barra indeterminada en `VisorComparativo` — commit `2535f39` (RED), `74225d2` (GREEN), `9a4679c` (fix word-wrap tras verificación visual) | +11 |
+| 2026-07-20 | SPEC-S08-G04 | `Tamano.formato` + `--out-ext` en `procesar_imagen` — commit `2682f9c` (RED), `5c1db8f` (GREEN modelo); botón "Exportar foto actual" + combo JPEG/PNG/TIFF en `ZeroClickApp`, reusa `procesar_imagen()` directo sin pasar por `ejecutar_lote` — commit `2ad9e80` (RED+GREEN UI) | +8 |
 
 ## Auditorías
 
@@ -47,9 +48,9 @@ Sprint 08 (Fase G): `[███████████████████�
 
 ## Métricas de Verificación
 
-| Métrica | Pre-Sprint | Actual (2/6 SPECs + Act de AUDIT_11) | Delta |
+| Métrica | Pre-Sprint | Actual (4/6 SPECs) | Delta |
 |---------|:----------:|:-----------:|:-----:|
-| Tests | 60 | 74 | +14 |
+| Tests | 60 | 93 | +33 |
 | `ruff check` | limpio | limpio | — |
 | `mypy` | limpio | limpio | — |
 
@@ -144,9 +145,9 @@ faltante detectado en esa misma verificación visual (el texto se cortaba).
 | Campo | Valor |
 |-------|-------|
 | **Origen** | Planning 04, D4, G-04 |
-| **Archivos** | `src/model/orquestador.py` (`Tamano`, `procesar_imagen`), `src/view/app.py` o `src/view/visor.py` |
+| **Archivos** | `src/model/orquestador.py` (`Tamano`, `procesar_imagen`), `src/view/app.py` |
 | **Prioridad** | P2 |
-| **Estado** | `[ ]` pendiente |
+| **Estado** | `[x]` hecho — 2026-07-20 |
 
 **Cambios requeridos**:
 1. `Tamano` gana campo `formato: str = "jpg"` (retrocompatible).
@@ -154,9 +155,22 @@ faltante detectado en esa misma verificación visual (el texto se cortaba).
 3. Acción "Exportar foto actual" en la UI (reusa `procesar_imagen()` directo, no pasa por `ejecutar_lote`) + combo de formato (JPEG/PNG/TIFF).
 
 **Criterios de aceptación**:
-- [ ] `Tamano(formato="png")` produce un comando con `--out-ext png` (verificable interceptando el comando construido, sin llamar a darktable real).
-- [ ] El comportamiento default (`formato="jpg"`) es idéntico al actual — sin `--out-ext`.
-- [ ] La UI puede exportar la foto seleccionada sin tener que cargar/seleccionar toda una carpeta como lote.
+- [x] `Tamano(formato="png")` produce un comando con `--out-ext png` (verificable interceptando el comando construido, sin llamar a darktable real).
+- [x] El comportamiento default (`formato="jpg"`) es idéntico al actual — sin `--out-ext`.
+- [x] La UI puede exportar la foto seleccionada sin tener que cargar/seleccionar toda una carpeta como lote.
+
+**Verificación real**: script en el scratchpad contra `darktable-cli` real (no
+mockeado) exportando la misma foto en jpg/png/tif — los tres produjeron archivo
+con los magic bytes correctos (`\xff\xd8\xff`, `\x89PNG`, `II*\x00`). Se
+encontró un hallazgo empírico: `--out-ext tiff` (4 letras) termina en código 0
+pero **no escribe archivo** — darktable-cli solo reconoce `tif` (3 letras) como
+extensión de formato registrada; con "tiff" el plugin de imageio no matchea
+ninguno y el módulo se descarta en silencio (mismo patrón de la Regla 1 de
+CLAUDE.md, aplicado aquí a nombres de formato en vez de bytes de struct). El
+combo de la UI usa `"tif"` como dato interno (la etiqueta visible sigue siendo
+"TIFF"), con guarda de regresión en `test_combo_formato_usa_tif_no_tiff`.
+Captura de pantalla confirmó además la ubicación correcta de "Exportar foto
+actual" y el combo de formato sobre "Procesar lote".
 
 ---
 
