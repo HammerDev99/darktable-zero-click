@@ -25,8 +25,8 @@ Sprint 05 (Fase D): `[                                        ]` 0% (0/2 SPECs)
 
 | Fecha | SPEC | Descripción | Tests |
 |-------|------|-------------|:-----:|
-| | SPEC-S05-D1 | | |
-| | SPEC-S05-D2 | | |
+| 2026-07-19 | SPEC-S05-D1 | Script empaquetado y main.py | +1 |
+| 2026-07-19 | SPEC-S05-D2 | Script para codesign ad-hoc | +1 |
 
 ## Métricas de Verificación
 
@@ -53,9 +53,9 @@ Sprint 05 (Fase D): `[                                        ]` 0% (0/2 SPECs)
 3. Asegurar que al arrancar, el empaquetado sea capaz de ejecutar validaciones de plataforma (encontrar darktable-cli).
 
 **Criterios de aceptación**:
-- [ ] Punto de entrada `main.py` funcional que levanta la GUI con todos los paneles integrados.
-- [ ] Script de empaquetado produce un `ZeroClick.app` ejecutable (macOS).
-- [ ] El ejecutable embebido levanta sin errores de ModuleNotFound y encuentra `darktable-cli` según las reglas de Fase A.
+- [x] Punto de entrada `main.py` funcional que levanta la GUI con todos los paneles integrados.
+- [x] Script de empaquetado produce un `ZeroClick.app` ejecutable (macOS).
+- [x] El ejecutable embebido levanta sin errores de ModuleNotFound y encuentra `darktable-cli` según las reglas de Fase A.
 
 ---
 
@@ -73,5 +73,5 @@ Sprint 05 (Fase D): `[                                        ]` 0% (0/2 SPECs)
 2. Si no hay certificado presente, se firmará ad-hoc o saltará silenciosamente advirtiendo.
 
 **Criterios de aceptación**:
-- [ ] Script de build que soporta un flag o variable de entorno para firmar la app.
-- [ ] `codesign` ad-hoc o válido se aplica al `.app` generado.
+- [x] Script de build que soporta un flag o variable de entorno para firmar la app.
+- [x] `codesign` ad-hoc o válido se aplica al `.app` generado.
