@@ -12,6 +12,7 @@ class ZeroClickApp(QMainWindow):
     # PySide6 no marshalea tipos Python customizados entre hilos (SPRINT_06).
     _progreso_foto = Signal(bool, str)
     _lote_terminado = Signal(int, int)
+    _foto_exportada = Signal(bool, str)
 
     def __init__(self, dt_cli):
         super().__init__()
@@ -55,14 +56,25 @@ class ZeroClickApp(QMainWindow):
         self.combo_resolucion.addItem("Redes (1080×1920)", SOCIAL)
         self.combo_resolucion.addItem("Completa (resolución original)", COMPLETO)
 
+        self.combo_formato = QComboBox()
+        self.combo_formato.addItem("JPEG", "jpg")
+        self.combo_formato.addItem("PNG", "png")
+        # darktable-cli solo reconoce "tif" (3 letras) en --out-ext: con "tiff"
+        # termina en codigo 0 pero no escribe archivo — verificado empiricamente
+        # contra el binario real (Planning 04 / Sprint 08, spike G-04).
+        self.combo_formato.addItem("TIFF", "tif")
+
         self.btn_carpeta_salida = QPushButton("Elegir carpeta de salida...")
 
+        self.btn_exportar_foto = QPushButton("Exportar foto actual")
         self.btn_procesar = QPushButton("Procesar lote")
 
         layout_izq.addWidget(self.selector)
         layout_izq.addWidget(self.panel_looks)
         layout_izq.addWidget(self.combo_resolucion)
+        layout_izq.addWidget(self.combo_formato)
         layout_izq.addWidget(self.btn_carpeta_salida)
+        layout_izq.addWidget(self.btn_exportar_foto)
         layout_izq.addWidget(self.btn_procesar)
         
         # Right panel: Visor
@@ -84,9 +96,11 @@ class ZeroClickApp(QMainWindow):
         
         self.btn_procesar.clicked.connect(self._procesar_lote)
         self.btn_carpeta_salida.clicked.connect(self._elegir_carpeta_salida)
+        self.btn_exportar_foto.clicked.connect(self._exportar_foto_actual)
 
         self._progreso_foto.connect(self._on_progreso_foto)
         self._lote_terminado.connect(self._on_lote_terminado)
+        self._foto_exportada.connect(self._on_foto_exportada)
 
     def _foto_seleccionada(self):
         items = self.selector.lista_fotos.selectedItems()
@@ -164,6 +178,53 @@ class ZeroClickApp(QMainWindow):
             self, "Lote procesado",
             f"{ok} correctas, {errores} con error.\nSalida en: {carpeta_salida}"
         )
+
+    def _exportar_foto_actual(self):
+        """SPEC-S08-G04: exporta solo la foto seleccionada, sin pasar por
+        ejecutar_lote — no hace falta cargar/seleccionar todo un lote."""
+        import dataclasses
+        import os
+        import threading
+        from pathlib import Path
+
+        from PySide6.QtCore import Qt
+        from PySide6.QtWidgets import QMessageBox
+
+        from model.orquestador import DIR_SALIDA, procesar_imagen
+
+        items = self.selector.lista_fotos.selectedItems()
+        if not items:
+            QMessageBox.information(
+                self, "Sin foto seleccionada", "Selecciona una foto antes de exportar."
+            )
+            return
+
+        foto = Path(items[0].data(Qt.ItemDataRole.UserRole))
+        look = self.panel_looks.obtener_look_seleccionado()
+        formato = self.combo_formato.currentData()
+        tamano = dataclasses.replace(self.combo_resolucion.currentData(), formato=formato)
+
+        carpeta_salida = self.carpeta_salida or DIR_SALIDA
+        carpeta_salida.mkdir(parents=True, exist_ok=True)
+        salida = carpeta_salida / f"{foto.stem}_{look.slug}.{formato}"
+
+        self.btn_exportar_foto.setEnabled(False)
+        hilos_omp = os.cpu_count() or 4
+
+        def tarea():
+            _, exito, mensaje = procesar_imagen(foto, salida, look, hilos_omp, tamano, self.dt_cli)
+            self._foto_exportada.emit(exito, mensaje)
+
+        threading.Thread(target=tarea, daemon=True).start()
+
+    def _on_foto_exportada(self, exito: bool, mensaje: str):
+        from PySide6.QtWidgets import QMessageBox
+
+        self.btn_exportar_foto.setEnabled(True)
+        if exito:
+            QMessageBox.information(self, "Foto exportada", mensaje)
+        else:
+            QMessageBox.warning(self, "Error al exportar", mensaje)
 
     def _elegir_carpeta_salida(self):
         from pathlib import Path

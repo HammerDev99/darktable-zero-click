@@ -146,3 +146,112 @@ def test_procesar_lote_usa_resolucion_seleccionada(qtbot: QtBot, tmp_path, monke
     app._procesar_lote()
 
     assert llamadas[0] is COMPLETO
+
+
+def test_combo_formato_usa_tif_no_tiff(qtbot: QtBot):
+    """Guarda de regresión: darktable-cli reconoce '--out-ext tif' pero no
+    'tiff' (con 'tiff' termina en código 0 sin escribir archivo — descartado en
+    silencio, verificado contra el binario real). Si alguien "corrige" esto de
+    vuelta a 'tiff' por intuición, este test debe fallar."""
+    app = ZeroClickApp(dt_cli=Path("/dummy/darktable-cli"))
+    qtbot.addWidget(app)
+
+    assert app.combo_formato.findData("tif") != -1
+    assert app.combo_formato.findData("tiff") == -1
+
+
+def test_exportar_foto_sin_seleccion_avisa_y_no_arranca_hilo(qtbot: QtBot, monkeypatch):
+    """SPEC-S08-G04: sin una foto seleccionada, avisa y no llama a procesar_imagen."""
+    avisos = []
+    monkeypatch.setattr(QMessageBox, "information", lambda *a, **k: avisos.append(a))
+
+    llamadas = []
+    monkeypatch.setattr("model.orquestador.procesar_imagen",
+                         lambda *a, **k: llamadas.append(a))
+
+    app = ZeroClickApp(dt_cli=Path("/dummy/darktable-cli"))
+    qtbot.addWidget(app)
+
+    app._exportar_foto_actual()
+
+    assert len(avisos) == 1
+    assert not llamadas
+    assert app.btn_exportar_foto.isEnabled()
+
+
+def test_exportar_foto_actual_usa_procesar_imagen_no_ejecutar_lote(
+    qtbot: QtBot, tmp_path, monkeypatch
+):
+    """SPEC-S08-G04: exportar la foto seleccionada llama procesar_imagen() directo,
+    sin pasar por ejecutar_lote — no hace falta cargar/seleccionar todo un lote."""
+    monkeypatch.setattr(QMessageBox, "information", lambda *a, **k: None)
+
+    llamadas_individual = []
+    llamadas_lote = []
+
+    def _procesar_imagen_falso(entrada, salida, look, hilos_omp, tamano, darktable_cli):
+        llamadas_individual.append((entrada, salida, look, tamano))
+        salida.write_bytes(b"resultado")
+        return entrada, True, salida.name
+
+    def _ejecutar_lote_falso(*args, **kwargs):
+        llamadas_lote.append(args)
+        return 0, 0
+
+    monkeypatch.setattr("model.orquestador.procesar_imagen", _procesar_imagen_falso)
+    monkeypatch.setattr("model.orquestador.ejecutar_lote", _ejecutar_lote_falso)
+
+    app = ZeroClickApp(dt_cli=Path("/dummy/darktable-cli"))
+    qtbot.addWidget(app)
+    app.carpeta_salida = tmp_path
+
+    foto = tmp_path / "foto.jpg"
+    foto.write_bytes(b"data")
+    item = QListWidgetItem("foto.jpg")
+    item.setData(Qt.ItemDataRole.UserRole, str(foto))
+    app.selector.lista_fotos.addItem(item)
+    item.setSelected(True)
+
+    with qtbot.waitSignal(app._foto_exportada, timeout=2000):
+        app._exportar_foto_actual()
+
+    assert len(llamadas_individual) == 1
+    assert not llamadas_lote
+    assert app.btn_exportar_foto.isEnabled()
+
+
+def test_exportar_foto_usa_formato_seleccionado(qtbot: QtBot, tmp_path, monkeypatch):
+    """SPEC-S08-G04: el combo de formato controla el Tamano.formato pasado a
+    procesar_imagen() y la extensión del archivo de salida."""
+    monkeypatch.setattr(QMessageBox, "information", lambda *a, **k: None)
+
+    llamadas = []
+
+    def _procesar_imagen_falso(entrada, salida, look, hilos_omp, tamano, darktable_cli):
+        llamadas.append((salida, tamano))
+        salida.write_bytes(b"resultado")
+        return entrada, True, salida.name
+
+    monkeypatch.setattr("model.orquestador.procesar_imagen", _procesar_imagen_falso)
+
+    app = ZeroClickApp(dt_cli=Path("/dummy/darktable-cli"))
+    qtbot.addWidget(app)
+    app.carpeta_salida = tmp_path
+
+    indice_png = app.combo_formato.findData("png")
+    assert indice_png != -1
+    app.combo_formato.setCurrentIndex(indice_png)
+
+    foto = tmp_path / "foto.jpg"
+    foto.write_bytes(b"data")
+    item = QListWidgetItem("foto.jpg")
+    item.setData(Qt.ItemDataRole.UserRole, str(foto))
+    app.selector.lista_fotos.addItem(item)
+    item.setSelected(True)
+
+    with qtbot.waitSignal(app._foto_exportada, timeout=2000):
+        app._exportar_foto_actual()
+
+    salida, tamano = llamadas[0]
+    assert tamano.formato == "png"
+    assert salida.suffix == ".png"
