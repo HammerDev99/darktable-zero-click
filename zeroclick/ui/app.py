@@ -1,14 +1,22 @@
 """Módulo principal de la aplicación."""
 
+from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QMainWindow
 
 
 class ZeroClickApp(QMainWindow):
     """Ventana principal de Zero-Click."""
-    
+
+    # (exito, mensaje) por cada foto terminada del lote — primitivos, no
+    # Result[T,E]: la señal cruza del hilo de procesamiento al hilo de UI y
+    # PySide6 no marshalea tipos Python customizados entre hilos (SPRINT_06).
+    _progreso_foto = Signal(bool, str)
+    _lote_terminado = Signal(int, int)
+
     def __init__(self, dt_cli):
         super().__init__()
         self.dt_cli = dt_cli
+        self._dialogo_lote = None
         import tempfile
         from pathlib import Path
         self.cache_dir = Path(tempfile.gettempdir()) / "zeroclick_cache"
@@ -58,7 +66,10 @@ class ZeroClickApp(QMainWindow):
         self.panel_looks.tabs.currentChanged.connect(self._foto_seleccionada)
         
         self.btn_procesar.clicked.connect(self._procesar_lote)
-        
+
+        self._progreso_foto.connect(self._on_progreso_foto)
+        self._lote_terminado.connect(self._on_lote_terminado)
+
     def _foto_seleccionada(self):
         items = self.selector.lista_fotos.selectedItems()
         if not items:
@@ -79,12 +90,59 @@ class ZeroClickApp(QMainWindow):
         self.visor.cargar_preview(foto, look, self.dt_cli, self.cache_dir)
         
     def _procesar_lote(self):
-        # TODO: Lógica de procesamiento en lote
+        import threading
+        from pathlib import Path
+
+        from PySide6.QtCore import Qt
         from PySide6.QtWidgets import QMessageBox
+
+        from zeroclick.orquestador import DIR_SALIDA, SOCIAL, ejecutar_lote
+        from zeroclick.ui.progreso import DialogoProgreso
+
+        fotos = [Path(self.selector.lista_fotos.item(i).data(Qt.ItemDataRole.UserRole))
+                 for i in range(self.selector.lista_fotos.count())]
+        if not fotos:
+            QMessageBox.information(
+                self, "Sin fotos", "Abre una carpeta con fotos antes de procesar."
+            )
+            return
+
+        look = self.panel_looks.obtener_look_seleccionado()
+        DIR_SALIDA.mkdir(parents=True, exist_ok=True)
+        trabajos = [(foto, DIR_SALIDA / f"{foto.stem}_{look.slug}.jpg", look) for foto in fotos]
+
+        self.btn_procesar.setEnabled(False)
+        self._dialogo_lote = DialogoProgreso(total_fotos=len(trabajos), parent=self)
+
+        def al_completar(entrada, exito, mensaje):
+            self._progreso_foto.emit(exito, mensaje)
+
+        def tarea():
+            ok, errores = ejecutar_lote(trabajos, SOCIAL, self.dt_cli, al_completar=al_completar)
+            self._lote_terminado.emit(ok, errores)
+
+        threading.Thread(target=tarea, daemon=True).start()
+        self._dialogo_lote.exec()
+
+    def _on_progreso_foto(self, exito: bool, mensaje: str):
+        if self._dialogo_lote is not None:
+            self._dialogo_lote.foto_procesada(exito, mensaje)
+
+    def _on_lote_terminado(self, ok: int, errores: int):
+        from PySide6.QtWidgets import QMessageBox
+
+        from zeroclick.orquestador import DIR_SALIDA
+
+        self.btn_procesar.setEnabled(True)
+        if self._dialogo_lote is not None:
+            self._dialogo_lote.accept()
+            self._dialogo_lote = None
+
         QMessageBox.information(
-            self, "En desarrollo", "Procesamiento en lote estará disponible próximamente."
+            self, "Lote procesado",
+            f"{ok} correctas, {errores} con error.\nSalida en: {DIR_SALIDA}"
         )
-        
+
     def _abrir_carpeta(self):
         from pathlib import Path
 

@@ -11,7 +11,16 @@ from pathlib import Path
 
 import pytest
 
-from zeroclick.orquestador import COMPLETO, SOCIAL, Look, Tamano, dimensiones_jpg, look_escena
+from zeroclick import orquestador
+from zeroclick.orquestador import (
+    COMPLETO,
+    SOCIAL,
+    Look,
+    Tamano,
+    dimensiones_jpg,
+    ejecutar_lote,
+    look_escena,
+)
 
 
 def _jpeg_sintetico(ancho: int, alto: int, con_app0: bool = False) -> bytes:
@@ -83,3 +92,42 @@ def test_look_escena_construye_rutas_esperadas():
     assert look.slug == "natural"
     assert look.xmp_raw.name == "natural_raw.xmp"
     assert look.xmp_jpg.name == "natural_jpg.xmp"
+
+
+def test_ejecutar_lote_invoca_al_completar_por_cada_trabajo(tmp_path, monkeypatch):
+    """La UI necesita progreso incremental, no solo el resumen final por stdout."""
+    def _procesar_falso(entrada, salida, look, hilos_omp, tamano, darktable_cli):
+        return entrada, entrada.name != "falla.jpg", "detalle"
+
+    monkeypatch.setattr(orquestador, "procesar_imagen", _procesar_falso)
+
+    look = look_escena("natural")
+    trabajos = [
+        (tmp_path / "a.jpg", tmp_path / "a_out.jpg", look),
+        (tmp_path / "falla.jpg", tmp_path / "falla_out.jpg", look),
+    ]
+    llamadas = []
+
+    ok, errores = ejecutar_lote(
+        trabajos, SOCIAL, Path("/usr/bin/darktable-cli"),
+        al_completar=lambda entrada, exito, mensaje: llamadas.append((entrada, exito, mensaje)),
+    )
+
+    assert (ok, errores) == (1, 1)
+    assert len(llamadas) == 2
+    resultados = {c[0].name: c[1] for c in llamadas}
+    assert resultados == {"a.jpg": True, "falla.jpg": False}
+
+
+def test_ejecutar_lote_sin_al_completar_no_falla(tmp_path, monkeypatch):
+    def _procesar_falso(entrada, salida, look, hilos_omp, tamano, darktable_cli):
+        return entrada, True, "detalle"
+
+    monkeypatch.setattr(orquestador, "procesar_imagen", _procesar_falso)
+
+    look = look_escena("natural")
+    trabajos = [(tmp_path / "a.jpg", tmp_path / "a_out.jpg", look)]
+
+    ok, errores = ejecutar_lote(trabajos, SOCIAL, Path("/usr/bin/darktable-cli"))
+
+    assert (ok, errores) == (1, 0)

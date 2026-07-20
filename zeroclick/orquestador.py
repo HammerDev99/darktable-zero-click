@@ -29,6 +29,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
@@ -182,8 +183,14 @@ def procesar_imagen(entrada: Path, salida: Path, look: Look, hilos_omp: int,
         shutil.rmtree(configdir, ignore_errors=True)
 
 
-def ejecutar_lote(trabajos, tamano: Tamano, darktable_cli: Path) -> tuple[int, int]:
-    """trabajos: lista de (entrada, salida, look). Devuelve (ok, errores)."""
+def ejecutar_lote(
+    trabajos, tamano: Tamano, darktable_cli: Path,
+    al_completar: Callable[[Path, bool, str], None] | None = None,
+) -> tuple[int, int]:
+    """trabajos: lista de (entrada, salida, look). Devuelve (ok, errores).
+
+    Si se pasa al_completar, se invoca por cada trabajo terminado (permite a la
+    UI reflejar progreso sin depender de la salida por stdout)."""
     hilos_omp = max(1, (os.cpu_count() or 4) // MAX_WORKERS)
     inicio = time.monotonic()
     ok = errores = 0
@@ -198,6 +205,8 @@ def ejecutar_lote(trabajos, tamano: Tamano, darktable_cli: Path) -> tuple[int, i
             else:
                 errores += 1
                 print(f"  [ERROR] {entrada.name}: {mensaje}")
+            if al_completar is not None:
+                al_completar(entrada, exito, mensaje)
     duracion = time.monotonic() - inicio
     print(f"\nFinalizado en {duracion:.1f}s: {ok} correctas, {errores} con error.")
     return ok, errores
