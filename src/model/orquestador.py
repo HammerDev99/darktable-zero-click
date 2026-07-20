@@ -1,18 +1,18 @@
 """Orquestador Zero-Click: procesa lotes de fotos con darktable-cli en paralelo,
 con salida lista para publicar en Instagram y TikTok.
 
-Uso:
-    python3 orquestador.py                  # lote completo con el preset 'natural'
-    python3 orquestador.py oceano           # lote completo con otra escena
-    python3 orquestador.py --lista          # ver escenas disponibles
-    python3 orquestador.py --previews       # 1 foto de muestra con TODAS las escenas
-    python3 orquestador.py --previews IMG_0145.jpg   # muestra especifica
-    python3 orquestador.py oceano --completo # resolucion completa (para archivo/impresion)
+Uso (módulo ejecutable, sin shim de compatibilidad en la raíz):
+    python3 -m model.orquestador                  # lote completo con el preset 'natural'
+    python3 -m model.orquestador oceano           # lote completo con otra escena
+    python3 -m model.orquestador --lista          # ver escenas disponibles
+    python3 -m model.orquestador --previews       # 1 foto de muestra con TODAS las escenas
+    python3 -m model.orquestador --previews IMG_0145.jpg   # muestra especifica
+    python3 -m model.orquestador oceano --completo # resolucion completa (para archivo/impresion)
 
 Modo pelicula (LUTs de emulacion analogica en luts/, coleccion RawTherapee CC0):
-    python3 orquestador.py --peliculas               # listar peliculas disponibles
-    python3 orquestador.py --pelicula "portra 400"   # lote con esa pelicula
-    python3 orquestador.py --previews-peliculas      # muestra con 10 peliculas curadas
+    python3 -m model.orquestador --peliculas               # listar peliculas disponibles
+    python3 -m model.orquestador --pelicula "portra 400"   # lote con esa pelicula
+    python3 -m model.orquestador --previews-peliculas      # muestra con 10 peliculas curadas
 
 Por defecto exporta a maximo 1080x1920 (9:16 exacto de Reels/TikTok/Stories) con
 calidad JPEG 88 y sRGB: Instagram recomprime lo que pase de 1080 px de ancho o
@@ -225,7 +225,7 @@ def verificar_presets(nombres) -> bool:
                  if not (DIR_PRESETS / f"{n}_raw.xmp").exists()
                  or not (DIR_PRESETS / f"{n}_jpg.xmp").exists()]
     if faltantes:
-        print(f"Faltan XMP de: {', '.join(faltantes)}. Ejecuta: python3 presets.py")
+        print(f"Faltan XMP de: {', '.join(faltantes)}. Ejecuta: python3 -m model.presets")
         return False
     return True
 
@@ -245,7 +245,7 @@ def cmd_peliculas() -> int:
         print(f"No hay LUTs en {DIR_LUTS}. Coloca alli .png/.cube/.3dl.")
         return 1
     print(f"{len(todas)} peliculas en luts/ "
-          f"(usa: python3 orquestador.py --pelicula \"nombre\"):\n")
+          f"(usa: python3 -m model.orquestador --pelicula \"nombre\"):\n")
     for nombre in todas:
         marca = "  *" if nombre in peliculas.CURADAS else "   "
         print(f"{marca} {nombre}")

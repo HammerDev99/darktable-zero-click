@@ -11,7 +11,7 @@ del Camino B: curva de contraste en S por canal + tinte teal en sombras / naranj
 en luces, ponderado por luminancia Rec.709.
 
 Uso:
-    python3 luts_personalizados.py   # (re)genera todos los LUTs de luts/Custom/
+    python3 -m model.luts_personalizados   # (re)genera todos los LUTs de luts/Custom/
 """
 
 from pathlib import Path

@@ -9,8 +9,8 @@ recuperacion de sombras/luces, contraste local) para que la pelicula ponga todo
 el caracter de color.
 
 Uso:
-    python3 orquestador.py --peliculas            # listar las disponibles
-    python3 orquestador.py --pelicula "portra 400"  # procesar lote con esa pelicula
+    python3 -m model.orquestador --peliculas            # listar las disponibles
+    python3 -m model.orquestador --pelicula "portra 400"  # procesar lote con esa pelicula
 """
 
 import struct

@@ -90,9 +90,6 @@ EdicionFotos/
 │   ├── plataforma.py               # localiza darktable-cli por SO (Result[T,E])
 │   └── resultado.py                # Success/Failure minimalista, sin dependencia externa
 │
-├── orquestador.py, presets.py,     # shims de compatibilidad — `python3 orquestador.py ...`
-│   luts_personalizados.py            sigue funcionando igual que antes del paquete
-│
 ├── tests/                      # pytest — 35 tests, portables (sin datos gitignored)
 ├── pyproject.toml              # empaquetado + config de pytest/ruff/mypy
 │
@@ -116,16 +113,16 @@ EdicionFotos/
 Antes de la primera vez: generar los XMP de las 8 escenas.
 
 ```bash
-python3 presets.py
+python3 -m model.presets
 ```
 
 ### Procesar un lote
 
 ```bash
-python3 orquestador.py                    # lote completo, escena 'natural'
-python3 orquestador.py oceano             # lote completo, escena 'oceano'
-python3 orquestador.py oceano --completo  # resolución original (archivo/impresión)
-python3 orquestador.py --lista            # ver las 8 escenas y su descripción
+python3 -m model.orquestador                    # lote completo, escena 'natural'
+python3 -m model.orquestador oceano             # lote completo, escena 'oceano'
+python3 -m model.orquestador oceano --completo  # resolución original (archivo/impresión)
+python3 -m model.orquestador --lista            # ver las 8 escenas y su descripción
 ```
 
 Por defecto exporta a **1080×1920** (9:16, el formato de Reels/TikTok/Stories)
@@ -151,17 +148,17 @@ resolución original.
 ### Comparar looks antes de procesar el lote
 
 ```bash
-python3 orquestador.py --previews                    # 1ª foto, las 8 escenas
-python3 orquestador.py --previews IMG_0145.jpg        # foto específica
+python3 -m model.orquestador --previews                    # 1ª foto, las 8 escenas
+python3 -m model.orquestador --previews IMG_0145.jpg        # foto específica
 ```
 
 ### Películas (emulación analógica)
 
 ```bash
-python3 orquestador.py --peliculas                    # listar las 294 disponibles
-python3 orquestador.py --pelicula "velvia 50"         # lote completo con esa película
-python3 orquestador.py --pelicula "portra 400 uc"     # búsqueda por palabras
-python3 orquestador.py --previews-peliculas IMG.jpg   # 10 películas curadas, comparativa
+python3 -m model.orquestador --peliculas                    # listar las 294 disponibles
+python3 -m model.orquestador --pelicula "velvia 50"         # lote completo con esa película
+python3 -m model.orquestador --pelicula "portra 400 uc"     # búsqueda por palabras
+python3 -m model.orquestador --previews-peliculas IMG.jpg   # 10 películas curadas, comparativa
 ```
 
 Los nombres de película llevan sufijos de revelado heredados de la colección:
@@ -170,8 +167,8 @@ Los nombres de película llevan sufijos de revelado heredados de la colección:
 ### Generar un LUT propio
 
 ```bash
-python3 luts_personalizados.py     # (re)genera los LUTs de luts/Custom/
-python3 orquestador.py --pelicula "zeroclick"   # usarlo como cualquier película
+python3 -m model.luts_personalizados     # (re)genera los LUTs de luts/Custom/
+python3 -m model.orquestador --pelicula "zeroclick"   # usarlo como cualquier película
 ```
 
 ---
@@ -179,11 +176,11 @@ python3 orquestador.py --pelicula "zeroclick"   # usarlo como cualquier películ
 ## 5. Arquitectura interna
 
 > Los módulos referenciados por nombre abajo (`orquestador.py`, `presets.py`,
-> `peliculas.py`) viven físicamente en `zeroclick/` desde el Sprint 02 — los
-> archivos del mismo nombre en la raíz son shims de una línea que preservan
-> las invocaciones `python3 orquestador.py ...` tal cual. Nuevo desde esa
-> misma fase: `zeroclick/plataforma.py` (localiza `darktable-cli` por SO) y
-> `zeroclick/resultado.py` (`Result[T,E]` propio, sin dependencia externa).
+> `peliculas.py`) viven en `src/model/` (Sprint 06) y se ejecutan como módulo:
+> `python3 -m model.orquestador ...` — no hay shims de compatibilidad en la
+> raíz, se eliminaron al no aportar nada sobre `python3 -m model.X`.
+> `src/utils/plataforma.py` localiza `darktable-cli` por SO; `src/utils/resultado.py`
+> define `Result[T,E]` propio, sin dependencia externa.
 
 ### 5.1 El orquestador: concurrencia y aislamiento de procesos
 
@@ -358,7 +355,7 @@ depender de ningún archivo externo). Genera un `.cube` de tamaño `N³` aplican
 El primer LUT de esta librería, **"ZeroClick Teal Orange"**, quedó fijo en
 `luts/Custom/` y aparece en el catálogo de películas como cualquier Velvia o
 Portra (`--pelicula "zeroclick"`). Es reproducible: correr
-`python3 luts_personalizados.py` lo regenera byte a byte igual.
+`python3 -m model.luts_personalizados` lo regenera byte a byte igual.
 
 ### 5.6 Abstracción de plataforma y `Result[T,E]` (`plataforma.py`, `resultado.py`)
 
@@ -414,7 +411,7 @@ trivial de testear por inyección (`tests/test_plataforma.py`).
 
 **Agregar una escena nueva**: añadir una entrada `Escena(...)` al diccionario
 `PRESETS` en `zeroclick/presets.py` (copiar una existente como plantilla) y
-correr `python3 presets.py`.
+correr `python3 -m model.presets`.
 
 **Curar una película nueva**: añadir su nombre exacto (tal como aparece en
 `--peliculas`) a la lista `CURADAS` en `zeroclick/peliculas.py`.

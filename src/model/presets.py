@@ -4,8 +4,8 @@ Genera en src/assets/presets/ un par de XMP por cada look (<nombre>_raw.xmp y <n
 con parametros binarios empaquetados segun los structs reales de darktable 5.6.
 
 Uso:
-    python3 presets.py            # genera todos los XMP
-    python3 orquestador.py vivido # procesa el lote con ese look
+    python3 -m model.presets            # genera todos los XMP
+    python3 -m model.orquestador vivido # procesa el lote con ese look
 
 Biblioteca orientada a publicaciones de Instagram y TikTok: escenas de aventura,
 agua y adrenalina. Los looks tienen mas punch que un revelado neutro de escritorio
