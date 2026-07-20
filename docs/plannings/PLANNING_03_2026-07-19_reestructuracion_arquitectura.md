@@ -49,4 +49,4 @@ La estructura real terminó siendo el layout **literal** del repo de referencia
 envoltorio `zeroclick`), decisión confirmada explícitamente con el usuario tras
 encontrar que el repo de referencia no es un paquete pip-instalable (no tiene
 `pyproject.toml`) — este proyecto sí lo sigue siendo, vía `package-dir` en
-`pyproject.toml`. **F-03 sigue sin iniciar** (Sprint 07, transición a MkDocs).
+`pyproject.toml`. **F-03 en curso** (Sprint 07, transición a MkDocs).
