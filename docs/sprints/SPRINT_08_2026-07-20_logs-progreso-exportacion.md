@@ -34,7 +34,7 @@ Sprint 08 (Fase G): `[█████████████                   
 | Fecha | SPEC | Descripción | Tests |
 |-------|------|-------------|:-----:|
 | 2026-07-20 | SPEC-S08-G01 | Sistema de logs internos (`utils/logging_config.py`, integrado en `ejecutar_lote`/`procesar_imagen`/`main()`/`iniciar_app()`) — commits `a0819f8` (RED), `25ade07` (GREEN) | +7 |
-| 2026-07-20 | SPEC-S08-G05-G06 | Carpeta de salida (`QFileDialog`+`QSettings`) y resolución (`QComboBox` SOCIAL/COMPLETO) seleccionables en `_procesar_lote()` — commit `c980797` (RED), `<pendiente>` (GREEN) | +2 |
+| 2026-07-20 | SPEC-S08-G05-G06 | Carpeta de salida (`QFileDialog`+`QSettings`) y resolución (`QComboBox` SOCIAL/COMPLETO) seleccionables en `_procesar_lote()` — commit `c980797` (RED), `3037fec` (GREEN) | +2 |
 
 ## Métricas de Verificación
 
