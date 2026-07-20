@@ -39,6 +39,7 @@ class VisorComparativo(QWidget):
         layout = QVBoxLayout(self)
         self.lbl_estado = QLabel("Esperando selección...")
         self.lbl_estado.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.lbl_estado.setWordWrap(True)  # la lista de módulos puede ser larga
         layout.addWidget(self.lbl_estado)
 
         # Indicador honesto de avance: darktable-cli no expone progreso real
