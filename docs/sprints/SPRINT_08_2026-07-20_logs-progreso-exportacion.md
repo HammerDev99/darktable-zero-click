@@ -33,7 +33,7 @@ Sprint 08 (Fase G): `[███████                                 ]` 1
 
 | Fecha | SPEC | Descripción | Tests |
 |-------|------|-------------|:-----:|
-| 2026-07-20 | SPEC-S08-G01 | Sistema de logs internos (`utils/logging_config.py`, integrado en `ejecutar_lote`/`procesar_imagen`/`main()`/`iniciar_app()`) — commits `a0819f8` (RED), `<pendiente>` (GREEN) | +7 |
+| 2026-07-20 | SPEC-S08-G01 | Sistema de logs internos (`utils/logging_config.py`, integrado en `ejecutar_lote`/`procesar_imagen`/`main()`/`iniciar_app()`) — commits `a0819f8` (RED), `25ade07` (GREEN) | +7 |
 
 ## Métricas de Verificación
 
