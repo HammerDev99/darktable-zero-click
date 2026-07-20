@@ -6,7 +6,18 @@ from PySide6.QtGui import QColor, QPixmap
 from pytestqt.qtbot import QtBot
 
 from controller.motor_previews import ColaPreviews
+from model.orquestador import Look
 from view.visor import VisorComparativo
+
+
+def _mock_look(tmp_path: Path) -> Look:
+    """Look con XMPs en tmp_path — nunca contra src/assets/presets/ real:
+    look_escena("natural") resuelve ahí y estos tests, al escribir XMP falsos,
+    corrompían los presets reales del proyecto en cada corrida (ver
+    PLANNING_04, hallazgo colateral)."""
+    xmp = tmp_path / "dummy.xmp"
+    xmp.write_bytes(b"xmp_content")
+    return Look(tipo="escena", slug="dummy", etiqueta="Dummy", xmp_raw=xmp, xmp_jpg=xmp)
 
 
 def test_visor_instantiation(qtbot: QtBot):
@@ -32,11 +43,7 @@ def test_visor_carga_original_sincronicamente(qtbot: QtBot, tmp_path: Path):
     pix.fill(QColor("red"))
     pix.save(str(foto), "JPG")
 
-    from model.orquestador import look_escena
-    look = look_escena("natural")
-    look.xmp_raw.parent.mkdir(exist_ok=True, parents=True)
-    look.xmp_raw.write_bytes(b"xmp_raw")
-    look.xmp_jpg.write_bytes(b"xmp_jpg")
+    look = _mock_look(tmp_path)
 
     visor.cargar_preview(foto, look, dt_cli=Path("/dummy/darktable-cli"), dir_cache=tmp_path)
 
@@ -54,11 +61,7 @@ def test_visor_original_no_decodificable_muestra_aviso(qtbot: QtBot, tmp_path: P
     foto = tmp_path / "foto.cr2"
     foto.write_bytes(b"esto no es un jpeg valido")
 
-    from model.orquestador import look_escena
-    look = look_escena("natural")
-    look.xmp_raw.parent.mkdir(exist_ok=True, parents=True)
-    look.xmp_raw.write_bytes(b"xmp_raw")
-    look.xmp_jpg.write_bytes(b"xmp_jpg")
+    look = _mock_look(tmp_path)
 
     visor.cargar_preview(foto, look, dt_cli=Path("/dummy/darktable-cli"), dir_cache=tmp_path)
 
@@ -74,15 +77,9 @@ def test_visor_solicita_preview(qtbot: QtBot, tmp_path: Path):
     # Simular una foto y un look
     foto = tmp_path / "foto.jpg"
     foto.write_bytes(b"data")
-    
-    from model.orquestador import look_escena
-    look = look_escena("profundo")
-    
-    # Simular los XMPs requeridos por Look
-    look.xmp_raw.parent.mkdir(exist_ok=True, parents=True)
-    look.xmp_raw.write_bytes(b"xmp_raw")
-    look.xmp_jpg.write_bytes(b"xmp_jpg")
-    
+
+    look = _mock_look(tmp_path)
+
     visor.cargar_preview(foto, look, dt_cli=Path("/dummy/darktable-cli"), dir_cache=tmp_path)
     
     assert "Generando preview" in visor.lbl_estado.text()

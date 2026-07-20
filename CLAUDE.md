@@ -58,7 +58,7 @@ un solo autor.
 | Quality gates | `pytest -x` + `ruff check .` + `mypy` — todos limpios |
 | Verificación | Gates automatizados + `darktable-cli -d params` + revisión visual + hash SHA-256 de regresión |
 | Repo | `github.com/HammerDev99/darktable-zero-click` (privado) |
-| Roadmap activo | Sprint 06 cerrado (ver [AUDIT_09](docs/validate/AUDIT_09_2026-07-20_GATE_F6_SRC-MVC.md)). Sprint 07 (F-03, docs MkDocs) es el siguiente paso de [Planning 03](docs/plannings/PLANNING_03_2026-07-19_reestructuracion_arquitectura.md), aún no iniciado. (Fase E de Windows de Planning 02 sigue diferida) |
+| Roadmap activo | Sprint 06 cerrado (ver [AUDIT_09](docs/validate/AUDIT_09_2026-07-20_GATE_F6_SRC-MVC.md)). [Planning 04](docs/plannings/PLANNING_04_2026-07-20_logs-progreso-exportacion.md) (logs internos, progreso del visor, exportación flexible) pendiente de aprobación del usuario — sería Sprint 08. Sprint 07 (F-03 de Planning 03, docs MkDocs) sigue sin iniciar. (Fase E de Windows de Planning 02 sigue diferida) |
 
 ## Navegación (niveles 2 y 3)
 
