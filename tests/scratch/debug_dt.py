@@ -1,8 +1,9 @@
 import sys
 from pathlib import Path
 
-# Ajusta el path para importar (src/ tras la migracion a MVC del Sprint 06)
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+# Ajusta el path para importar (src/ tras la migracion a MVC del Sprint 06;
+# reubicado a tests/scratch/ despues, un nivel mas profundo)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "src"))
 
 from model.orquestador import DIR_ENTRADA, Tamano, look_pelicula, procesar_imagen
 from utils.plataforma import detectar_darktable

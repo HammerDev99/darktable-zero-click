@@ -125,8 +125,9 @@ EdicionFotos/
 │       └── previews_peliculas/          # muestras comparativas de --previews-peliculas
 │
 ├── tests/                         # pytest — 60 tests, portables (sin datos gitignored)
+│   └── scratch/                      # herramientas de diagnóstico manual (no en el gate:
+│                                      # no matchea test_*.py, pytest no las colecciona)
 ├── docs/                          # trazabilidad PDCA (plannings/sprints/validate)
-├── scratch/                       # herramientas de diagnóstico manual (no en el gate)
 ├── pyproject.toml                 # empaquetado (package-dir=src) + config pytest/ruff/mypy
 └── .gitignore
 ```
