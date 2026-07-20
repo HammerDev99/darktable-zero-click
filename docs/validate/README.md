@@ -49,3 +49,5 @@ binario** (el struct del XMP coincide con lo que darktable espera) y
 | 07 | 2026-07-19 | Gate F4: distribución macOS, empaquetado + firma (Sprint 05) | APROBADO |
 | 08 | 2026-07-20 | Gate F5: higiene de gates (ruff, build/dist trackeados) + Procesar Lote real (Sprint 06) | APROBADO |
 | 09 | 2026-07-20 | Gate F6: migración a `src/` MVC + comparación lado a lado (cierre Sprint 06) | APROBADO |
+| 10 | 2026-07-20 | Gate G1: logs y exportación parcial (Sprint 08, SPECs G-01/G-05/G-06) | APROBADO — **superada por AUDIT_11** |
+| 11 | 2026-07-20 | Gate G2: re-auditoría del mismo alcance — 3 DEFECTOS que G1 no detectó, corregidos con TDD | APROBADO (87.5%) |

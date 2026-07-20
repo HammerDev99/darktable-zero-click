@@ -35,14 +35,22 @@ Sprint 08 (Fase G): `[█████████████                   
 |-------|------|-------------|:-----:|
 | 2026-07-20 | SPEC-S08-G01 | Sistema de logs internos (`utils/logging_config.py`, integrado en `ejecutar_lote`/`procesar_imagen`/`main()`/`iniciar_app()`) — commits `a0819f8` (RED), `25ade07` (GREEN) | +7 |
 | 2026-07-20 | SPEC-S08-G05-G06 | Carpeta de salida (`QFileDialog`+`QSettings`) y resolución (`QComboBox` SOCIAL/COMPLETO) seleccionables en `_procesar_lote()` — commit `c980797` (RED), `3037fec` (GREEN) | +2 |
+| 2026-07-20 | AUDIT_11 (Act) | Corrección de 3 DEFECTOS del Gate G2: éxito de `procesar_imagen` no registrado (DEBUG suprimido), tests escribiendo fuera de `tmp_path` vía `QSettings` real, y spec drift de G-01 — commits `8360d37`, `52ffbe3` | +4 |
+
+## Auditorías
+
+| Gate | Documento | Alcance | Veredicto |
+|---|---|---|---|
+| G1 | [AUDIT_10](../validate/AUDIT_10_2026-07-20_GATE_G1_LOGS_Y_EXPORTACION.md) | G-01, G-05, G-06 | APROBADO — **superada por AUDIT_11**: auditó contra un enunciado de SPEC ya recortado y no ejecutó los criterios, por lo que declaró 0 defectos donde había 3 |
+| G2 | [AUDIT_11](../validate/AUDIT_11_2026-07-20_GATE_G2_LOGS_Y_EXPORTACION.md) | G-01, G-05, G-06 (re-auditoría) | APROBADO — 87.5%, 3 DEFECTOS corregidos con TDD dentro del gate. **No cierra la Fase G** (faltan G-02/G-03/G-04) |
 
 ## Métricas de Verificación
 
-| Métrica | Pre-Sprint | Post-Sprint | Delta |
+| Métrica | Pre-Sprint | Actual (2/6 SPECs + Act de AUDIT_11) | Delta |
 |---------|:----------:|:-----------:|:-----:|
-| Tests | 60 | — | — |
-| `ruff check` | limpio | — | — |
-| `mypy` | limpio | — | — |
+| Tests | 60 | 74 | +14 |
+| `ruff check` | limpio | limpio | — |
+| `mypy` | limpio | limpio | — |
 
 **Auditoría Parcial**: [AUDIT_10](../validate/AUDIT_10_2026-07-20_GATE_G1_LOGS_Y_EXPORTACION.md) (Aprobado, validando G-01 y G-05/G-06).
 
