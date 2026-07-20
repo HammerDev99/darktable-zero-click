@@ -29,3 +29,8 @@ luts/HaldCLUT/
 # XMP generados: reproducibles con presets.py / peliculas.py, no hace falta versionarlos
 presets/*.xmp
 presets/peliculas/
+
+build/
+dist/
+.eggs/
+*.egg
