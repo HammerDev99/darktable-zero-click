@@ -23,10 +23,12 @@ def iniciar_app(test_mode=False) -> ZeroClickApp:
             )
             sys.exit(1)
         else:
-            # En modo test, dejamos pasar la validación
-            pass
+            # En modo test, dejamos pasar la validación (mockearemos el valor)
+            dt_cli = None
+    else:
+        dt_cli = resultado_dt.valor
             
-    app = ZeroClickApp()
+    app = ZeroClickApp(dt_cli)
     
     if not test_mode:
         app.show()

@@ -16,7 +16,7 @@ def _jpeg_sintetico(ancho: int, alto: int) -> bytes:
 
 
 def test_app_instantiation(qtbot: QtBot):
-    app = ZeroClickApp()
+    app = ZeroClickApp(None)
     qtbot.addWidget(app)
     assert app.windowTitle() == "Zero-Click"
 

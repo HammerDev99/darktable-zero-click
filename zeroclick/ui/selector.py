@@ -37,4 +37,6 @@ class SelectorFotos(QWidget):
                     texto += " [AVISO: Menor a objetivo social]"
             
             item = QListWidgetItem(texto)
+            from PySide6.QtCore import Qt
+            item.setData(Qt.ItemDataRole.UserRole, str(arch))
             self.lista_fotos.addItem(item)
