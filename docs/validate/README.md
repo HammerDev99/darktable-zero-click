@@ -9,12 +9,21 @@ la auditoría completa y sus correcciones (trazabilidad total).
 
 ## Adaptación del protocolo de 8 puntos a este proyecto
 
+**Vigencia**: esta adaptación aplica a `AUDIT_01`–`03`, cuando el proyecto era
+un **script de automatización headless** sin capas. Desde el Sprint 02
+(paquete `zeroclick/`, `Result[T,E]` propio, DTOs congelados, pytest/ruff/mypy
+reales), el código nuevo sí tiene arquitectura en capas — `AUDIT_04` en
+adelante aplica el protocolo en su **forma estándar**, no esta tabla. Se deja
+esta sección como referencia histórica de por qué P4/P5/P8 se justificaron
+como divergencia en los primeros tres ciclos.
+
 El protocolo SDD de 8 puntos (P1–P8) asume una app con arquitectura en capas
-(DTOs, Result[T,E], DI container, patrones GoF). Este proyecto es un **script de
-automatización headless**, así que varios puntos se clasifican como
-`DIVERGENCIA JUSTIFICADA` por diseño, y el foco de auditoría se reubica en lo que
-sí es crítico aquí: **corrección del contrato binario** (el struct del XMP coincide
-con lo que darktable espera) y **corrección del resultado visual**.
+(DTOs, Result[T,E], DI container, patrones GoF). Hasta `AUDIT_03`, el
+proyecto era un script de automatización headless, así que varios puntos se
+clasificaban como `DIVERGENCIA JUSTIFICADA` por diseño, y el foco de
+auditoría se reubicaba en lo que sí era crítico: **corrección del contrato
+binario** (el struct del XMP coincide con lo que darktable espera) y
+**corrección del resultado visual**.
 
 | Punto original | Adaptación en este proyecto |
 |---|---|

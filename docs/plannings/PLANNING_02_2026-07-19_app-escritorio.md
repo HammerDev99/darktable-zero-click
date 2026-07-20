@@ -41,13 +41,18 @@ archivo final), a cambio de una latencia inicial por combinación foto+look.
 
 ## Alcance
 
-### Fase A — Núcleo como paquete multiplataforma
+### Fase A — Núcleo como paquete multiplataforma ✅ COMPLETA
 
-| ID | Objetivo | Enfoque propuesto | Esfuerzo |
-|----|----------|-------------------|:--------:|
-| A-01 | Extraer la librería a paquete `zeroclick/` con `pyproject.toml` | Mover presets/peliculas/orquestación a módulos del paquete; el CLI actual pasa a ser un consumidor más | Medio |
-| A-02 | Abstracción de plataforma para el binario | `detectar_darktable()`: macOS (`/Applications/...`), Windows (`C:\Program Files\darktable\bin\darktable-cli.exe`), PATH como fallback; error guiado si falta | Bajo |
-| A-03 | Quality gates del framework | pytest (unit para resolución de looks, construcción de params, plataforma), ruff, mypy; convenciones Result[T,E] y DTOs frozen en API nueva | Medio |
+| ID | Objetivo | Enfoque propuesto | Esfuerzo | Estado |
+|----|----------|-------------------|:--------:|:------:|
+| A-01 | Extraer la librería a paquete `zeroclick/` con `pyproject.toml` | Mover presets/peliculas/orquestación a módulos del paquete; el CLI actual pasa a ser un consumidor más | Medio | `[x]` |
+| A-02 | Abstracción de plataforma para el binario | `detectar_darktable()`: macOS (`/Applications/...`), Windows (`C:\Program Files\darktable\bin\darktable-cli.exe`), PATH como fallback; error guiado si falta | Bajo | `[x]` |
+| A-03 | Quality gates del framework | pytest (unit para resolución de looks, construcción de params, plataforma), ruff, mypy; convenciones Result[T,E] y DTOs frozen en API nueva | Medio | `[x]` |
+
+**→ Ver [SPEC-S02-A1/A2/A3](../sprints/SPRINT_02_2026-07-19_nucleo-paquete.md) y
+[AUDIT_04](../validate/AUDIT_04_2026-07-19_GATE_F1_NUCLEO-PAQUETE.md)
+(APROBADO, 8/8 puntos SDD, protocolo completo).** Siguiente fase pendiente:
+**Fase B — Motor de previsualización**.
 
 ### Fase B — Motor de previsualización
 

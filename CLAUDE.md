@@ -8,9 +8,9 @@ navegación al final.
 
 Pipeline **Zero-Click**: revela lotes de fotos de aventura/agua con `darktable-cli`
 en segundo plano (sin abrir la GUI), con salida lista para Instagram/TikTok.
-Librería Python pura (solo stdlib), un solo autor.
+Paquete Python instalable (`zeroclick/`, cero dependencias en runtime), un solo autor.
 
-## 6 Reglas Críticas del Proyecto
+## 8 Reglas Críticas del Proyecto
 
 1. **XMP verificados**: los parámetros binarios de cada módulo se empaquetan con
    `struct.pack` según el struct C **real** de darktable 5.6 (release-5.6.0), y
@@ -35,6 +35,13 @@ Librería Python pura (solo stdlib), un solo autor.
    mantienen su lista larga de parámetros porque mapean 1:1 el struct C real;
    forzarlos a un objeto propio rompería la trazabilidad con la fuente de
    verdad. Ver [AUDIT_03](docs/validate/AUDIT_03_2026-07-19_REFACTOR_SMELLS.md).
+8. **`Result[T,E]` para fallos esperados, no excepciones**: `Success`/`Failure`
+   propios (`zeroclick/resultado.py`, sin dependencia externa). Se usa donde
+   un fallo es un resultado de negocio normal (p. ej. "darktable no está
+   instalado" en `detectar_darktable()`), nunca como reemplazo genérico de
+   `try/except`. La ruta resuelta se pasa siempre explícita por parámetro —
+   sin variables globales — para que sea inyectable en tests. Ver
+   [AUDIT_04](docs/validate/AUDIT_04_2026-07-19_GATE_F1_NUCLEO-PAQUETE.md).
 
 ## Estado Actual
 
@@ -61,7 +68,7 @@ Librería Python pura (solo stdlib), un solo autor.
 
 ## Compact Instructions
 
-Al compactar, preservar: las 6 reglas críticas, el estado actual, y la ubicación
+Al compactar, preservar: las 8 reglas críticas, el estado actual, y la ubicación
 de la evidencia (docs/validate/). El detalle de implementación vive en README.md
 y es recuperable; las reglas críticas y las lecciones de auditoría no deben
 perderse.

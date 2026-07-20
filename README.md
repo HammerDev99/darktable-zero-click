@@ -18,14 +18,17 @@ escritorio con interfaz gráfica y previsualización en vivo.
 >   [sprints](docs/sprints/) (Do) ·
 >   [validate](docs/validate/) (Check/Act).
 >
-> **Nivel de adopción del framework**: este proyecto adopta la **estructura
-> documental PDCA y el formato de SPEC/Auditoría** de CDAID v2, porque reflejan
-> fielmente cómo se desarrolló (investigar → verificar contra la fuente de verdad
-> → implementar → auditar → corregir). **No** adopta las convenciones de código
-> de apps en capas (Result[T,E], DTOs frozen, DI, pytest/ruff/mypy): es un script
-> de un solo autor, y esos puntos se documentan como `DIVERGENCIA JUSTIFICADA` en
-> [docs/validate/README.md](docs/validate/README.md), que es el mecanismo que el
-> propio framework provee para ello.
+> **Nivel de adopción del framework**: la **estructura documental PDCA y el
+> formato de SPEC/Auditoría** de CDAID v2 se adoptan desde el Sprint 01, porque
+> reflejan fielmente cómo se desarrolló (investigar → verificar contra la
+> fuente de verdad → implementar → auditar → corregir). Las **convenciones de
+> código de apps en capas** (Result[T,E], DTOs frozen, pytest/ruff/mypy) se
+> adoptaron a partir del **Sprint 02** (paquete `zeroclick/`, ver §5 y §8) —
+> hasta entonces el proyecto era un script de un solo autor sin capas, y esos
+> puntos se documentaron como `DIVERGENCIA JUSTIFICADA` en
+> [AUDIT_01–03](docs/validate/README.md). El punto que sigue sin aplicar es
+> **DI/contenedor de servicios**: el proyecto no tiene servicios con ciclo de
+> vida que lo requieran (ver `AUDIT_04`).
 
 ---
 
@@ -198,8 +201,9 @@ Cada llamada crea su `tempfile.mkdtemp()`, lo usa, y lo borra en un `finally`.
 
 ```python
 comando = [
-    DARKTABLE_CLI, str(entrada), str(xmp), str(salida),
+    str(darktable_cli), str(entrada), str(xmp), str(salida),
     "--width", str(ancho), "--height", str(alto),
+    "--upscale", "false",            # nunca ampliar (ver Politica de resolucion, S4)
     "--core",
     "--configdir", configdir,        # aislamiento: config temporal
     "--library", ":memory:",         # aislamiento: sin BD compartida
@@ -212,7 +216,10 @@ comando = [
 
 `OpenCL` se desactiva a propósito: en macOS con procesos concurrentes produce
 fallos de `cl2Metal`. La pérdida de velocidad se compensa con la paralelización
-a nivel de proceso.
+a nivel de proceso. `darktable_cli` ya no es una constante hardcodeada: se
+resuelve una sola vez por ejecución con `zeroclick.plataforma.detectar_darktable()`
+(§5.6) y se pasa explícito por parámetro — sin variable global, testeable por
+inyección (ver `AUDIT_04`).
 
 ### 5.2 Cómo se construye un XMP (el núcleo técnico del proyecto)
 
@@ -284,8 +291,10 @@ función.
 
 ### 5.3 Sistema de escenas (`presets.py`)
 
-`PRESETS` es un diccionario `{nombre: config}` — la fuente de verdad de las 8
-escenas. Cada entrada define:
+`PRESETS` es un diccionario `{nombre: Escena}` — la fuente de verdad de las 8
+escenas. `Escena` es un `@dataclass(frozen=True)` con campos tipados (un typo
+en un campo falla al instante con `TypeError`, no en silencio — ver
+`AUDIT_03`):
 
 - `sigmoid`: `(contraste, skew)` — solo se aplica a RAW (el mapeo de tonos;
   un JPG de cámara ya viene tone-mapeado).
@@ -294,11 +303,11 @@ escenas. Cada entrada define:
 - `te`: `(topología, fuerza)` — tone equalizer, recuperación de sombras/luces.
 - `haze`: fuerza de eliminación de neblina/turbidez (0 = desactivado).
 - `velvia`: intensidad del boost de saturación selectiva.
-- `cb`: parámetros de `colorbalancergb` (el módulo de gradación de color:
-  tinte y luminancia por zona tonal, saturación, contraste).
+- `cb`: dict de parámetros de `colorbalancergb` (el módulo de gradación de
+  color: tinte y luminancia por zona tonal, saturación, contraste).
 
-`main()` ensambla, por escena, dos listas de módulos (una para RAW —que suma
-`denoiseprofile` y `sigmoid`— y otra para JPG) y escribe
+`ensamblar_escena(escena)` construye, por escena, las dos listas de módulos
+(RAW —que suma `denoiseprofile` y `sigmoid`— y JPG); `main()` las escribe en
 `presets/<nombre>_raw.xmp` / `presets/<nombre>_jpg.xmp`.
 
 **Lección de diseño documentada en el código:** `velvia` y `haze` corren
@@ -351,6 +360,24 @@ El primer LUT de esta librería, **"ZeroClick Teal Orange"**, quedó fijo en
 Portra (`--pelicula "zeroclick"`). Es reproducible: correr
 `python3 luts_personalizados.py` lo regenera byte a byte igual.
 
+### 5.6 Abstracción de plataforma y `Result[T,E]` (`plataforma.py`, `resultado.py`)
+
+Desde el Sprint 02, la ruta al binario `darktable-cli` ya no está hardcodeada.
+`zeroclick/resultado.py` define un `Result[T,E]` propio y minimalista
+(`Success`/`Failure`, dos `@dataclass(frozen=True)` genéricas, sin dependencia
+externa — se evaluó la librería `returns` y se descartó para no sumar una
+dependencia nueva por un caso de uso pequeño, ver `docs/sprints/SPRINT_02`).
+
+`zeroclick/plataforma.py::detectar_darktable(sistema=None)` devuelve
+`Result[Path, str]`: prueba la ruta conocida de la plataforma (macOS
+verificado; Windows diseñado pero no probado en máquina real, Fase E del
+Planning 02), luego cae a `PATH` (`shutil.which`), y si no encuentra nada
+devuelve `Failure` con un mensaje guiado (enlace de instalación) — nunca una
+excepción para un caso de fallo esperado. `main()` resuelve esto una sola vez
+por ejecución y lo pasa explícito como parámetro (`darktable_cli: Path`) por
+toda la cadena de llamadas; no hay estado global mutable, lo que lo hace
+trivial de testear por inyección (`tests/test_plataforma.py`).
+
 ---
 
 ## 6. Decisiones y lecciones (orden cronológico resumido)
@@ -374,39 +401,52 @@ Portra (`--pelicula "zeroclick"`). Es reproducible: correr
 6. **LUT propio**: el filtro teal-orange usado para validar el módulo `lut3d`
    antes de descargar la colección se formalizó como generador reproducible y
    se fijó como película permanente ("ZeroClick Teal Orange").
+7. **Refactor anti-deuda + núcleo como paquete**: `AUDIT_03` reemplazó dicts
+   sueltos por Value Objects (`Escena`, `Tamano`, `Look`) usando las skills de
+   refactoring/design-patterns. El Sprint 02 extrajo todo a un paquete
+   instalable `zeroclick/` con `Result[T,E]` propio, detección de plataforma,
+   y 35 tests pytest — la base compartida para el CLI y la futura app de
+   escritorio (Planning 02).
 
 ---
 
 ## 7. Extender el proyecto
 
-**Agregar una escena nueva**: añadir una entrada al diccionario `PRESETS` en
-`presets.py` (copiar una existente como plantilla) y correr `python3 presets.py`.
+**Agregar una escena nueva**: añadir una entrada `Escena(...)` al diccionario
+`PRESETS` en `zeroclick/presets.py` (copiar una existente como plantilla) y
+correr `python3 presets.py`.
 
 **Curar una película nueva**: añadir su nombre exacto (tal como aparece en
-`--peliculas`) a la lista `CURADAS` en `peliculas.py`.
+`--peliculas`) a la lista `CURADAS` en `zeroclick/peliculas.py`.
 
 **Generar un LUT propio nuevo**: añadir una entrada a `LUTS_PERSONALIZADOS` en
-`luts_personalizados.py` con los desplazamientos de color deseados para
-`sombras` y `luces`, y correr el script.
+`zeroclick/luts_personalizados.py` con los desplazamientos de color deseados
+para `sombras` y `luces`, y correr el script.
+
+Tras cualquiera de estos cambios, si tocaste código (no solo datos), corre el
+gate de calidad antes de comitear: `.venv/bin/pytest -x && .venv/bin/ruff
+check . && .venv/bin/mypy` (§2).
 
 ---
 
 ## 8. Notas para una aplicación de escritorio
 
-Este proyecto ya es una **librería Python pura** (sin dependencias externas) —
-`orquestador.py` es a la vez el punto de entrada CLI y un módulo importable.
-Una interfaz gráfica no necesita invocar el script como subproceso: puede
-importar las funciones directamente.
+Este proyecto ya es un **paquete Python instalable** (`zeroclick/`, sin
+dependencias externas en runtime) — una interfaz gráfica no necesita invocar
+el CLI como subproceso: puede `pip install -e .` e importar las funciones
+directamente. Esta sección se mantiene al día con cada Sprint que toque el
+núcleo (ver `docs/plannings/PLANNING_02` para el plan completo de la app).
 
 **Puntos de entrada útiles para una GUI:**
 
 | Función | Módulo | Para qué sirve en una GUI |
 |---|---|---|
-| `presets.PRESETS` | `presets.py` | Dict `{nombre: {desc, ...}}` — poblar un selector de escenas con descripción como tooltip |
-| `peliculas.listar_peliculas()` | `peliculas.py` | Dict `{nombre: ruta}` de las 294+ películas — poblar un buscador/lista |
-| `peliculas.resolver_pelicula(query)` | `peliculas.py` | Autocompletado: se le puede pasar el texto que el usuario va escribiendo |
-| `orquestador.procesar_imagen(entrada, salida, preset, hilos_omp, tamano)` | `orquestador.py` | Procesa **una** foto y devuelve `(entrada, exito, mensaje)` — llamarla por imagen permite actualizar una barra de progreso en vivo en vez de esperar el lote completo |
-| `orquestador.preparar_pelicula(nombre, ruta)` | `orquestador.py` | Genera el XMP de una película bajo demanda (con caché) |
+| `presets.PRESETS` | `zeroclick.presets` | `Dict[str, Escena]` (dataclass tipada, campo `.desc`) — poblar un selector de escenas con descripción como tooltip |
+| `peliculas.listar_peliculas()` | `zeroclick.peliculas` | Dict `{nombre: ruta}` de las 294+ películas — poblar un buscador/lista |
+| `peliculas.resolver_pelicula(query)` | `zeroclick.peliculas` | Autocompletado: se le puede pasar el texto que el usuario va escribiendo; devuelve `(resultado, ambiguos)` |
+| `plataforma.detectar_darktable()` | `zeroclick.plataforma` | Verificar al arranque de la app que darktable está instalado; devuelve `Result[Path, str]` — mostrar el mensaje guiado de `Failure` como diálogo si falta |
+| `orquestador.look_escena(nombre)` / `look_pelicula(nombre, ruta)` | `zeroclick.orquestador` | Construyen un `Look` (Value Object con `.xmp_para(entrada)`) a partir de una escena o de un resultado de `resolver_pelicula()` |
+| `orquestador.procesar_imagen(entrada, salida, look, hilos_omp, tamano, darktable_cli)` | `zeroclick.orquestador` | Procesa **una** foto y devuelve `(entrada, exito, mensaje)` — llamarla por imagen permite actualizar una barra de progreso en vivo en vez de esperar el lote completo |
 
 **Para previsualización en vivo (renderizado):**
 
@@ -427,10 +467,16 @@ Dos cosas a tener en cuenta para que la previsualización se sienta instantánea
   `ThreadPoolExecutor` existente; una GUI puede reusarlo tal cual para generar
   todas las miniaturas de preview a la vez en vez de una por una.
 
-**Resolución de qué XMP usar** (`xmp_para()` en `orquestador.py`) depende de la
-extensión del archivo de entrada (RAW vs JPG) — cualquier UI que arme la lista
-de trabajos debe preservar esa distinción; es la única bifurcación que separa
-"foto cruda" de "foto ya revelada por la cámara" en todo el pipeline.
+**Resolución de qué XMP usar** (`Look.xmp_para(entrada)`, método del Value
+Object en `zeroclick.orquestador`) depende de la extensión del archivo de
+entrada (RAW vs JPG) — cualquier UI que arme la lista de trabajos debe
+preservar esa distinción; es la única bifurcación que separa "foto cruda" de
+"foto ya revelada por la cámara" en todo el pipeline.
+
+**Antes de procesar, verificar darktable**: llamar a `detectar_darktable()`
+una vez al arranque de la app (no por foto) y guardar el `Path` resuelto —
+exactamente el mismo patrón que usa `main()` del CLI (§5.6). Si devuelve
+`Failure`, mostrar su mensaje tal cual: ya trae la URL de instalación.
 
 ---
 
