@@ -178,9 +178,12 @@ def procesar_imagen(entrada: Path, salida: Path, look: Look, hilos_omp: int,
         if resultado.returncode != 0 or not salida.exists():
             detalle = resultado.stderr.strip().splitlines()
             mensaje = detalle[-1] if detalle else "error desconocido"
+            # Se registra el comando completo: sin el, reproducir el fallo a mano
+            # obliga a reconstruir ~15 flags leyendo el codigo (AUDIT_11).
             logger.error(
-                "darktable-cli fallo en %.1fs (codigo %s) para %s: %s",
+                "darktable-cli fallo en %.1fs (codigo %s) para %s: %s | comando: %s",
                 duracion, resultado.returncode, entrada.name, mensaje,
+                " ".join(comando),
             )
             return entrada, False, mensaje
         mensaje = salida.name
@@ -189,7 +192,10 @@ def procesar_imagen(entrada: Path, salida: Path, look: Look, hilos_omp: int,
             if dims and max(dims) < LADO_LARGO_REDES:
                 mensaje += (f"  [AVISO: {dims[0]}x{dims[1]} — la foto original es "
                             f"menor al objetivo de redes; se exporto sin ampliar]")
-        logger.debug("darktable-cli OK en %.1fs para %s", duracion, entrada.name)
+        # INFO, no DEBUG: generar_preview() llama aqui directo sin pasar por
+        # ejecutar_lote(), asi que a nivel DEBUG los previews — la invocacion mas
+        # frecuente de darktable en la app — no dejaban ningun rastro (AUDIT_11).
+        logger.info("darktable-cli OK en %.1fs para %s", duracion, entrada.name)
         return entrada, True, mensaje
     except subprocess.TimeoutExpired:
         logger.error("darktable-cli timeout (10 min) para %s", entrada.name)

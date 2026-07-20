@@ -9,6 +9,26 @@ from pytestqt.qtbot import QtBot
 from view.app import ZeroClickApp
 
 
+def test_qsettings_esta_aislado_de_las_preferencias_reales(qtbot: QtBot):
+    """AUDIT_11 / DEFECTO-02: guarda de regresión del aislamiento de conftest.py.
+
+    Sin él, ZeroClickApp lee la preferencia `carpeta_salida` real del usuario y
+    `_procesar_lote()` termina haciendo mkdir fuera de tmp_path (verificado con
+    un canario durante la auditoría). Si alguien retira la fixture, este test
+    falla en vez de que la suite ensucie la máquina en silencio."""
+    app = ZeroClickApp(dt_cli=Path("/dummy/darktable-cli"))
+    qtbot.addWidget(app)
+
+    ruta_settings = Path(app._settings.fileName())
+
+    assert "Preferences" not in ruta_settings.parts, (
+        f"QSettings apunta a las preferencias reales del usuario: {ruta_settings}"
+    )
+    assert app.carpeta_salida is None, (
+        "la app arrancó con una carpeta de salida heredada del entorno real"
+    )
+
+
 def test_procesar_lote_sin_fotos_avisa_y_no_arranca_hilo(qtbot: QtBot, monkeypatch):
     avisos = []
     monkeypatch.setattr(QMessageBox, "information", lambda *a, **k: avisos.append(a))

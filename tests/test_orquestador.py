@@ -20,6 +20,7 @@ from model.orquestador import (
     dimensiones_jpg,
     ejecutar_lote,
     look_escena,
+    procesar_imagen,
 )
 
 
@@ -154,3 +155,74 @@ def test_ejecutar_lote_registra_en_el_logger(tmp_path, monkeypatch, caplog):
     assert any("a.jpg" in m for m in mensajes)
     assert any("falla.jpg" in m for m in mensajes)
     assert any(r.levelname == "ERROR" for r in caplog.records)
+
+
+def _stub_subprocess_ok(salida: Path):
+    """subprocess.run falso que simula un darktable-cli exitoso."""
+    class _Resultado:
+        returncode = 0
+        stderr = ""
+
+    def _run(*args, **kwargs):
+        salida.write_bytes(b"jpeg-falso")
+        return _Resultado()
+
+    return _run
+
+
+def test_procesar_imagen_registra_exito_a_nivel_info(tmp_path, monkeypatch, caplog):
+    """AUDIT_11 / DEFECTO-01: el criterio de aceptacion de SPEC-S08-G01 dice que
+    procesar_imagen deja registro info/error *segun el resultado*. El camino de
+    exito usaba logger.debug, que el nivel INFO por defecto de
+    configurar_logging() descarta: una exportacion correcta no dejaba rastro.
+
+    Importa que sea INFO y no DEBUG porque generar_preview() llama a
+    procesar_imagen() directo, sin pasar por ejecutar_lote(): sin esto, los
+    previews (la invocacion mas frecuente de darktable en la app) eran
+    invisibles en el log."""
+    entrada = tmp_path / "foto.jpg"
+    entrada.write_bytes(b"origen")
+    salida = tmp_path / "salida.jpg"
+    xmp = tmp_path / "look.xmp"
+    xmp.write_bytes(b"xmp")
+    look = Look(tipo="escena", slug="dummy", etiqueta="Dummy", xmp_raw=xmp, xmp_jpg=xmp)
+
+    monkeypatch.setattr(orquestador.subprocess, "run", _stub_subprocess_ok(salida))
+
+    with caplog.at_level("INFO", logger="zeroclick"):
+        _, exito, _ = procesar_imagen(entrada, salida, look, 2, COMPLETO,
+                                      Path("/usr/bin/darktable-cli"))
+
+    assert exito
+    registros_info = [r for r in caplog.records if r.levelname == "INFO"]
+    assert registros_info, "un procesar_imagen exitoso no dejo ningun registro INFO"
+    assert any("foto.jpg" in r.getMessage() for r in registros_info)
+
+
+def test_procesar_imagen_registra_el_comando_al_fallar(tmp_path, monkeypatch, caplog):
+    """AUDIT_11 / DEFECTO-03: el Planning 04 pedia registrar el comando de cada
+    invocacion. Sin el, reproducir a mano un fallo obliga a leer el codigo para
+    reconstruir los ~15 flags que se le pasaron a darktable-cli."""
+    entrada = tmp_path / "foto.jpg"
+    entrada.write_bytes(b"origen")
+    salida = tmp_path / "salida.jpg"  # nunca se crea: simula el fallo
+    xmp = tmp_path / "look.xmp"
+    xmp.write_bytes(b"xmp")
+    look = Look(tipo="escena", slug="dummy", etiqueta="Dummy", xmp_raw=xmp, xmp_jpg=xmp)
+
+    class _Resultado:
+        returncode = 1
+        stderr = "error simulado de darktable"
+
+    monkeypatch.setattr(orquestador.subprocess, "run", lambda *a, **k: _Resultado())
+
+    with caplog.at_level("INFO", logger="zeroclick"):
+        _, exito, _ = procesar_imagen(entrada, salida, look, 2, COMPLETO,
+                                      Path("/usr/bin/darktable-cli"))
+
+    assert not exito
+    errores = [r.getMessage() for r in caplog.records if r.levelname == "ERROR"]
+    assert errores, "un fallo no dejo registro ERROR"
+    assert any("--configdir" in m for m in errores), (
+        "el registro de error no incluye el comando ejecutado"
+    )
