@@ -70,6 +70,8 @@ de este Planning, por ser un bug de correctness activo, no una mejora): los
 | DIF-04-01 | Acelerar el preview **interactivo de una sola foto** (no lote) por debajo del piso de ~6.5s | Requeriría investigar si `darktable` (el binario completo, no `-cli`) soporta algún modo headless con proceso persistente/librería cacheada entre llamadas — no confirmado, spike propio y separado, mayor riesgo/incertidumbre que el resto de este planning |
 | DIF-04-02 | Formatos adicionales de exportación no probados en el spike (EXR, J2K, PPM/PFM) | El spike solo verificó png/tiff/webp, que ya cubren el caso de uso pedido; ampliar la lista es trivial si se pide, no bloquea G-04 |
 | DIF-04-03 | Rotar/enviar logs a un servicio externo (Sentry, etc.) | Fuera de la filosofía de un solo autor sin infraestructura externa; los logs locales rotados ya cubren "qué hizo el sistema en segundo plano" |
+| DIF-04-04 | Refactorizar `app.py` para extraer el `threading.Thread` de la capa visual (SRP MVC) | Delegar la orquestación asíncrona a un objeto en `src/controller/` (hallazgo diferido Gate G1) |
+| DIF-04-05 | Extraer el código CLI (`cmd_*` y `main()`) fuera de `model/orquestador.py` | Para limpiar las llamadas a `print` de la capa de modelo (hallazgo diferido Gate G1) |
 
 ## Esfuerzo Total
 

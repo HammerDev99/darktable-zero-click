@@ -44,6 +44,8 @@ Sprint 08 (Fase G): `[█████████████                   
 | `ruff check` | limpio | — | — |
 | `mypy` | limpio | — | — |
 
+**Auditoría Parcial**: [AUDIT_10](../validate/AUDIT_10_2026-07-20_GATE_G1_LOGS_Y_EXPORTACION.md) (Aprobado, validando G-01 y G-05/G-06).
+
 ---
 
 ## SPEC-S08-G01: Sistema de logs internos
