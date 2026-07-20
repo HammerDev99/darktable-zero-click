@@ -5,10 +5,10 @@ from pathlib import Path
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QPixmap
-from PySide6.QtWidgets import QHBoxLayout, QLabel, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QLabel, QProgressBar, QVBoxLayout, QWidget
 
 from controller.motor_previews import ColaPreviews
-from model.orquestador import Look
+from model.orquestador import Look, modulos_de_look
 from utils.resultado import Success
 
 TAMANO_PANEL = 720
@@ -41,6 +41,16 @@ class VisorComparativo(QWidget):
         self.lbl_estado.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(self.lbl_estado)
 
+        # Indicador honesto de avance: darktable-cli no expone progreso real
+        # incremental (verificado en el spike de Planning 04, D2), así que en
+        # vez de un % fabricado se usa el modo "busy" de Qt (rango 0,0)
+        # mientras se genera, y se vuelve a modo determinado al terminar.
+        self.barra_progreso = QProgressBar()
+        self.barra_progreso.setTextVisible(False)
+        self.barra_progreso.setRange(0, 1)
+        self.barra_progreso.setValue(1)
+        layout.addWidget(self.barra_progreso)
+
         layout_paneles = QHBoxLayout()
         columna_original, _, self.lbl_original = _panel("Original")
         columna_editada, _, self.lbl_imagen = _panel("Editada")
@@ -53,8 +63,13 @@ class VisorComparativo(QWidget):
 
     def cargar_preview(self, foto: Path, look: Look, dt_cli: Path, dir_cache: Path):
         """Muestra la original de inmediato y encola la generación del preview editado."""
-        self.lbl_estado.setText("Generando preview...")
+        modulos = modulos_de_look(look, foto)
+        if modulos:
+            self.lbl_estado.setText("Generando preview... (" + ", ".join(modulos) + ")")
+        else:
+            self.lbl_estado.setText("Generando preview...")
         self.lbl_imagen.clear()
+        self.barra_progreso.setRange(0, 0)  # modo "busy": sin % fabricado
         self._cargar_original(foto)
 
         # Encolar y registrar callback
@@ -85,6 +100,8 @@ class VisorComparativo(QWidget):
             )
 
     def _al_completar_preview(self, exito: bool, msj: str):
+        self.barra_progreso.setRange(0, 1)
+        self.barra_progreso.setValue(1)
         if exito:
             ruta = Path(msj)
             self.lbl_estado.setText(f"Listo: {ruta.name}")

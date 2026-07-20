@@ -113,6 +113,42 @@ def look_pelicula(nombre_visible: str, ruta_relativa: str) -> Look:
                 xmp_raw=xmp_raw, xmp_jpg=xmp_jpg)
 
 
+def modulos_de_look(look: Look, entrada: Path) -> list[str]:
+    """Traduce los modulos que se van a aplicar a nombres legibles, calculado
+    al instante desde el Look — sin esperar a darktable (Planning 04, D2). El
+    orden sigue el pipeline real: ver ensamblar_escena() en presets.py y
+    construir_xmps_pelicula() en peliculas.py."""
+    es_raw = entrada.suffix.lower() in EXT_RAW
+    modulos = []
+    if es_raw:
+        modulos.append("Reducción de ruido")
+
+    if look.tipo == "pelicula":
+        modulos.append("Ecualizador de tono")
+        modulos.append("Contraste local")
+        if es_raw:
+            modulos.append("Mapeo de tonos")
+        modulos.append(f"Película: {look.etiqueta}")
+        return modulos
+
+    escena = PRESETS.get(look.slug)
+    if escena is None:
+        return modulos
+
+    if escena.haze:
+        modulos.append("Eliminación de neblina")
+    if escena.te:
+        modulos.append("Ecualizador de tono")
+    if escena.diffuse:
+        modulos.append("Contraste local")
+    if escena.velvia:
+        modulos.append("Velvia (saturación selectiva)")
+    modulos.append("Balance de color")  # incondicional: ensamblar_escena lo agrega siempre
+    if es_raw:
+        modulos.append("Mapeo de tonos")
+    return modulos
+
+
 def dimensiones_jpg(ruta: Path) -> tuple[int, int] | None:
     """Lee (ancho, alto) de un JPEG parseando su marcador SOF (solo stdlib)."""
     SIN_PAYLOAD = set(range(0xD0, 0xDA)) | {0x00, 0x01, 0xFF}  # RST, SOI, EOI, relleno

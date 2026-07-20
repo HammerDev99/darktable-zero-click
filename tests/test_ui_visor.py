@@ -73,7 +73,7 @@ def test_visor_solicita_preview(qtbot: QtBot, tmp_path: Path):
     cola = ColaPreviews(workers=1)
     visor = VisorComparativo(cola)
     qtbot.addWidget(visor)
-    
+
     # Simular una foto y un look
     foto = tmp_path / "foto.jpg"
     foto.write_bytes(b"data")
@@ -81,6 +81,62 @@ def test_visor_solicita_preview(qtbot: QtBot, tmp_path: Path):
     look = _mock_look(tmp_path)
 
     visor.cargar_preview(foto, look, dt_cli=Path("/dummy/darktable-cli"), dir_cache=tmp_path)
-    
+
     assert "Generando preview" in visor.lbl_estado.text()
+    cola.apagar()
+
+
+def test_visor_muestra_modulos_del_look_al_generar_preview(qtbot: QtBot, tmp_path: Path):
+    """SPEC-S08-G02: la lista de modulos se calcula al instante desde el Look,
+    sin esperar a que darktable termine (Planning 04, D2)."""
+    cola = ColaPreviews(workers=1)
+    visor = VisorComparativo(cola)
+    qtbot.addWidget(visor)
+
+    foto = tmp_path / "foto.jpg"
+    foto.write_bytes(b"data")
+
+    xmp = tmp_path / "oceano.xmp"
+    xmp.write_bytes(b"xmp")
+    look = Look(tipo="escena", slug="oceano", etiqueta="Oceano", xmp_raw=xmp, xmp_jpg=xmp)
+
+    visor.cargar_preview(foto, look, dt_cli=Path("/dummy/darktable-cli"), dir_cache=tmp_path)
+
+    assert "Eliminación de neblina" in visor.lbl_estado.text()
+    cola.apagar()
+
+
+def test_visor_barra_de_progreso_indeterminada_mientras_genera(qtbot: QtBot, tmp_path: Path):
+    """SPEC-S08-G02 / Planning 04 D2: indicador honesto, nunca un % fabricado
+    (darktable-cli no da progreso incremental real — ver el spike del planning)."""
+    cola = ColaPreviews(workers=1)
+    visor = VisorComparativo(cola)
+    qtbot.addWidget(visor)
+
+    foto = tmp_path / "foto.jpg"
+    foto.write_bytes(b"data")
+    look = _mock_look(tmp_path)
+
+    visor.cargar_preview(foto, look, dt_cli=Path("/dummy/darktable-cli"), dir_cache=tmp_path)
+
+    assert visor.barra_progreso.minimum() == 0
+    assert visor.barra_progreso.maximum() == 0  # rango (0,0) = Qt "busy mode"
+    cola.apagar()
+
+
+def test_visor_barra_de_progreso_se_detiene_al_completar(qtbot: QtBot, tmp_path: Path):
+    cola = ColaPreviews(workers=1)
+    visor = VisorComparativo(cola)
+    qtbot.addWidget(visor)
+
+    foto = tmp_path / "foto.jpg"
+    foto.write_bytes(b"data")
+    look = _mock_look(tmp_path)
+
+    visor.cargar_preview(foto, look, dt_cli=Path("/dummy/darktable-cli"), dir_cache=tmp_path)
+    assert visor.barra_progreso.maximum() == 0  # indeterminada mientras genera
+
+    visor._al_completar_preview(True, str(foto))
+
+    assert visor.barra_progreso.maximum() != 0  # vuelve a modo determinado
     cola.apagar()
