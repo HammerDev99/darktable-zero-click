@@ -58,7 +58,7 @@ revelado por defecto — darktable descartaba los módulos en silencio.
 
 | ID | Hallazgo | Razón |
 |----|----------|-------|
-| DIF-01 | App de escritorio (GUI + previsualización en vivo) | Fuera del alcance actual; el README §8 deja preparada la API importable |
+| DIF-01 | App de escritorio (GUI + previsualización en vivo) | Fuera del alcance actual; el README §8 deja preparada la API importable. **→ Atendido en [Planning 02](PLANNING_02_2026-07-19_app-escritorio.md)** |
 | DIF-02 | Suite de tests automatizada (pytest) | Bajo ROI para un script de un autor; validación por `assert` + render visual cubre el riesgo real |
 
 ## Criterios de Éxito
