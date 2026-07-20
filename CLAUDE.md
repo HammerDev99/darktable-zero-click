@@ -7,9 +7,11 @@ navegación al final.
 ## Qué es
 
 Pipeline **Zero-Click**: revela lotes de fotos de aventura/agua con `darktable-cli`
-en segundo plano (sin abrir la GUI), con salida lista para Instagram/TikTok.
-Paquete Python instalable (estructura `src/` MVC — `model`/`view`/`controller`/`utils`,
-cero dependencias en runtime), un solo autor.
+en segundo plano (sin abrir la GUI), con salida lista para Instagram/TikTok, por
+CLI o desde una app de escritorio (PySide6) con previsualización en vivo.
+Paquete Python instalable (estructura `src/` MVC — `model`/`view`/`controller`/`utils`;
+`model/` sin dependencias fuera de stdlib, `view/` requiere PySide6 en runtime),
+un solo autor.
 
 ## 8 Reglas Críticas del Proyecto
 
@@ -51,7 +53,7 @@ cero dependencias en runtime), un solo autor.
 | Escenas curadas (`src/model/presets.py`) | 8 |
 | Películas disponibles (`src/assets/luts/`) | 294 (RawTherapee CC0) + 1 propia |
 | Módulos darktable integrados | 8 (denoise, haze, toneequal, diffuse, velvia, colorbalancergb, sigmoid, lut3d) |
-| Estructura | `src/{model,view,controller,utils,assets}` (instalable, `pip install -e .` vía `package-dir`) + shims de CLI en la raíz + `config/` para empaquetado |
+| Estructura | `src/{model,view,controller,utils,assets}` (instalable, `pip install -e .` vía `package-dir`, sin shims en la raíz — CLI se corre con `python3 -m model.X`) + `config/` para empaquetado + `data/` para fotos personales |
 | Tests automatizados | 60 (pytest, portables — sin depender de `src/assets/luts/HaldCLUT/` ni fotos reales) |
 | Quality gates | `pytest -x` + `ruff check .` + `mypy` — todos limpios |
 | Verificación | Gates automatizados + `darktable-cli -d params` + revisión visual + hash SHA-256 de regresión |

@@ -44,3 +44,8 @@ binario** (el struct del XMP coincide con lo que darktable espera) y
 | 02 | 2026-07-19 | Motor mejorado: regresión de color en escenas cálidas | APROBADO (tras corrección) |
 | 03 | 2026-07-19 | Refactor: code smells y patrones (skills refactoring + design-patterns) | APROBADO |
 | 04 | 2026-07-19 | Gate F1: núcleo como paquete (Planning 02, Fase A) — protocolo completo, no adaptado | APROBADO |
+| 05 | 2026-07-19 | Gate F2: motor de previsualización (Sprint 03) | APROBADO |
+| 06 | 2026-07-19 | Gate F3: UI macOS (Sprint 04) | APROBADO |
+| 07 | 2026-07-19 | Gate F4: distribución macOS, empaquetado + firma (Sprint 05) | APROBADO |
+| 08 | 2026-07-20 | Gate F5: higiene de gates (ruff, build/dist trackeados) + Procesar Lote real (Sprint 06) | APROBADO |
+| 09 | 2026-07-20 | Gate F6: migración a `src/` MVC + comparación lado a lado (cierre Sprint 06) | APROBADO |

@@ -38,3 +38,15 @@ En base a `GestionExpedienteElectronico_Version1`, la estructura deseada adopta:
 2. **Sprint 07 (Documentación):** Se abordará F-03.
 
 **Siguiente Paso Inmediato:** Validar y aprobar este Planning con el usuario, para luego inicializar el **Sprint 06** e implementar la F-01.
+
+---
+
+## Estado (actualizado 2026-07-20)
+
+**F-01 y F-02: hechos.** Sprint 06 cerrado — ver [AUDIT_09](../validate/AUDIT_09_2026-07-20_GATE_F6_SRC-MVC.md).
+La estructura real terminó siendo el layout **literal** del repo de referencia
+(paquetes planos `model`/`view`/`controller`/`utils`/`assets` bajo `src/`, sin
+envoltorio `zeroclick`), decisión confirmada explícitamente con el usuario tras
+encontrar que el repo de referencia no es un paquete pip-instalable (no tiene
+`pyproject.toml`) — este proyecto sí lo sigue siendo, vía `package-dir` en
+`pyproject.toml`. **F-03 sigue sin iniciar** (Sprint 07, transición a MkDocs).
