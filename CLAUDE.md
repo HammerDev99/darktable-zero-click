@@ -51,11 +51,11 @@ Paquete Python instalable (`zeroclick/`, cero dependencias en runtime), un solo 
 | Películas disponibles (`luts/`) | 294 (RawTherapee CC0) + 1 propia |
 | Módulos darktable integrados | 8 (denoise, haze, toneequal, diffuse, velvia, colorbalancergb, sigmoid, lut3d) |
 | Estructura | Paquete `zeroclick/` (instalable, `pip install -e .`) + shims de CLI en la raíz |
-| Tests automatizados | 52 (pytest, portables — sin depender de `luts/HaldCLUT/` ni fotos reales) |
+| Tests automatizados | 54 (pytest, portables — sin depender de `luts/HaldCLUT/` ni fotos reales) |
 | Quality gates | `pytest -x` + `ruff check .` + `mypy` — todos limpios |
 | Verificación | Gates automatizados + `darktable-cli -d params` + revisión visual + hash SHA-256 de regresión |
 | Repo | `github.com/HammerDev99/darktable-zero-click` (privado) |
-| Roadmap activo | [Planning 02](docs/plannings/PLANNING_02_2026-07-19_app-escritorio.md) — Fase C completa ([AUDIT_06](docs/validate/AUDIT_06_2026-07-19_GATE_F3_UI-MACOS.md)), Fase D (Distribución) pendiente |
+| Roadmap activo | [Planning 03](docs/plannings/PLANNING_03_2026-07-19_reestructuracion_arquitectura.md) — Reestructuración MVC y Empaquetado. (Fase E de Windows de Planning 02 ha sido diferida) |
 
 ## Navegación (niveles 2 y 3)
 

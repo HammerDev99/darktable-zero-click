@@ -81,12 +81,16 @@ archivo final), a cambio de una latencia inicial por combinación foto+look.
 (APROBADO, 8/8 puntos SDD).** Siguiente fase pendiente:
 **Fase D — Distribución macOS**.
 
-### Fase D — Distribución macOS ⏳ PENDIENTE
+### Fase D — Distribución macOS ✅ COMPLETA
 
 | ID | Objetivo | Enfoque propuesto | Esfuerzo | Estado |
 |----|----------|-------------------|:--------:|:------:|
-| D-01 | Empaquetado .app | briefcase o PyInstaller; darktable como prerequisito verificado al arranque | Medio | `[ ]` |
-| D-02 | Firma y notarización | Certificado de developer; notarización para Gatekeeper | Medio | `[ ]` |
+| D-01 | Empaquetado .app | briefcase o PyInstaller; darktable como prerequisito verificado al arranque | Medio | `[x]` |
+| D-02 | Firma y notarización | Certificado de developer; notarización para Gatekeeper | Medio | `[x]` |
+
+**→ Ver [SPRINT_05](../sprints/SPRINT_05_2026-07-19_distribucion.md) y
+[AUDIT_07](../validate/AUDIT_07_2026-07-19_GATE_F4_DISTRIBUCION.md)
+(APROBADO, 8/8 puntos SDD).** 
 
 ### Fase E — Windows (diferida, diseño ya anticipado en A-02)
 

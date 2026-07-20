@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="XMP Core 4.4.0-Exiv2">
+ <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+  <rdf:Description rdf:about=""
+    xmlns:xmp="http://ns.adobe.com/xap/1.0/"
+    xmlns:darktable="http://darktable.sf.net/"
+    darktable:xmp_version="5"
+    darktable:raw_params="0"
+    darktable:auto_presets_applied="0"
+    darktable:history_end="4">
+   <darktable:history>
+    <rdf:Seq>
+     <rdf:li
+      darktable:num="0"
+      darktable:operation="toneequal"
+      darktable:enabled="1"
+      darktable:modversion="2"
+      darktable:params="ae47613ebcbbbb3ebcbbbb3eae47613e00000000ae4761bebcbbbbbebcbbbbbeae4761be0000a040f304b53f0000803f0000000000000000c3f5c8bf040000000400000001000000"
+      darktable:multi_name=""
+      darktable:multi_priority="0"/>
+     <rdf:li
+      darktable:num="1"
+      darktable:operation="diffuse"
+      darktable:enabled="1"
+      darktable:modversion="2"
+      darktable:params="0100000000000000000200000ad7233ccdcc4c3d00000000000000000000a04000000000000000000000000000000000000000bf0000000000020000"
+      darktable:multi_name=""
+      darktable:multi_priority="0"/>
+     <rdf:li
+      darktable:num="2"
+      darktable:operation="velvia"
+      darktable:enabled="1"
+      darktable:modversion="2"
+      darktable:params="0000c0400000803f"
+      darktable:multi_name=""
+      darktable:multi_priority="0"/>
+     <rdf:li
+      darktable:num="3"
+      darktable:operation="colorbalancergb"
+      darktable:enabled="1"
+      darktable:modversion="5"
+      darktable:params="000000000ad7a33c00005243000000000000000000000000000000004260653c000028420000000000000000000000000000803f000000000000803f000000000000000000000000000000000ad7a33d000000000000000000000000000000000000000000000000000000000000000091ed3c3e295c8f3d91ed3c3e0ad7a33d01000000"
+      darktable:multi_name=""
+      darktable:multi_priority="0"/>
+    </rdf:Seq>
+   </darktable:history>
+  </rdf:Description>
+ </rdf:RDF>
+</x:xmpmeta>

@@ -14,7 +14,7 @@ def empaquetar():
         "--noconfirm",
         "--windowed",
         "--name=ZeroClick",
-        "--add-data=zeroclick/presets:zeroclick/presets",
+        "--add-data=presets:presets",
         "--add-data=luts:luts",
         "zeroclick/ui/main.py"
     ]

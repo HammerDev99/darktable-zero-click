@@ -7,11 +7,11 @@
 
 ## Estado General
 
-Sprint 05 (Fase D): `[                                        ]` 0% (0/2 SPECs)
+Sprint 05 (Fase D): `[████████████████████████████████████████]` 100% (2/2 SPECs)
 
 | Fase | Total | Completados |
 |------|:-----:|:-----------:|
-| D — Distribución macOS | 2 | 0 |
+| D — Distribución macOS | 2 | 2 |
 
 ## Baseline (antes de este sprint)
 
@@ -32,9 +32,9 @@ Sprint 05 (Fase D): `[                                        ]` 0% (0/2 SPECs)
 
 | Métrica | Pre-Sprint | Post-Sprint | Delta |
 |---------|:----------:|:-----------:|:-----:|
-| Tests | 52 | | |
-| `ruff check` | limpio | | |
-| `mypy` | limpio | | |
+| Tests | 52 | 54 | +2 |
+| `ruff check` | limpio | limpio | — |
+| `mypy` | limpio | limpio | — |
 
 ---
 
