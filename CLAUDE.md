@@ -54,11 +54,11 @@ un solo autor.
 | Películas disponibles (`src/assets/luts/`) | 294 (RawTherapee CC0) + 1 propia |
 | Módulos darktable integrados | 8 (denoise, haze, toneequal, diffuse, velvia, colorbalancergb, sigmoid, lut3d) |
 | Estructura | `src/{model,view,controller,utils,assets}` (instalable, `pip install -e .` vía `package-dir`, sin shims en la raíz — CLI se corre con `python3 -m model.X`) + `config/` para empaquetado + `data/` para fotos personales |
-| Tests automatizados | 69 (pytest, portables — sin depender de `src/assets/luts/HaldCLUT/` ni fotos reales) |
+| Tests automatizados | 70 (pytest, portables — sin depender de `src/assets/luts/HaldCLUT/` ni fotos reales) |
 | Quality gates | `pytest -x` + `ruff check .` + `mypy` — todos limpios |
 | Verificación | Gates automatizados + `darktable-cli -d params` + revisión visual + hash SHA-256 de regresión |
 | Repo | `github.com/HammerDev99/darktable-zero-click` (privado) |
-| Roadmap activo | [Sprint 08](docs/sprints/SPRINT_08_2026-07-20_logs-progreso-exportacion.md) EN CURSO (2/6 SPECs: G-01 logs internos, G-05/G-06 carpeta+resolución de exportación hechos; pendientes G-02 progreso del visor, G-04 exportación individual multi-formato, G-03 renderizado ágil), ejecutando [Planning 04](docs/plannings/PLANNING_04_2026-07-20_logs-progreso-exportacion.md). Sprint 07 (F-03 de Planning 03, docs MkDocs) sigue sin iniciar. (Fase E de Windows de Planning 02 sigue diferida) |
+| Roadmap activo | [Sprint 08](docs/sprints/SPRINT_08_2026-07-20_logs-progreso-exportacion.md) EN CURSO (2/6 SPECs: G-01 logs internos, G-05/G-06 carpeta+resolución de exportación hechos; pendientes G-02 progreso del visor, G-04 exportación individual multi-formato, G-03 renderizado ágil), ejecutando [Planning 04](docs/plannings/PLANNING_04_2026-07-20_logs-progreso-exportacion.md). Sprint 07 (F-03 de Planning 03, docs MkDocs) COMPLETADO. (Fase E de Windows de Planning 02 sigue diferida) |
 
 ## Navegación (niveles 2 y 3)
 
