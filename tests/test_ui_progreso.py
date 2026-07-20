@@ -1,12 +1,12 @@
 """Tests para el dialogo de progreso (SPEC-S04-C4)."""
 
-from PySide6.QtCore import Qt
-from pytestqt.qtbot import QtBot
 from pathlib import Path
-from typing import Callable
 
+from pytestqt.qtbot import QtBot
+
+from zeroclick.resultado import Success
 from zeroclick.ui.progreso import DialogoProgreso
-from zeroclick.resultado import Success, Failure
+
 
 def test_dialogo_instantiation(qtbot: QtBot):
     dialogo = DialogoProgreso(total_fotos=5)

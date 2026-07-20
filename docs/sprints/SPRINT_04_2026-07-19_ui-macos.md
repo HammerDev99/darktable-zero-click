@@ -27,7 +27,7 @@ Sprint 04 (Fase C): `[                                        ]` 0% (0/4 SPECs)
 |-------|------|-------------|:-----:|
 | 2026-07-19 | SPEC-S04-C1 | Selector de fotos básico con alerta de upscale | +3 |
 | 2026-07-19 | SPEC-S04-C2 | Panel de looks con Escenas y Películas | +3 |
-| | SPEC-S04-C3 | | |
+| 2026-07-19 | SPEC-S04-C3 | Visor comparativo (concurrencia UI/Futures) | +2 |
 | | SPEC-S04-C4 | | |
 
 ## Métricas de Verificación
@@ -89,7 +89,7 @@ Sprint 04 (Fase C): `[                                        ]` 0% (0/4 SPECs)
 | **Origen** | Planning 02, Fase C |
 | **Archivos** | `zeroclick/ui/visor.py`, `tests/test_ui_visor.py` |
 | **Prioridad** | P1 |
-| **Estado** | `[ ]` pendiente |
+| **Estado** | `[x]` completado |
 
 **Cambios requeridos**:
 1. Integrar `ColaPreviews` para generar preview cuando el usuario selecciona look + foto.
@@ -97,9 +97,9 @@ Sprint 04 (Fase C): `[                                        ]` 0% (0/4 SPECs)
 3. Mostrar indicador de generación de preview.
 
 **Criterios de aceptación**:
-- [ ] Encola trabajo al cambiar look/foto.
-- [ ] Cancela previos si cambia rápido de foto.
-- [ ] Tests de interacción con QThreadPool/ColaPreviews y UI.
+- [x] Encola trabajo al cambiar look/foto.
+- [x] Cancela previos si cambia rápido de foto.
+- [x] Tests de interacción con QThreadPool/ColaPreviews y UI.
 
 ---
 
