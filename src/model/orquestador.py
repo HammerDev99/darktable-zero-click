@@ -65,10 +65,14 @@ LADO_LARGO_REDES = 1080
 
 @dataclass(frozen=True)
 class Tamano:
-    """Perfil de exportacion: limites de encaje (0 = sin limite) y calidad JPEG."""
+    """Perfil de exportacion: limites de encaje (0 = sin limite) y calidad JPEG.
+
+    `formato` (SPEC-S08-G04): extension de salida sin punto ("jpg", "png",
+    "tiff"...). Default "jpg" para no romper a los llamadores existentes."""
     ancho: int
     alto: int
     calidad: int
+    formato: str = "jpg"
 
 
 SOCIAL = Tamano(ancho=LADO_LARGO_REDES, alto=1920, calidad=88)
@@ -181,21 +185,38 @@ def dimensiones_jpg(ruta: Path) -> tuple[int, int] | None:
 
 def procesar_imagen(entrada: Path, salida: Path, look: Look, hilos_omp: int,
                     tamano: Tamano, darktable_cli: Path) -> tuple[Path, bool, str]:
+    # Normalizado a la extension real que va a producir (SPEC-S08-G04): si el
+    # llamador paso una extension que no coincide con tamano.formato, se
+    # corrige aqui para no terminar buscando el archivo con el nombre
+    # equivocado y reportando fallo sobre un proceso que si funciono.
+    if tamano.formato != "jpg":
+        salida = salida.with_suffix(f".{tamano.formato}")
+
     if salida.exists():
         return entrada, True, "ya existia (omitida)"
 
     configdir = tempfile.mkdtemp(prefix="dt_zeroclick_")
+    # darktable-cli AGREGA --out-ext al nombre dado, no lo reemplaza (Planning
+    # 04, spike): "foto" + --out-ext png -> "foto.png", nunca "foto.png.png".
+    if tamano.formato == "jpg":
+        argumento_salida = salida
+        flags_formato: list[str] = []
+    else:
+        argumento_salida = salida.with_suffix("")
+        flags_formato = ["--out-ext", tamano.formato]
+
     comando = [
         str(darktable_cli),
         str(entrada),
         str(look.xmp_para(entrada)),
-        str(salida),
+        str(argumento_salida),
         "--width", str(tamano.ancho),
         "--height", str(tamano.alto),
         # Politica de resolucion: NUNCA escalar hacia arriba — inventar pixeles
         # degrada la calidad. Si la fuente es menor al objetivo, se exporta tal
         # cual y se avisa (ver chequeo post-export).
         "--upscale", "false",
+        *flags_formato,
         "--core",
         "--configdir", configdir,
         "--library", ":memory:",
