@@ -10,14 +10,14 @@ selección de carpeta/resolución de exportación desde la UI.
 
 ## Estado General
 
-Sprint 08 (Fase G): `[█████████████                           ]` 33% (2/6 SPECs)
+Sprint 08 (Fase G): `[████████████████████                    ]` 50% (3/6 SPECs)
 (G-00 ya resuelto fuera de este sprint, no cuenta en el total — ver Planning 04)
 
 | SPEC | Total | Completados |
 |------|:-----:|:-----------:|
 | G-01 — Logs internos | 1 | 1 |
 | G-05/G-06 — Carpeta y resolución de exportación | 1 | 1 |
-| G-02 — Progreso intuitivo del visor | 1 | 0 |
+| G-02 — Progreso intuitivo del visor | 1 | 1 |
 | G-04 — Exportación individual multi-formato | 1 | 0 |
 | G-03 — Renderizado de lotes más ágil | 1 | 0 |
 
@@ -36,6 +36,7 @@ Sprint 08 (Fase G): `[█████████████                   
 | 2026-07-20 | SPEC-S08-G01 | Sistema de logs internos (`utils/logging_config.py`, integrado en `ejecutar_lote`/`procesar_imagen`/`main()`/`iniciar_app()`) — commits `a0819f8` (RED), `25ade07` (GREEN) | +7 |
 | 2026-07-20 | SPEC-S08-G05-G06 | Carpeta de salida (`QFileDialog`+`QSettings`) y resolución (`QComboBox` SOCIAL/COMPLETO) seleccionables en `_procesar_lote()` — commit `c980797` (RED), `3037fec` (GREEN) | +2 |
 | 2026-07-20 | AUDIT_11 (Act) | Corrección de 3 DEFECTOS del Gate G2: éxito de `procesar_imagen` no registrado (DEBUG suprimido), tests escribiendo fuera de `tmp_path` vía `QSettings` real, y spec drift de G-01 — commits `8360d37`, `52ffbe3` | +4 |
+| 2026-07-20 | SPEC-S08-G02 | `modulos_de_look()` + barra indeterminada en `VisorComparativo` — commit `2535f39` (RED), `74225d2` (GREEN), `9a4679c` (fix word-wrap tras verificación visual) | +11 |
 
 ## Auditorías
 
@@ -117,17 +118,24 @@ reales de la máquina.
 | **Origen** | Planning 04, D2, G-02 |
 | **Archivos** | `src/model/orquestador.py` (o `presets.py`), `src/view/visor.py`, `src/view/progreso.py` |
 | **Prioridad** | P2 |
-| **Estado** | `[ ]` pendiente |
+| **Estado** | `[x]` hecho — 2026-07-20 |
 
 **Cambios requeridos**:
-1. `modulos_de_look(look) -> list[str]`: traduce los campos activos de una `Escena` (o la base neutra + lut3d de una película) a nombres legibles.
+1. `modulos_de_look(look, entrada) -> list[str]`: traduce los campos activos de una `Escena` (o la base neutra + lut3d de una película) a nombres legibles. Firma final toma también `entrada` (no solo `look`) para distinguir RAW/JPG — necesario porque reducción de ruido y mapeo de tonos solo aplican a RAW.
 2. `VisorComparativo.cargar_preview()` muestra esa lista bajo "Generando preview..." apenas se encola el trabajo.
-3. Barra de progreso indeterminada (`setRange(0,0)`) en vez de porcentaje inventado; opcional contador de segundos transcurridos.
+3. Barra de progreso indeterminada (`setRange(0,0)`) en vez de porcentaje inventado. **No implementado**: el contador de segundos transcurridos (alternativa "o" en el enunciado original, no un requisito adicional).
 
 **Criterios de aceptación**:
-- [ ] `modulos_de_look()` devuelve nombres legibles para al menos 2 escenas con distinta combinación de módulos activos.
-- [ ] El label de estado del visor incluye la lista de módulos al iniciar `cargar_preview()`, antes de que termine el procesamiento.
-- [ ] Ningún string en el código nuevo muestra un `%` de avance fabricado.
+- [x] `modulos_de_look()` devuelve nombres legibles para al menos 2 escenas con distinta combinación de módulos activos.
+- [x] El label de estado del visor incluye la lista de módulos al iniciar `cargar_preview()`, antes de que termine el procesamiento.
+- [x] Ningún string en el código nuevo muestra un `%` de avance fabricado.
+
+**Verificación real**: `python -m src` con captura de pantalla contra `darktable-cli`
+real, escena "oceano" — el label mostró "Generando preview... (Eliminación de
+neblina, Ecualizador de tono, Contraste local, Velvia (saturación selectiva),
+Balance de color)" con la barra en modo indeterminado (azul, sin tope), y al
+completar pasó a modo determinado (0,1). Se corrigió además un `setWordWrap`
+faltante detectado en esa misma verificación visual (el texto se cortaba).
 
 ---
 
