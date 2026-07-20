@@ -10,6 +10,23 @@ Este documento describe qué hace el proyecto, cómo se usa, y cómo está
 construido por dentro — pensado como insumo para portarlo a una aplicación de
 escritorio con interfaz gráfica y previsualización en vivo.
 
+> **Documentación (divulgación progresiva, framework CDAID v2)**
+> - **Nivel 1** — [`CLAUDE.md`](CLAUDE.md): 6 reglas críticas + estado + navegación.
+> - **Nivel 2** — este `README.md`: arquitectura interna profunda.
+> - **Nivel 3** — [`docs/`](docs/): trazabilidad PDCA →
+>   [plannings](docs/plannings/) (Plan) ·
+>   [sprints](docs/sprints/) (Do) ·
+>   [validate](docs/validate/) (Check/Act).
+>
+> **Nivel de adopción del framework**: este proyecto adopta la **estructura
+> documental PDCA y el formato de SPEC/Auditoría** de CDAID v2, porque reflejan
+> fielmente cómo se desarrolló (investigar → verificar contra la fuente de verdad
+> → implementar → auditar → corregir). **No** adopta las convenciones de código
+> de apps en capas (Result[T,E], DTOs frozen, DI, pytest/ruff/mypy): es un script
+> de un solo autor, y esos puntos se documentan como `DIVERGENCIA JUSTIFICADA` en
+> [docs/validate/README.md](docs/validate/README.md), que es el mecanismo que el
+> propio framework provee para ello.
+
 ---
 
 ## 1. Filosofía: Zero-Click

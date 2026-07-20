@@ -1,0 +1,56 @@
+# CLAUDE.md — darktable-zero-click
+
+Contexto operativo para agentes IA (nivel 1 de divulgación progresiva, framework
+CDAID v2). Suficiente para el 80% de las tareas; para el detalle, ver la tabla de
+navegación al final.
+
+## Qué es
+
+Pipeline **Zero-Click**: revela lotes de fotos de aventura/agua con `darktable-cli`
+en segundo plano (sin abrir la GUI), con salida lista para Instagram/TikTok.
+Librería Python pura (solo stdlib), un solo autor.
+
+## 6 Reglas Críticas del Proyecto
+
+1. **XMP verificados**: los parámetros binarios de cada módulo se empaquetan con
+   `struct.pack` según el struct C **real** de darktable 5.6 (release-5.6.0), y
+   cada constructor termina en `assert len(p) == N`. Nunca inventar bytes: si el
+   tamaño no calza, darktable descarta el módulo en silencio.
+2. **`auto_presets_applied="0"`** en todo XMP: deja que darktable complemente con
+   su stack scene-referred automático (exposición, calibración de color por EXIF).
+3. **Aislamiento por proceso**: cada `darktable-cli` corre con `--configdir <tmp>`
+   único + `--library :memory:`. Sin esto, procesos concurrentes chocan al
+   bloquear la BD SQLite (`database is locked`).
+4. **OpenCL desactivado** (`--conf opencl=FALSE`): en macOS con concurrencia
+   produce fallos `cl2Metal`. Se compensa con paralelismo a nivel de proceso.
+5. **Escenas cálidas** (`profundo`, `dorado`): el tinte cálido va en
+   `midtones`/`highlights`, **nunca** `global_` — `velvia` y `haze` corren después
+   del color balance en el pipeline y amplifican tintes globales hasta reventar
+   cielos planos en naranja. Ver [AUDIT_02](docs/validate/AUDIT_02_2026-07-19_MOTOR-MEJORADO.md).
+6. **Commits en español**, formato convencional, **sin firma de IA**.
+
+## Estado Actual
+
+| Métrica | Valor |
+|---|---|
+| Escenas curadas (`presets.py`) | 8 |
+| Películas disponibles (`luts/`) | 294 (RawTherapee CC0) + 1 propia |
+| Módulos darktable integrados | 8 (denoise, haze, toneequal, diffuse, velvia, colorbalancergb, sigmoid, lut3d) |
+| Verificación | Manual: `assert` de struct + `darktable-cli -d params` + revisión visual de render |
+| Repo | `github.com/HammerDev99/darktable-zero-click` (privado) |
+
+## Navegación (niveles 2 y 3)
+
+| Necesito... | Ir a |
+|---|---|
+| Arquitectura interna profunda (cómo se construye un XMP, concurrencia) | [README.md](README.md) — nivel 2 |
+| Decisiones arquitectónicas y su justificación | [docs/plannings/](docs/plannings/) — Plan |
+| Qué se implementó y sus SPECs | [docs/sprints/](docs/sprints/) — Do |
+| Auditorías y correcciones aplicadas | [docs/validate/](docs/validate/) — Check/Act |
+
+## Compact Instructions
+
+Al compactar, preservar: las 6 reglas críticas, el estado actual, y la ubicación
+de la evidencia (docs/validate/). El detalle de implementación vive en README.md
+y es recuperable; las reglas críticas y las lecciones de auditoría no deben
+perderse.
