@@ -53,6 +53,12 @@ class ZeroClickApp(QMainWindow):
         self.selector.btn_abrir.clicked.connect(self._abrir_carpeta)
         self.selector.lista_fotos.itemSelectionChanged.connect(self._foto_seleccionada)
         
+        self.panel_looks.lista_escenas.itemSelectionChanged.connect(self._foto_seleccionada)
+        self.panel_looks.lista_peliculas.itemSelectionChanged.connect(self._foto_seleccionada)
+        self.panel_looks.tabs.currentChanged.connect(self._foto_seleccionada)
+        
+        self.btn_procesar.clicked.connect(self._procesar_lote)
+        
     def _foto_seleccionada(self):
         items = self.selector.lista_fotos.selectedItems()
         if not items:
@@ -67,10 +73,14 @@ class ZeroClickApp(QMainWindow):
             return
             
         foto = Path(path_str)
-        # Use first look from panel for now
-        look = self.panel_looks.looks[0]
+        look = self.panel_looks.obtener_look_seleccionado()
         
         self.visor.cargar_preview(foto, look, self.dt_cli, self.cache_dir)
+        
+    def _procesar_lote(self):
+        # TODO: Lógica de procesamiento en lote
+        from PySide6.QtWidgets import QMessageBox
+        QMessageBox.information(self, "En desarrollo", "Procesamiento en lote estará disponible próximamente.")
         
     def _abrir_carpeta(self):
         from PySide6.QtWidgets import QFileDialog

@@ -46,3 +46,20 @@ class PanelLooks(QWidget):
             item = QListWidgetItem(nombre)
             item.setData(32, slug)
             self.lista_peliculas.addItem(item)
+            
+    def obtener_look_seleccionado(self):
+        from zeroclick.orquestador import Look
+        # 0 = Escenas, 1 = Películas
+        idx = self.tabs.currentIndex()
+        if idx == 0:
+            items = self.lista_escenas.selectedItems()
+            if items:
+                escena = items[0].data(32)
+                return Look(escena=escena, pelicula=None)
+            return Look(escena="natural", pelicula=None)
+        else:
+            items = self.lista_peliculas.selectedItems()
+            if items:
+                pelicula = items[0].data(32)
+                return Look(escena="natural", pelicula=pelicula)
+            return Look(escena="natural", pelicula=None)
