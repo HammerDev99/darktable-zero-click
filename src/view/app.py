@@ -22,30 +22,47 @@ class ZeroClickApp(QMainWindow):
         self.cache_dir = Path(tempfile.gettempdir()) / "zeroclick_cache"
         self.cache_dir.mkdir(exist_ok=True)
         self.setWindowTitle("Zero-Click")
-        
+
+        # Carpeta de salida: None = usar DIR_SALIDA por defecto. Se restaura
+        # de QSettings si el usuario ya eligio una en una sesion anterior.
+        from PySide6.QtCore import QSettings
+        self._settings = QSettings("ZeroClick", "ZeroClick")
+        carpeta_guardada = self._settings.value("carpeta_salida", None)
+        self.carpeta_salida: Path | None = Path(carpeta_guardada) if carpeta_guardada else None
+
         # Central widget and layout
-        from PySide6.QtWidgets import QHBoxLayout, QPushButton, QVBoxLayout, QWidget
+        from PySide6.QtWidgets import QComboBox, QHBoxLayout, QPushButton, QVBoxLayout, QWidget
 
         from controller.motor_previews import ColaPreviews
+        from model.orquestador import COMPLETO, SOCIAL
         from view.panel_looks import PanelLooks
         from view.selector import SelectorFotos
         from view.visor import VisorComparativo
-        
+
         central = QWidget()
         self.setCentralWidget(central)
-        
+
         layout_principal = QHBoxLayout(central)
-        
+
         # Left panel: Selector and PanelLooks
         panel_izq = QWidget()
         layout_izq = QVBoxLayout(panel_izq)
-        
+
         self.selector = SelectorFotos()
         self.panel_looks = PanelLooks()
+
+        self.combo_resolucion = QComboBox()
+        self.combo_resolucion.addItem("Redes (1080×1920)", SOCIAL)
+        self.combo_resolucion.addItem("Completa (resolución original)", COMPLETO)
+
+        self.btn_carpeta_salida = QPushButton("Elegir carpeta de salida...")
+
         self.btn_procesar = QPushButton("Procesar lote")
-        
+
         layout_izq.addWidget(self.selector)
         layout_izq.addWidget(self.panel_looks)
+        layout_izq.addWidget(self.combo_resolucion)
+        layout_izq.addWidget(self.btn_carpeta_salida)
         layout_izq.addWidget(self.btn_procesar)
         
         # Right panel: Visor
@@ -66,6 +83,7 @@ class ZeroClickApp(QMainWindow):
         self.panel_looks.tabs.currentChanged.connect(self._foto_seleccionada)
         
         self.btn_procesar.clicked.connect(self._procesar_lote)
+        self.btn_carpeta_salida.clicked.connect(self._elegir_carpeta_salida)
 
         self._progreso_foto.connect(self._on_progreso_foto)
         self._lote_terminado.connect(self._on_lote_terminado)
@@ -96,7 +114,7 @@ class ZeroClickApp(QMainWindow):
         from PySide6.QtCore import Qt
         from PySide6.QtWidgets import QMessageBox
 
-        from model.orquestador import DIR_SALIDA, SOCIAL, ejecutar_lote
+        from model.orquestador import DIR_SALIDA, ejecutar_lote
         from view.progreso import DialogoProgreso
 
         fotos = [Path(self.selector.lista_fotos.item(i).data(Qt.ItemDataRole.UserRole))
@@ -108,8 +126,11 @@ class ZeroClickApp(QMainWindow):
             return
 
         look = self.panel_looks.obtener_look_seleccionado()
-        DIR_SALIDA.mkdir(parents=True, exist_ok=True)
-        trabajos = [(foto, DIR_SALIDA / f"{foto.stem}_{look.slug}.jpg", look) for foto in fotos]
+        tamano = self.combo_resolucion.currentData()
+        carpeta_salida = self.carpeta_salida or DIR_SALIDA
+        carpeta_salida.mkdir(parents=True, exist_ok=True)
+        trabajos = [(foto, carpeta_salida / f"{foto.stem}_{look.slug}.jpg", look)
+                    for foto in fotos]
 
         self.btn_procesar.setEnabled(False)
         self._dialogo_lote = DialogoProgreso(total_fotos=len(trabajos), parent=self)
@@ -118,7 +139,7 @@ class ZeroClickApp(QMainWindow):
             self._progreso_foto.emit(exito, mensaje)
 
         def tarea():
-            ok, errores = ejecutar_lote(trabajos, SOCIAL, self.dt_cli, al_completar=al_completar)
+            ok, errores = ejecutar_lote(trabajos, tamano, self.dt_cli, al_completar=al_completar)
             self._lote_terminado.emit(ok, errores)
 
         threading.Thread(target=tarea, daemon=True).start()
@@ -138,10 +159,20 @@ class ZeroClickApp(QMainWindow):
             self._dialogo_lote.accept()
             self._dialogo_lote = None
 
+        carpeta_salida = self.carpeta_salida or DIR_SALIDA
         QMessageBox.information(
             self, "Lote procesado",
-            f"{ok} correctas, {errores} con error.\nSalida en: {DIR_SALIDA}"
+            f"{ok} correctas, {errores} con error.\nSalida en: {carpeta_salida}"
         )
+
+    def _elegir_carpeta_salida(self):
+        from pathlib import Path
+
+        from PySide6.QtWidgets import QFileDialog
+        directorio = QFileDialog.getExistingDirectory(self, "Elegir carpeta de exportación")
+        if directorio:
+            self.carpeta_salida = Path(directorio)
+            self._settings.setValue("carpeta_salida", str(self.carpeta_salida))
 
     def _abrir_carpeta(self):
         from pathlib import Path

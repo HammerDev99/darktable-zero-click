@@ -10,13 +10,13 @@ selección de carpeta/resolución de exportación desde la UI.
 
 ## Estado General
 
-Sprint 08 (Fase G): `[███████                                 ]` 17% (1/6 SPECs)
+Sprint 08 (Fase G): `[█████████████                           ]` 33% (2/6 SPECs)
 (G-00 ya resuelto fuera de este sprint, no cuenta en el total — ver Planning 04)
 
 | SPEC | Total | Completados |
 |------|:-----:|:-----------:|
 | G-01 — Logs internos | 1 | 1 |
-| G-05/G-06 — Carpeta y resolución de exportación | 1 | 0 |
+| G-05/G-06 — Carpeta y resolución de exportación | 1 | 1 |
 | G-02 — Progreso intuitivo del visor | 1 | 0 |
 | G-04 — Exportación individual multi-formato | 1 | 0 |
 | G-03 — Renderizado de lotes más ágil | 1 | 0 |
@@ -34,6 +34,7 @@ Sprint 08 (Fase G): `[███████                                 ]` 1
 | Fecha | SPEC | Descripción | Tests |
 |-------|------|-------------|:-----:|
 | 2026-07-20 | SPEC-S08-G01 | Sistema de logs internos (`utils/logging_config.py`, integrado en `ejecutar_lote`/`procesar_imagen`/`main()`/`iniciar_app()`) — commits `a0819f8` (RED), `25ade07` (GREEN) | +7 |
+| 2026-07-20 | SPEC-S08-G05-G06 | Carpeta de salida (`QFileDialog`+`QSettings`) y resolución (`QComboBox` SOCIAL/COMPLETO) seleccionables en `_procesar_lote()` — commit `c980797` (RED), `<pendiente>` (GREEN) | +2 |
 
 ## Métricas de Verificación
 
@@ -78,7 +79,7 @@ además en el archivo).
 | **Origen** | Planning 04, D5, D6, G-05, G-06 |
 | **Archivos** | `src/view/app.py` |
 | **Prioridad** | P1 |
-| **Estado** | `[ ]` pendiente |
+| **Estado** | `[x]` hecho — 2026-07-20 |
 
 **Cambios requeridos**:
 1. Botón "Elegir carpeta de salida" junto a "Procesar lote"; usa `QFileDialog.getExistingDirectory`, guarda la elección en `QSettings` (clave `carpeta_salida`), default `DIR_SALIDA` si nunca se eligió.
@@ -86,9 +87,16 @@ además en el archivo).
 3. `_procesar_lote()` usa la carpeta y el tamaño elegidos en vez de `DIR_SALIDA`/`SOCIAL` fijos.
 
 **Criterios de aceptación**:
-- [ ] Elegir una carpeta distinta hace que `_procesar_lote()` escriba ahí (verificable inyectando la carpeta en el test, sin diálogo real).
-- [ ] Elegir "Completa" pasa `COMPLETO` a `ejecutar_lote()` en vez de `SOCIAL`.
-- [ ] Sin ninguna elección explícita, el comportamiento por defecto es idéntico al actual (retrocompatible).
+- [x] Elegir una carpeta distinta hace que `_procesar_lote()` escriba ahí (verificable inyectando la carpeta en el test, sin diálogo real).
+- [x] Elegir "Completa" pasa `COMPLETO` a `ejecutar_lote()` en vez de `SOCIAL`.
+- [x] Sin ninguna elección explícita, el comportamiento por defecto es idéntico al actual (retrocompatible).
+
+**Verificación real**: `python -m src` con captura de pantalla — el combo
+"Redes (1080×1920)" y el botón "Elegir carpeta de salida..." aparecen bien
+ubicados sobre "Procesar lote". Se confirmó además que `QSettings` no crea
+ningún archivo en disco con una simple lectura (solo al elegir carpeta de
+verdad), así que instanciar `ZeroClickApp` en tests no toca preferencias
+reales de la máquina.
 
 ---
 
