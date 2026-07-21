@@ -35,11 +35,15 @@ def test_app_tiene_minimo_usable_para_pantalla_de_13(qtbot: QtBot):
 
 
 def test_app_se_acota_a_la_pantalla_disponible_al_arrancar(qtbot: QtBot):
-    """Con la pantalla falsa de offscreen (800x800) y un tamaño deseado mayor
-    (1400x900), la ventana debe terminar en el 90% de lo disponible (720x720),
-    nunca en el tamaño deseado ni fuera de la pantalla."""
+    """Con la pantalla falsa de offscreen (800x800): el 90% disponible da
+    720x720, pero el ancho mínimo usable (1000, ver D4) es mayor que eso, así
+    que Qt no deja bajar de ahí — el ancho queda en el piso mínimo (1000, no
+    en el deseado de 1400 ni en el 90% de 720) y el alto sí seguirá la regla
+    del 90% (720 > el mínimo de 640). Una pantalla real de 13" nunca topa con
+    este conflicto — 800pt de ancho disponible es más chico que cualquier Mac
+    real; es un artefacto del backend offscreen."""
     app = ZeroClickApp(None)
     qtbot.addWidget(app)
 
-    assert app.size().width() == 720
+    assert app.size().width() == 1000
     assert app.size().height() == 720

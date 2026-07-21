@@ -1,7 +1,26 @@
 """Módulo principal de la aplicación."""
 
-from PySide6.QtCore import Signal
+from PySide6.QtCore import QRect, QSize, Signal
+from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import QMainWindow
+
+# H-03 (Planning 05, D4): tamaño inicial = min(deseado, 90% de lo disponible)
+# para que la ventana nunca se abra fuera de la pantalla, con un piso usable
+# que quepa en un 11"-13" aunque el usuario la achique.
+ANCHO_DESEADO = 1400
+ALTO_DESEADO = 900
+ANCHO_MINIMO = 1000
+ALTO_MINIMO = 640
+
+
+def _tamano_acotado(
+    disponible: QRect, ancho_deseado: int, alto_deseado: int, factor: float = 0.9
+) -> QSize:
+    """Tamaño deseado, acotado al `factor` del área disponible de la pantalla."""
+    return QSize(
+        min(ancho_deseado, round(disponible.width() * factor)),
+        min(alto_deseado, round(disponible.height() * factor)),
+    )
 
 
 class ZeroClickApp(QMainWindow):
@@ -88,7 +107,8 @@ class ZeroClickApp(QMainWindow):
         layout_principal.addWidget(panel_izq, 1)
         layout_principal.addWidget(self.visor, 3)
         
-        self.resize(1000, 700)
+        self.setMinimumSize(ANCHO_MINIMO, ALTO_MINIMO)
+        self._ajustar_tamano_a_pantalla()
         
         # Conectar señales
         self.selector.btn_abrir.clicked.connect(self._abrir_carpeta)
@@ -246,3 +266,19 @@ class ZeroClickApp(QMainWindow):
         directorio = QFileDialog.getExistingDirectory(self, "Seleccionar Carpeta")
         if directorio:
             self.selector.cargar_directorio(Path(directorio))
+
+    def _ajustar_tamano_a_pantalla(self) -> None:
+        """H-03: nunca abrir fuera de la pantalla — tamaño inicial acotado al
+        90% del área disponible (descuenta menú/dock) y centrada. El backend
+        `offscreen` de los tests reporta una pantalla falsa y no propaga size
+        hints (ver Planning 05) — la verificación real es visual, en la
+        máquina de 13"."""
+        pantalla = QGuiApplication.primaryScreen()
+        if pantalla is None:
+            self.resize(ANCHO_DESEADO, ALTO_DESEADO)
+            return
+        disponible = pantalla.availableGeometry()
+        self.resize(_tamano_acotado(disponible, ANCHO_DESEADO, ALTO_DESEADO))
+        marco = self.frameGeometry()
+        marco.moveCenter(disponible.center())
+        self.move(marco.topLeft())
