@@ -81,8 +81,12 @@ class ZeroClickApp(QMainWindow):
         self.cola_previews = ColaPreviews(workers=1)
         self.visor = VisorComparativo(self.cola_previews)
         
+        # 1:3 en vez de 1:2 — verificación visual real (Planning 05, H-04)
+        # mostró los paneles de comparación demasiado chicos para apreciar
+        # detalle incluso ya corregido el bug de layout que no los dejaba
+        # crecer con la ventana.
         layout_principal.addWidget(panel_izq, 1)
-        layout_principal.addWidget(self.visor, 2)
+        layout_principal.addWidget(self.visor, 3)
         
         self.resize(1000, 700)
         

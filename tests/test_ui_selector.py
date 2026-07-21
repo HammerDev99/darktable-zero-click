@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+from PySide6.QtWidgets import QHBoxLayout
 from pytestqt.qtbot import QtBot
 
 from view.app import ZeroClickApp
@@ -29,6 +30,7 @@ def test_app_visor_recibe_mas_ancho_que_panel_de_controles(qtbot: QtBot):
     qtbot.addWidget(app)
 
     layout = app.centralWidget().layout()
+    assert isinstance(layout, QHBoxLayout)
     assert layout.stretch(1) >= 3 * layout.stretch(0)
 
 
