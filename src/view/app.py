@@ -42,7 +42,11 @@ class ZeroClickApp(QMainWindow):
     # hilo de lote/exportar. No reemplaza las señales de arriba (esas son el
     # camino esperado de éxito/error de negocio) — esta es la red de
     # seguridad para que un fallo no documentado no muera en silencio.
-    _error_inesperado = Signal(str)
+    # (origen, mensaje) — origen "lote"|"exportar": lote y exportar son
+    # operaciones independientes que pueden correr a la vez (ningún botón
+    # deshabilita al otro), así que el handler necesita saber cuál falló
+    # para no tocar el estado de la otra (DEFECTO real, auditoría Sprint 09).
+    _error_inesperado = Signal(str, str)
 
     def __init__(self, dt_cli):
         super().__init__()
@@ -208,7 +212,7 @@ class ZeroClickApp(QMainWindow):
                 )
                 self._lote_terminado.emit(ok, errores)
             except Exception as e:
-                self._error_inesperado.emit(f"Fallo inesperado procesando el lote:\n{e}")
+                self._error_inesperado.emit("lote", f"Fallo inesperado procesando el lote:\n{e}")
 
         threading.Thread(target=tarea, daemon=True).start()
         self._dialogo_lote.exec()
@@ -233,17 +237,24 @@ class ZeroClickApp(QMainWindow):
         if self._dialogo_lote is not None:
             self._dialogo_lote.foto_procesada(exito, mensaje)
 
-    def _on_error_inesperado(self, mensaje: str):
+    def _on_error_inesperado(self, origen: str, mensaje: str):
         """SPEC-S09-H05, DIF-04-11: red de seguridad para una excepción no
         prevista dentro de tarea() en el hilo de lote/exportar — sin esto el
-        hilo moría en silencio y el botón quedaba deshabilitado para siempre."""
+        hilo moría en silencio y el botón quedaba deshabilitado para siempre.
+
+        `origen` distingue cuál operación falló: lote y exportar corren de
+        forma independiente (ningún botón deshabilita al otro), así que un
+        error de exportar no debe tocar el diálogo/botón del lote y
+        viceversa — antes lo hacía (DEFECTO real, auditoría Sprint 09)."""
         from PySide6.QtWidgets import QMessageBox
 
-        self.btn_procesar.setEnabled(True)
-        self.btn_exportar_foto.setEnabled(True)
-        if self._dialogo_lote is not None:
-            self._dialogo_lote.reject()
-            self._dialogo_lote = None
+        if origen == "lote":
+            self.btn_procesar.setEnabled(True)
+            if self._dialogo_lote is not None:
+                self._dialogo_lote.reject()
+                self._dialogo_lote = None
+        else:
+            self.btn_exportar_foto.setEnabled(True)
         QMessageBox.critical(self, "Error inesperado", mensaje)
 
     def _on_lote_terminado(self, ok: int, errores: int):
@@ -302,7 +313,9 @@ class ZeroClickApp(QMainWindow):
                 )
                 self._foto_exportada.emit(exito, mensaje)
             except Exception as e:
-                self._error_inesperado.emit(f"Fallo inesperado exportando la foto:\n{e}")
+                self._error_inesperado.emit(
+                    "exportar", f"Fallo inesperado exportando la foto:\n{e}"
+                )
 
         threading.Thread(target=tarea, daemon=True).start()
 
