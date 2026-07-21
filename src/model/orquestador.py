@@ -65,16 +65,29 @@ LADO_LARGO_REDES = 1080
 TIMEOUT_POR_FOTO_SEGUNDOS = 600  # 10 min: generoso para RAW pesados en maquinas lentas
 
 
+FORMATOS_VALIDOS = frozenset({"jpg", "png", "tif"})
+
+
 @dataclass(frozen=True)
 class Tamano:
     """Perfil de exportacion: limites de encaje (0 = sin limite) y calidad JPEG.
 
-    `formato` (SPEC-S08-G04): extension de salida sin punto ("jpg", "png",
-    "tiff"...). Default "jpg" para no romper a los llamadores existentes."""
+    `formato` (SPEC-S08-G04): extension de salida sin punto. Default "jpg"
+    para no romper a los llamadores existentes. Validado contra
+    FORMATOS_VALIDOS en __post_init__ (SPEC-S09-H05, DIF-04-10): hoy no es
+    explotable (la UI solo ofrece esos 3 valores), pero un valor invalido
+    pasado programaticamente fallaba tarde y sin mensaje claro, con el
+    ValueError generico de Path.with_suffix()."""
     ancho: int
     alto: int
     calidad: int
     formato: str = "jpg"
+
+    def __post_init__(self) -> None:
+        if self.formato not in FORMATOS_VALIDOS:
+            raise ValueError(
+                f"formato invalido: {self.formato!r} (validos: {sorted(FORMATOS_VALIDOS)})"
+            )
 
 
 SOCIAL = Tamano(ancho=LADO_LARGO_REDES, alto=1920, calidad=88)
