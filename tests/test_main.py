@@ -43,3 +43,22 @@ def test_main_fija_nombre_de_aplicacion(qtbot: QtBot):
 
         assert QApplication.applicationName() == "Darktable Zero Click"
         assert QApplication.applicationDisplayName() == "Darktable Zero Click"
+
+
+def test_main_fija_icono_de_aplicacion(qtbot: QtBot):
+    """H-02: setWindowIcon da icono también en modo dev y en el dock (D2 de
+    Planning 05), no solo en el .app empaquetado."""
+    from pathlib import Path
+    from unittest.mock import patch
+
+    from PySide6.QtWidgets import QApplication
+
+    from utils.resultado import Success
+
+    with patch("view.main.detectar_darktable") as mock_detectar:
+        mock_detectar.return_value = Success(Path("/mock/darktable-cli"))
+
+        app = iniciar_app(test_mode=True)
+        qtbot.addWidget(app)
+
+        assert not QApplication.windowIcon().isNull()
