@@ -11,13 +11,13 @@ y robustez de E/S del backlog diferido en AUDIT_11/AUDIT_12.
 
 ## Estado General
 
-Sprint 09 (Fase H): `[██████████████........]` 33% (2/6 SPECs)
+Sprint 09 (Fase H): `[█████████████████████.]` 50% (3/6 SPECs)
 
 | SPEC | Total | Completados |
 |------|:-----:|:-----------:|
 | H-01 — Identidad (nombre) | 1 | 1 |
 | H-04 — Previews responsivos | 1 | 1 |
-| H-03 — Ventana acotada a pantalla | 1 | 0 |
+| H-03 — Ventana acotada a pantalla | 1 | 1 |
 | H-02 — Icono | 1 | 0 |
 | H-05 — Robustez de E/S | 1 | 0 |
 | H-06 — Cierres baratos (opcional) | 1 | 0 |
@@ -47,6 +47,8 @@ cambio de código, solo del entorno de desarrollo local.
 | 2026-07-20 | Fix (verificación visual real, 13") | La verificación real en la Mac de 13" mostró un bug no capturado por los tests: `columna` (contenedor de cada panel en `_panel()`) se quedaba en `SizePolicy.Preferred` y no reclamaba el espacio sobrante ante `layout_paneles`, dejándolo como relleno en vez de dárselo al `QLabel` `Ignored`. Corregido con `columna.setSizePolicy(Expanding, Expanding)` — commits `a042a80` (RED, reproduce el bug: alto no crecía), `5994f54` (GREEN) | +1 |
 | 2026-07-20 | Ajuste (mismo hallazgo visual) | Intento de darle más ancho al visor: proporción visor:panel-controles subida de 1:2 a 1:3 en `layout_principal` (`app.py`) — commits `2a547b1` (RED), `30fa1fc` (GREEN) | +1 |
 | 2026-07-20 | Hallazgo (verificación visual real, 13", tras el ajuste de proporción) | **El ajuste de proporción no fue suficiente**: el usuario confirmó en su Mac de 13" que la imagen sigue sin cambio sustancial de tamaño, más chica que con el `TAMANO_PANEL=720` fijo de antes de H-04. Causa: el `TAMANO_PANEL` viejo forzaba hasta 720×720px *sin importar la ventana* (eso era el bug de desborde); ahora el tamaño depende del espacio real, y en la ventana `1000×700` actual (sin H-03) ese espacio real —descontando chrome + 2 paneles lado a lado— es menor a 720px. **No es un defecto de la lógica de escalado** (probada y correcta, criterios de la SPEC H-04 cumplidos) — es que la ventana actual no alcanza. Registrado como **DIF-05-02** en Planning 05, con ajuste explícitamente pendiente (no descartado): retomar después de H-03 (más espacio real por defecto) y, si no alcanza, evaluar apilar Original/Editada en vertical en vez de lado a lado (las fotos objetivo del proyecto son verticales 9:16) | 0 (sin cambio de código — decisión de alcance) |
+
+| 2026-07-21 | SPEC-S09-H03 | `_tamano_acotado()` (función pura) + `_ajustar_tamano_a_pantalla()` en `view/app.py`: `resize(min(deseado=1400x900, 90% de availableGeometry()))`, centrada, `setMinimumSize(1000, 640)` como piso. Reemplaza el `resize(1000, 700)` fijo — commits `e421515` (RED), `bf5c3f6` (GREEN). **Verificado visualmente en la Mac de 13" real**: ventana abrió en `1296×768` (antes fija en `1000×700`), centrada, sin tocar bordes — mejora directa sobre DIF-05-02 (más aire para los paneles), aunque esa sigue diferida para revisión más profunda | +4 |
 
 ## Auditorías
 
