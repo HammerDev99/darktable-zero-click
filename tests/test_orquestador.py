@@ -344,6 +344,22 @@ def test_tamano_formato_default_es_jpg():
     assert Tamano(ancho=1, alto=1, calidad=1).formato == "jpg"
 
 
+# --- SPEC-S09-H05 (DIF-04-10): Tamano.formato validado en __post_init__ ---
+
+def test_tamano_formato_valido_no_lanza():
+    for formato in ("jpg", "png", "tif"):
+        Tamano(ancho=1, alto=1, calidad=1, formato=formato)
+
+
+def test_tamano_formato_invalido_lanza_value_error():
+    """Falla temprano y claro en el constructor (Regla 7 de CLAUDE.md), en vez
+    de fallar tarde con un ValueError críptico de Path.with_suffix() al
+    invocar procesar_imagen()."""
+    import pytest
+    with pytest.raises(ValueError, match="formato"):
+        Tamano(ancho=1, alto=1, calidad=1, formato="tiff")
+
+
 def _stub_subprocess_graba_comando(comandos_capturados):
     """subprocess.run falso: registra el comando y crea el archivo que
     darktable-cli habria producido (agregando la extension al arg de salida,
