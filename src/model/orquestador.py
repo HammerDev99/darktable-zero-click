@@ -210,6 +210,30 @@ def _mensaje_con_aviso(salida: Path, tamano: Tamano) -> str:
     return mensaje
 
 
+def _flags_comunes(tamano: Tamano, configdir: str) -> list[str]:
+    """Flags de darktable-cli compartidas por procesar_imagen() y
+    _ejecutar_grupo() (SPEC-S09-H06, DIF-04-09): ambas invocan el mismo
+    binario con la misma politica de resolucion/calidad/color, solo cambia
+    el modo (archivo vs carpeta) y las rutas que lo preceden en el comando."""
+    flags_formato = [] if tamano.formato == "jpg" else ["--out-ext", tamano.formato]
+    return [
+        "--width", str(tamano.ancho),
+        "--height", str(tamano.alto),
+        # Politica de resolucion: NUNCA escalar hacia arriba — inventar pixeles
+        # degrada la calidad. Si la fuente es menor al objetivo, se exporta tal
+        # cual y se avisa (ver chequeo post-export).
+        "--upscale", "false",
+        *flags_formato,
+        "--core",
+        "--configdir", configdir,
+        "--library", ":memory:",
+        "--conf", f"plugins/imageio/format/jpeg/quality={tamano.calidad}",
+        "--conf", "plugins/darkroom/workflow=scene-referred (sigmoid)",
+        "--conf", f"plugins/darkroom/lut3d/def_path={DIR_LUTS}",
+        "--conf", "opencl=FALSE",
+    ]
+
+
 def procesar_imagen(entrada: Path, salida: Path, look: Look, hilos_omp: int,
                     tamano: Tamano, darktable_cli: Path) -> tuple[Path, bool, str]:
     # Normalizado a la extension real que va a producir (SPEC-S08-G04): si el
@@ -225,32 +249,14 @@ def procesar_imagen(entrada: Path, salida: Path, look: Look, hilos_omp: int,
     configdir = tempfile.mkdtemp(prefix="dt_zeroclick_")
     # darktable-cli AGREGA --out-ext al nombre dado, no lo reemplaza (Planning
     # 04, spike): "foto" + --out-ext png -> "foto.png", nunca "foto.png.png".
-    if tamano.formato == "jpg":
-        argumento_salida = salida
-        flags_formato: list[str] = []
-    else:
-        argumento_salida = salida.with_suffix("")
-        flags_formato = ["--out-ext", tamano.formato]
+    argumento_salida = salida if tamano.formato == "jpg" else salida.with_suffix("")
 
     comando = [
         str(darktable_cli),
         str(entrada),
         str(look.xmp_para(entrada)),
         str(argumento_salida),
-        "--width", str(tamano.ancho),
-        "--height", str(tamano.alto),
-        # Politica de resolucion: NUNCA escalar hacia arriba — inventar pixeles
-        # degrada la calidad. Si la fuente es menor al objetivo, se exporta tal
-        # cual y se avisa (ver chequeo post-export).
-        "--upscale", "false",
-        *flags_formato,
-        "--core",
-        "--configdir", configdir,
-        "--library", ":memory:",
-        "--conf", f"plugins/imageio/format/jpeg/quality={tamano.calidad}",
-        "--conf", "plugins/darkroom/workflow=scene-referred (sigmoid)",
-        "--conf", f"plugins/darkroom/lut3d/def_path={DIR_LUTS}",
-        "--conf", "opencl=FALSE",
+        *_flags_comunes(tamano, configdir),
     ]
     env = os.environ | {"OMP_NUM_THREADS": str(hilos_omp)}
 
@@ -337,23 +343,12 @@ def _ejecutar_grupo(
             (dir_entrada / f"{temp_stem}{entrada.suffix}.xmp").write_bytes(xmp_origen.read_bytes())
             nombres[temp_stem] = (entrada, salida_norm)
 
-        flags_formato = ["--out-ext", tamano.formato] if tamano.formato != "jpg" else []
         configdir = tempfile.mkdtemp(prefix="dt_zeroclick_")
         comando = [
             str(darktable_cli),
             str(dir_entrada),
             str(dir_salida_tmp),
-            "--width", str(tamano.ancho),
-            "--height", str(tamano.alto),
-            "--upscale", "false",
-            *flags_formato,
-            "--core",
-            "--configdir", configdir,
-            "--library", ":memory:",
-            "--conf", f"plugins/imageio/format/jpeg/quality={tamano.calidad}",
-            "--conf", "plugins/darkroom/workflow=scene-referred (sigmoid)",
-            "--conf", f"plugins/darkroom/lut3d/def_path={DIR_LUTS}",
-            "--conf", "opencl=FALSE",
+            *_flags_comunes(tamano, configdir),
         ]
         env = os.environ | {"OMP_NUM_THREADS": str(hilos_omp)}
 
