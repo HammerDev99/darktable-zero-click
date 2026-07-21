@@ -170,6 +170,38 @@ def test_visor_panel_tiene_minimo_razonable(qtbot: QtBot):
     cola.apagar()
 
 
+def test_visor_paneles_crecen_con_la_ventana(qtbot: QtBot, tmp_path: Path):
+    """Bug real detectado en verificación visual (Planning 05, H-04): sin
+    Expanding en el contenedor de cada panel (`columna` dentro de _panel()),
+    el QLabel de imagen se queda en su tamaño mínimo aunque la ventana crezca
+    — el espacio sobrante queda como relleno en vez de dárselo a la imagen."""
+    from PySide6.QtWidgets import QApplication
+
+    cola = ColaPreviews(workers=1)
+    visor = VisorComparativo(cola)
+    qtbot.addWidget(visor)
+    visor.show()
+
+    foto = tmp_path / "foto.jpg"
+    pix = QPixmap(400, 200)
+    pix.fill(QColor("blue"))
+    pix.save(str(foto), "JPG")
+    look = _mock_look(tmp_path)
+    visor.cargar_preview(foto, look, dt_cli=Path("/dummy/darktable-cli"), dir_cache=tmp_path)
+
+    visor.resize(300, 300)
+    QApplication.processEvents()
+    chico = visor.lbl_original.size()
+
+    visor.resize(1200, 900)
+    QApplication.processEvents()
+    grande = visor.lbl_original.size()
+
+    assert grande.width() > chico.width()
+    assert grande.height() > chico.height()
+    cola.apagar()
+
+
 def test_visor_preview_reescala_al_redimensionar_el_label(qtbot: QtBot):
     """H-04: la imagen sigue el tamaño real del label (KeepAspectRatio), no
     un valor fijo — verifica la causa raíz del desborde documentada en
