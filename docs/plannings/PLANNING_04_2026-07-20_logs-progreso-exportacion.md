@@ -55,6 +55,11 @@ de este Planning, por ser un bug de correctness activo, no una mejora): los
 | G-05 | Selección de carpeta de exportación — **`[x]` hecho, 2026-07-20** | Botón junto a "Procesar Lote" (`QFileDialog.getExistingDirectory`), guardado en `QSettings`; `_procesar_lote()` usa la carpeta elegida (default: `DIR_SALIDA` si nunca se eligió una) | Bajo | Bajo |
 | G-06 | Selección de resolución de exportación — **`[x]` hecho, 2026-07-20** | `QComboBox` "Redes (1080×1920)" / "Completa (resolución original)" junto al botón de Procesar Lote, mapeado a `SOCIAL`/`COMPLETO` de `model.orquestador`; se pasa a `ejecutar_lote()` en vez del `SOCIAL` fijo anterior | Bajo | Bajo |
 
+**Fase G cerrada, 2026-07-20**: los 6 SPECs implementados y auditados con el
+protocolo de 8 puntos (G-01/G-05/G-06 en [AUDIT_11](../validate/AUDIT_11_2026-07-20_GATE_G2_LOGS_Y_EXPORTACION.md),
+G-02/G-03/G-04 en [AUDIT_12](../validate/AUDIT_12_2026-07-20_GATE_G3_CIERRE_FASE_G.md)).
+Sprint 08 COMPLETADO.
+
 ## Análisis de Riesgos
 
 | Riesgo | Impacto | Mitigación |
@@ -75,6 +80,9 @@ de este Planning, por ser un bug de correctness activo, no una mejora): los
 | DIF-04-06 | Registrar el **cierre** de la app en el log (el arranque ya se registra) | Requiere enganchar `QApplication.aboutToQuit`, que no cubre terminación abrupta (crash, SIGKILL): una marca de cierre que a veces falta puede engañar más que ayudar al diagnosticar. Decidir primero si se quiere "cierre limpio" explícito o una heurística de sesión huérfana (Gate G2, AUDIT_11) |
 | DIF-04-07 | Robustez de E/S: `configurar_logging()` y `_procesar_lote()` no capturan `OSError` al crear directorios | Si el directorio de logs o la carpeta de salida no se pueden crear (permisos, disco lleno, ruta de `QSettings` ya borrada), la excepción sube sin mensaje al usuario. Riesgo bajo en uso normal, pero relevante para el `.app` distribuido. Hallazgo de `security-scanner` en Gate G2 (AUDIT_11) |
 | DIF-04-08 | Validar la carpeta de `QSettings` al restaurarla | Hoy se restaura sin comprobar que siga existiendo o sea escribible; el fallo aparece recién al procesar. Hallazgo de `security-scanner` en Gate G2 (AUDIT_11) |
+| DIF-04-09 | Extraer `_flags_comunes(tamano, configdir)` para eliminar ~12 líneas de flags de `darktable-cli` duplicadas entre `procesar_imagen()` y `_ejecutar_grupo()` | Duplicación real pero de infraestructura (no política de negocio); confirmada de forma convergente por 3 sub-agentes en Gate G3 (AUDIT_12), pero de bajo riesgo si diverge |
+| DIF-04-10 | Validar `Tamano.formato` contra una whitelist en `__post_init__` | Hoy no es explotable (la UI solo ofrece 3 valores fijos), pero un valor inválido pasado programáticamente falla tarde (`ValueError` de `Path.with_suffix`) en vez de fallar claro en el constructor, como pide la Regla 7 de CLAUDE.md. Hallazgo de `security-auditor` en Gate G3 (AUDIT_12) |
+| DIF-04-11 | `_exportar_foto_actual()` no captura excepciones dentro de su `tarea()` en hilo — mismo patrón preexistente que `_procesar_lote()` (DIF-04-04) | Si `procesar_imagen` lanza, el hilo muere en silencio y el botón queda deshabilitado sin aviso al usuario. Comparte causa raíz con DIF-04-04: resolver ambos juntos al extraer la orquestación asíncrona a `controller/`. Hallazgo de `code-reviewer` en Gate G3 (AUDIT_12) |
 
 ## Esfuerzo Total
 

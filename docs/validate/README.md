@@ -51,3 +51,4 @@ binario** (el struct del XMP coincide con lo que darktable espera) y
 | 09 | 2026-07-20 | Gate F6: migración a `src/` MVC + comparación lado a lado (cierre Sprint 06) | APROBADO |
 | 10 | 2026-07-20 | Gate G1: logs y exportación parcial (Sprint 08, SPECs G-01/G-05/G-06) | APROBADO — **superada por AUDIT_11** |
 | 11 | 2026-07-20 | Gate G2: re-auditoría del mismo alcance — 3 DEFECTOS que G1 no detectó, corregidos con TDD | APROBADO (87.5%) |
+| 12 | 2026-07-20 | Gate G3: cierre de Fase G (Sprint 08, SPECs G-02/G-03/G-04) — 1 DEFECTO (limpieza de temporales en `_ejecutar_grupo`), corregido con TDD | APROBADO (87.5%) — **cierra la Fase G** |

@@ -1,6 +1,8 @@
 # Sprint 08 — Logs internos, progreso de renderizado y exportación flexible
 
 **Fecha inicio**: 2026-07-20
+**Fecha cierre**: 2026-07-20
+**Estado**: COMPLETADO — ver [AUDIT_12](../validate/AUDIT_12_2026-07-20_GATE_G3_CIERRE_FASE_G.md)
 **Objetivo**: Registro interno del procesamiento en segundo plano, progreso
 intuitivo en el visor (módulos aplicados + indicador honesto), evaluación y
 mejora del renderizado de lotes, exportación individual multi-formato, y
@@ -10,11 +12,8 @@ selección de carpeta/resolución de exportación desde la UI.
 
 ## Estado General
 
-Sprint 08 (Fase G): `[██████████████████████████████████████████]` 100% (6/6 SPECs)
+Sprint 08 (Fase G): `[██████████████████████████████████████████]` 100% (6/6 SPECs) — **COMPLETADO**
 (G-00 ya resuelto fuera de este sprint, no cuenta en el total — ver Planning 04)
-**Nota**: los 6 SPECs están implementados y verificados individualmente; falta
-el gate final de cierre de Fase G (consolidación, ver Tarea "Cierre Fase G" y
-la nota al pie de AUDIT_11) antes de dar la fase por cerrada formalmente.
 
 | SPEC | Total | Completados |
 |------|:-----:|:-----------:|
@@ -42,23 +41,26 @@ la nota al pie de AUDIT_11) antes de dar la fase por cerrada formalmente.
 | 2026-07-20 | SPEC-S08-G02 | `modulos_de_look()` + barra indeterminada en `VisorComparativo` — commit `2535f39` (RED), `74225d2` (GREEN), `9a4679c` (fix word-wrap tras verificación visual) | +11 |
 | 2026-07-20 | SPEC-S08-G04 | `Tamano.formato` + `--out-ext` en `procesar_imagen` — commit `2682f9c` (RED), `5c1db8f` (GREEN modelo); botón "Exportar foto actual" + combo JPEG/PNG/TIFF en `ZeroClickApp`, reusa `procesar_imagen()` directo sin pasar por `ejecutar_lote` — commit `2ad9e80` (RED+GREEN UI) | +8 |
 | 2026-07-20 | SPEC-S08-G03 | `_ejecutar_grupo()`: agrupa `ejecutar_lote()` por `look.slug`, una invocación de `darktable-cli` en modo carpeta por grupo (sidecars `<archivo>.<ext>.xmp`), `MAX_WORKERS` paraleliza entre grupos — commit `d7e8e35` (RED+GREEN) | +10 |
+| 2026-07-20 | AUDIT_12 (Act) | Corrección de 1 DEFECTO del Gate G3: `_ejecutar_grupo()` no limpiaba `dir_grupo` en caminos de excepción (preparación del grupo o movido final) — más deduplicación del aviso de dimensiones y nombrado de la constante de timeout — commit `299abbb` | +2 |
 
 ## Auditorías
 
 | Gate | Documento | Alcance | Veredicto |
 |---|---|---|---|
 | G1 | [AUDIT_10](../validate/AUDIT_10_2026-07-20_GATE_G1_LOGS_Y_EXPORTACION.md) | G-01, G-05, G-06 | APROBADO — **superada por AUDIT_11**: auditó contra un enunciado de SPEC ya recortado y no ejecutó los criterios, por lo que declaró 0 defectos donde había 3 |
-| G2 | [AUDIT_11](../validate/AUDIT_11_2026-07-20_GATE_G2_LOGS_Y_EXPORTACION.md) | G-01, G-05, G-06 (re-auditoría) | APROBADO — 87.5%, 3 DEFECTOS corregidos con TDD dentro del gate. **No cierra la Fase G** (faltan G-02/G-03/G-04) |
+| G2 | [AUDIT_11](../validate/AUDIT_11_2026-07-20_GATE_G2_LOGS_Y_EXPORTACION.md) | G-01, G-05, G-06 (re-auditoría) | APROBADO — 87.5%, 3 DEFECTOS corregidos con TDD dentro del gate. No cerró la Fase G (faltaban G-02/G-03/G-04) |
+| G3 | [AUDIT_12](../validate/AUDIT_12_2026-07-20_GATE_G3_CIERRE_FASE_G.md) | G-02, G-03, G-04 | APROBADO — 87.5%, 1 DEFECTO corregido con TDD dentro del gate. **Cierra la Fase G** (6/6 SPECs) |
 
 ## Métricas de Verificación
 
-| Métrica | Pre-Sprint | Actual (6/6 SPECs) | Delta |
+| Métrica | Pre-Sprint | Final (6/6 SPECs + Act de AUDIT_12) | Delta |
 |---------|:----------:|:-----------:|:-----:|
-| Tests | 60 | 100 | +40 |
+| Tests | 60 | 102 | +42 |
 | `ruff check` | limpio | limpio | — |
 | `mypy` | limpio | limpio | — |
 
-**Auditoría Parcial**: [AUDIT_10](../validate/AUDIT_10_2026-07-20_GATE_G1_LOGS_Y_EXPORTACION.md) (Aprobado, validando G-01 y G-05/G-06).
+**Cierre**: los 6 SPECs de la Fase G están implementados y auditados de punta
+a punta — ver tabla de Auditorías arriba (G1/G2 en AUDIT_11, G3 en AUDIT_12).
 
 ---
 
