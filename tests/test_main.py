@@ -20,6 +20,25 @@ def test_main_inicializa_app(qtbot: QtBot):
         qtbot.addWidget(app)
         
         # Verificamos integración
-        assert app.windowTitle() == "Zero-Click"
+        assert app.windowTitle() == "Darktable Zero Click"
         # Debe tener el layout principal configurado (selector + panel + visor)
         assert app.centralWidget() is not None
+
+
+def test_main_fija_nombre_de_aplicacion(qtbot: QtBot):
+    """H-01: el nombre visible en menú/dock debe ser 'Darktable Zero Click',
+    no el nombre de carpeta/proceso (bug real observado en modo dev)."""
+    from pathlib import Path
+    from unittest.mock import patch
+
+    from PySide6.QtWidgets import QApplication
+    from utils.resultado import Success
+
+    with patch("view.main.detectar_darktable") as mock_detectar:
+        mock_detectar.return_value = Success(Path("/mock/darktable-cli"))
+
+        app = iniciar_app(test_mode=True)
+        qtbot.addWidget(app)
+
+        assert QApplication.applicationName() == "Darktable Zero Click"
+        assert QApplication.applicationDisplayName() == "Darktable Zero Click"

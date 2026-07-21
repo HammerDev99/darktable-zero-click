@@ -18,7 +18,7 @@ def _jpeg_sintetico(ancho: int, alto: int) -> bytes:
 def test_app_instantiation(qtbot: QtBot):
     app = ZeroClickApp(None)
     qtbot.addWidget(app)
-    assert app.windowTitle() == "Zero-Click"
+    assert app.windowTitle() == "Darktable Zero Click"
 
 
 def test_selector_instantiation(qtbot: QtBot):
