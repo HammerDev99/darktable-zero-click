@@ -81,6 +81,33 @@ def test_configurar_logging_no_duplica_handlers_en_llamadas_repetidas(tmp_path, 
     assert total_tras_primera == total_tras_segunda
 
 
+def test_configurar_logging_no_revienta_si_no_puede_crear_directorio(tmp_path, monkeypatch):
+    """SPEC-S09-H05 (DIF-04-07): si el directorio de logs no se puede crear
+    (permisos, disco lleno, ruta bloqueada), la app debe seguir arrancando
+    con logging solo a consola en vez de crashear antes de mostrar la UI —
+    configurar_logging() se llama antes de instanciar QApplication."""
+    bloqueado = tmp_path / "bloqueado"
+    bloqueado.write_text("esto es un archivo, no un directorio")
+    monkeypatch.setattr(
+        "utils.logging_config.obtener_dir_logs", lambda sistema=None: bloqueado / "logs"
+    )
+    logger = logging.getLogger("zeroclick")
+    logger.handlers.clear()
+
+    resultado = configurar_logging()  # no debe lanzar
+
+    handlers_consola = [
+        h for h in resultado.handlers
+        if isinstance(h, logging.StreamHandler)
+        and not isinstance(h, logging.handlers.RotatingFileHandler)
+    ]
+    assert len(handlers_consola) == 1
+    handlers_archivo = [
+        h for h in resultado.handlers if isinstance(h, logging.handlers.RotatingFileHandler)
+    ]
+    assert len(handlers_archivo) == 0
+
+
 def test_configurar_logging_registra_el_arranque_de_sesion(tmp_path, monkeypatch):
     """AUDIT_11 / DEFECTO-03: el Planning 04 pedia registrar el arranque de la
     app. Sin una marca de inicio, un archivo rotado deja lineas de varias
