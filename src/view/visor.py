@@ -70,6 +70,13 @@ class _LabelEscalable(QLabel):
 def _panel(titulo: str) -> tuple[QWidget, QLabel, _LabelEscalable]:
     """Columna con título + imagen escalable. Devuelve (columna, lbl_titulo, lbl_imagen)."""
     columna = QWidget()
+    # SizePolicy.Ignored en lbl_imagen no basta: por defecto columna es
+    # Preferred, y un widget Preferred no reclama el espacio sobrante ante
+    # su padre (layout_paneles) — Qt lo deja como relleno en vez de dárselo
+    # al hijo Ignored. Expanding aquí es lo que propaga el reclamo de
+    # espacio hacia arriba (bug real detectado en verificación visual,
+    # Planning 05 H-04).
+    columna.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
     layout = QVBoxLayout(columna)
     lbl_titulo = QLabel(titulo)
     lbl_titulo.setAlignment(Qt.AlignmentFlag.AlignCenter)
