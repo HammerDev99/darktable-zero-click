@@ -1,8 +1,14 @@
 """Módulo principal de la aplicación."""
 
+import logging
+import os
+from pathlib import Path
+
 from PySide6.QtCore import QRect, QSize, Signal
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import QMainWindow
+
+from utils.logging_config import NOMBRE_LOGGER
 
 # H-03 (Planning 05, D4): tamaño inicial = min(deseado, 90% de lo disponible)
 # para que la ventana nunca se abra fuera de la pantalla, con un piso usable
@@ -32,6 +38,11 @@ class ZeroClickApp(QMainWindow):
     _progreso_foto = Signal(bool, str)
     _lote_terminado = Signal(int, int)
     _foto_exportada = Signal(bool, str)
+    # SPEC-S09-H05 (DIF-04-11): excepcion no prevista dentro de tarea() en el
+    # hilo de lote/exportar. No reemplaza las señales de arriba (esas son el
+    # camino esperado de éxito/error de negocio) — esta es la red de
+    # seguridad para que un fallo no documentado no muera en silencio.
+    _error_inesperado = Signal(str)
 
     def __init__(self, dt_cli):
         super().__init__()
@@ -44,11 +55,23 @@ class ZeroClickApp(QMainWindow):
         self.setWindowTitle("Darktable Zero Click")
 
         # Carpeta de salida: None = usar DIR_SALIDA por defecto. Se restaura
-        # de QSettings si el usuario ya eligio una en una sesion anterior.
+        # de QSettings si el usuario ya eligio una en una sesion anterior —
+        # validada (SPEC-S09-H05, DIF-04-08): si la borraron o ya no es
+        # escribible entre sesiones, se ignora en vez de heredarla rota (el
+        # fallo aparecia recien al procesar).
         from PySide6.QtCore import QSettings
         self._settings = QSettings("ZeroClick", "ZeroClick")
         carpeta_guardada = self._settings.value("carpeta_salida", None)
-        self.carpeta_salida: Path | None = Path(carpeta_guardada) if carpeta_guardada else None
+        self.carpeta_salida: Path | None = None
+        if carpeta_guardada:
+            ruta_guardada = Path(carpeta_guardada)
+            if ruta_guardada.is_dir() and os.access(ruta_guardada, os.W_OK):
+                self.carpeta_salida = ruta_guardada
+            else:
+                logging.getLogger(NOMBRE_LOGGER).warning(
+                    f"Carpeta de salida guardada ya no es valida ({ruta_guardada}), "
+                    "usando la de por defecto."
+                )
 
         # Central widget and layout
         from PySide6.QtWidgets import QComboBox, QHBoxLayout, QPushButton, QVBoxLayout, QWidget
@@ -125,6 +148,7 @@ class ZeroClickApp(QMainWindow):
         self._progreso_foto.connect(self._on_progreso_foto)
         self._lote_terminado.connect(self._on_lote_terminado)
         self._foto_exportada.connect(self._on_foto_exportada)
+        self._error_inesperado.connect(self._on_error_inesperado)
 
     def _foto_seleccionada(self):
         items = self.selector.lista_fotos.selectedItems()
@@ -166,7 +190,8 @@ class ZeroClickApp(QMainWindow):
         look = self.panel_looks.obtener_look_seleccionado()
         tamano = self.combo_resolucion.currentData()
         carpeta_salida = self.carpeta_salida or DIR_SALIDA
-        carpeta_salida.mkdir(parents=True, exist_ok=True)
+        if not self._crear_carpeta_salida(carpeta_salida):
+            return
         trabajos = [(foto, carpeta_salida / f"{foto.stem}_{look.slug}.jpg", look)
                     for foto in fotos]
 
@@ -177,15 +202,49 @@ class ZeroClickApp(QMainWindow):
             self._progreso_foto.emit(exito, mensaje)
 
         def tarea():
-            ok, errores = ejecutar_lote(trabajos, tamano, self.dt_cli, al_completar=al_completar)
-            self._lote_terminado.emit(ok, errores)
+            try:
+                ok, errores = ejecutar_lote(
+                    trabajos, tamano, self.dt_cli, al_completar=al_completar
+                )
+                self._lote_terminado.emit(ok, errores)
+            except Exception as e:
+                self._error_inesperado.emit(f"Fallo inesperado procesando el lote:\n{e}")
 
         threading.Thread(target=tarea, daemon=True).start()
         self._dialogo_lote.exec()
 
+    def _crear_carpeta_salida(self, carpeta: Path) -> bool:
+        """True si la carpeta existe o se creó; False si falló (ya avisó al
+        usuario). SPEC-S09-H05, DIF-04-07: antes el OSError salía sin
+        mensaje del slot de Qt (AUDIT_11 / security-scanner)."""
+        from PySide6.QtWidgets import QMessageBox
+
+        try:
+            carpeta.mkdir(parents=True, exist_ok=True)
+            return True
+        except OSError as e:
+            QMessageBox.critical(
+                self, "No se pudo crear la carpeta de salida",
+                f"No se pudo crear ni acceder a:\n{carpeta}\n\n{e}"
+            )
+            return False
+
     def _on_progreso_foto(self, exito: bool, mensaje: str):
         if self._dialogo_lote is not None:
             self._dialogo_lote.foto_procesada(exito, mensaje)
+
+    def _on_error_inesperado(self, mensaje: str):
+        """SPEC-S09-H05, DIF-04-11: red de seguridad para una excepción no
+        prevista dentro de tarea() en el hilo de lote/exportar — sin esto el
+        hilo moría en silencio y el botón quedaba deshabilitado para siempre."""
+        from PySide6.QtWidgets import QMessageBox
+
+        self.btn_procesar.setEnabled(True)
+        self.btn_exportar_foto.setEnabled(True)
+        if self._dialogo_lote is not None:
+            self._dialogo_lote.reject()
+            self._dialogo_lote = None
+        QMessageBox.critical(self, "Error inesperado", mensaje)
 
     def _on_lote_terminado(self, ok: int, errores: int):
         from PySide6.QtWidgets import QMessageBox
@@ -229,15 +288,21 @@ class ZeroClickApp(QMainWindow):
         tamano = dataclasses.replace(self.combo_resolucion.currentData(), formato=formato)
 
         carpeta_salida = self.carpeta_salida or DIR_SALIDA
-        carpeta_salida.mkdir(parents=True, exist_ok=True)
+        if not self._crear_carpeta_salida(carpeta_salida):
+            return
         salida = carpeta_salida / f"{foto.stem}_{look.slug}.{formato}"
 
         self.btn_exportar_foto.setEnabled(False)
         hilos_omp = os.cpu_count() or 4
 
         def tarea():
-            _, exito, mensaje = procesar_imagen(foto, salida, look, hilos_omp, tamano, self.dt_cli)
-            self._foto_exportada.emit(exito, mensaje)
+            try:
+                _, exito, mensaje = procesar_imagen(
+                    foto, salida, look, hilos_omp, tamano, self.dt_cli
+                )
+                self._foto_exportada.emit(exito, mensaje)
+            except Exception as e:
+                self._error_inesperado.emit(f"Fallo inesperado exportando la foto:\n{e}")
 
         threading.Thread(target=tarea, daemon=True).start()
 
