@@ -636,3 +636,68 @@ def test_ejecutar_grupo_reporta_fallo_por_foto_si_no_se_genera_su_archivo(tmp_pa
 
     resultados_por_nombre = {e.name: exito for e, exito, _m in resultados}
     assert resultados_por_nombre == {"ok.jpg": True, "falla.jpg": False}
+
+
+def _espiar_mkdtemp(monkeypatch, dirs_creados):
+    """Envuelve tempfile.mkdtemp para registrar cada carpeta temporal creada
+    (necesario porque dir_grupo es una variable local de _ejecutar_grupo, sin
+    forma de leerla desde fuera cuando la funcion termina con una excepcion)."""
+    mkdtemp_original = orquestador.tempfile.mkdtemp
+
+    def _mkdtemp_espia(*args, **kwargs):
+        ruta = mkdtemp_original(*args, **kwargs)
+        dirs_creados.append(Path(ruta))
+        return ruta
+
+    monkeypatch.setattr(orquestador.tempfile, "mkdtemp", _mkdtemp_espia)
+
+
+def test_ejecutar_grupo_limpia_directorio_temporal_si_falla_antes_de_invocar_darktable(
+    tmp_path, monkeypatch
+):
+    """DEFECTO (AUDIT_12): si preparar una foto del grupo falla (aqui: el XMP
+    de origen no existe) antes de llegar a invocar darktable-cli, dir_grupo no
+    debe quedar huerfano en el temporal del sistema — antes de este fix, la
+    limpieza vivia fuera de todo try/finally que cubriera ese tramo."""
+    xmp_inexistente = tmp_path / "no_existe.xmp"
+    look = Look(tipo="escena", slug="dummy", etiqueta="Dummy",
+                xmp_raw=xmp_inexistente, xmp_jpg=xmp_inexistente)
+
+    foto = tmp_path / "a.jpg"
+    foto.write_bytes(b"origen")
+    grupo = [(foto, tmp_path / "a_out.jpg", look)]
+
+    dirs_creados: list[Path] = []
+    _espiar_mkdtemp(monkeypatch, dirs_creados)
+
+    with pytest.raises(FileNotFoundError):
+        orquestador._ejecutar_grupo(grupo, SOCIAL, Path("/usr/bin/darktable-cli"), 2)
+
+    dir_grupo = next(d for d in dirs_creados if "grupo" in d.name)
+    assert not dir_grupo.exists(), "dir_grupo quedo huerfano tras la excepcion"
+
+
+def test_ejecutar_grupo_limpia_directorio_temporal_si_falla_el_movido_final(tmp_path, monkeypatch):
+    """DEFECTO (AUDIT_12): si mover el archivo producido al destino final falla
+    (permisos, disco lleno...), dir_grupo tampoco debe quedar huerfano."""
+    xmp = tmp_path / "look.xmp"
+    xmp.write_bytes(b"xmp")
+    look = Look(tipo="escena", slug="dummy", etiqueta="Dummy", xmp_raw=xmp, xmp_jpg=xmp)
+
+    foto = tmp_path / "a.jpg"
+    foto.write_bytes(b"origen")
+    grupo = [(foto, tmp_path / "a_out.jpg", look)]
+
+    dirs_creados: list[Path] = []
+    _espiar_mkdtemp(monkeypatch, dirs_creados)
+    monkeypatch.setattr(orquestador.subprocess, "run", _stub_subprocess_carpeta_ok())
+    monkeypatch.setattr(
+        orquestador.shutil, "move",
+        lambda *a, **k: (_ for _ in ()).throw(OSError("permiso denegado simulado")),
+    )
+
+    with pytest.raises(OSError):
+        orquestador._ejecutar_grupo(grupo, SOCIAL, Path("/usr/bin/darktable-cli"), 2)
+
+    dir_grupo = next(d for d in dirs_creados if "grupo" in d.name)
+    assert not dir_grupo.exists(), "dir_grupo quedo huerfano tras fallar el movido final"

@@ -62,6 +62,8 @@ MAX_WORKERS = 3
 # muestra la foto por debajo de su optimo (ver README, "Politica de resolucion").
 LADO_LARGO_REDES = 1080
 
+TIMEOUT_POR_FOTO_SEGUNDOS = 600  # 10 min: generoso para RAW pesados en maquinas lentas
+
 
 @dataclass(frozen=True)
 class Tamano:
@@ -183,6 +185,18 @@ def dimensiones_jpg(ruta: Path) -> tuple[int, int] | None:
         return None
 
 
+def _mensaje_con_aviso(salida: Path, tamano: Tamano) -> str:
+    """Nombre de archivo + aviso si la fuente es menor al objetivo de redes
+    (nunca se escala hacia arriba — ver politica de resolucion en README)."""
+    mensaje = salida.name
+    if tamano.ancho:  # modo social: verificar que la fuente alcanzo el objetivo
+        dims = dimensiones_jpg(salida)
+        if dims and max(dims) < LADO_LARGO_REDES:
+            mensaje += (f"  [AVISO: {dims[0]}x{dims[1]} — la foto original es "
+                        f"menor al objetivo de redes; se exporto sin ampliar]")
+    return mensaje
+
+
 def procesar_imagen(entrada: Path, salida: Path, look: Look, hilos_omp: int,
                     tamano: Tamano, darktable_cli: Path) -> tuple[Path, bool, str]:
     # Normalizado a la extension real que va a producir (SPEC-S08-G04): si el
@@ -230,7 +244,7 @@ def procesar_imagen(entrada: Path, salida: Path, look: Look, hilos_omp: int,
     inicio = time.monotonic()
     try:
         resultado = subprocess.run(comando, capture_output=True, text=True,
-                                   env=env, timeout=600)
+                                   env=env, timeout=TIMEOUT_POR_FOTO_SEGUNDOS)
         duracion = time.monotonic() - inicio
         if resultado.returncode != 0 or not salida.exists():
             detalle = resultado.stderr.strip().splitlines()
@@ -243,20 +257,16 @@ def procesar_imagen(entrada: Path, salida: Path, look: Look, hilos_omp: int,
                 " ".join(comando),
             )
             return entrada, False, mensaje
-        mensaje = salida.name
-        if tamano.ancho:  # modo social: verificar que la fuente alcanzo el objetivo
-            dims = dimensiones_jpg(salida)
-            if dims and max(dims) < LADO_LARGO_REDES:
-                mensaje += (f"  [AVISO: {dims[0]}x{dims[1]} — la foto original es "
-                            f"menor al objetivo de redes; se exporto sin ampliar]")
+        mensaje = _mensaje_con_aviso(salida, tamano)
         # INFO, no DEBUG: generar_preview() llama aqui directo sin pasar por
         # ejecutar_lote(), asi que a nivel DEBUG los previews — la invocacion mas
         # frecuente de darktable en la app — no dejaban ningun rastro (AUDIT_11).
         logger.info("darktable-cli OK en %.1fs para %s", duracion, entrada.name)
         return entrada, True, mensaje
     except subprocess.TimeoutExpired:
-        logger.error("darktable-cli timeout (10 min) para %s", entrada.name)
-        return entrada, False, "timeout (10 min)"
+        mensaje = f"timeout ({TIMEOUT_POR_FOTO_SEGUNDOS // 60} min)"
+        logger.error("darktable-cli %s para %s", mensaje, entrada.name)
+        return entrada, False, mensaje
     finally:
         shutil.rmtree(configdir, ignore_errors=True)
 
@@ -292,82 +302,84 @@ def _ejecutar_grupo(
     if not pendientes:
         return [resultados[e] for e, _s, _lk in grupo]
 
+    # Todo lo que sigue vive bajo dir_grupo (symlinks, sidecars, salidas ya
+    # renderizadas): el try/finally envolvente asegura que se limpie pase lo
+    # que pase, incluso si falla la preparacion de una foto puntual (XMP
+    # faltante, symlink) o el movido final — no solo cuando todo sale bien
+    # (AUDIT_12, DEFECTO de higiene de temporales).
     dir_grupo = Path(tempfile.mkdtemp(prefix="dt_zeroclick_grupo_"))
-    dir_entrada = dir_grupo / "entrada"
-    dir_salida_tmp = dir_grupo / "salida"
-    dir_entrada.mkdir()
-    dir_salida_tmp.mkdir()
-    configdir = tempfile.mkdtemp(prefix="dt_zeroclick_")
-
-    # Nombre temporal unico por indice: evita colisiones si dos fotos de
-    # carpetas distintas comparten el mismo nombre de archivo.
-    nombres: dict[str, tuple[Path, Path]] = {}
-    for i, (entrada, salida_norm, look) in enumerate(pendientes):
-        temp_stem = f"{i:04d}_{entrada.stem}"
-        (dir_entrada / f"{temp_stem}{entrada.suffix}").symlink_to(entrada)
-        xmp_origen = look.xmp_para(entrada)
-        (dir_entrada / f"{temp_stem}{entrada.suffix}.xmp").write_bytes(xmp_origen.read_bytes())
-        nombres[temp_stem] = (entrada, salida_norm)
-
-    flags_formato = ["--out-ext", tamano.formato] if tamano.formato != "jpg" else []
-    comando = [
-        str(darktable_cli),
-        str(dir_entrada),
-        str(dir_salida_tmp),
-        "--width", str(tamano.ancho),
-        "--height", str(tamano.alto),
-        "--upscale", "false",
-        *flags_formato,
-        "--core",
-        "--configdir", configdir,
-        "--library", ":memory:",
-        "--conf", f"plugins/imageio/format/jpeg/quality={tamano.calidad}",
-        "--conf", "plugins/darkroom/workflow=scene-referred (sigmoid)",
-        "--conf", f"plugins/darkroom/lut3d/def_path={DIR_LUTS}",
-        "--conf", "opencl=FALSE",
-    ]
-    env = os.environ | {"OMP_NUM_THREADS": str(hilos_omp)}
-
-    inicio = time.monotonic()
-    mensaje_error_grupo = "no se genero el archivo de salida"
     try:
-        resultado = subprocess.run(comando, capture_output=True, text=True, env=env,
-                                   timeout=600 * len(pendientes))
-        duracion = time.monotonic() - inicio
-        if resultado.returncode != 0:
-            detalle = resultado.stderr.strip().splitlines()
-            mensaje_error_grupo = detalle[-1] if detalle else "error desconocido"
-            logger.error(
-                "darktable-cli (grupo de %d) fallo en %.1fs (codigo %s): %s | comando: %s",
-                len(pendientes), duracion, resultado.returncode, mensaje_error_grupo,
-                " ".join(comando),
-            )
-        else:
-            logger.info("darktable-cli (grupo de %d) OK en %.1fs", len(pendientes), duracion)
-    except subprocess.TimeoutExpired:
-        mensaje_error_grupo = f"timeout ({600 * len(pendientes) // 60} min)"
-        logger.error("darktable-cli (grupo de %d) timeout para %s", len(pendientes),
-                     ", ".join(e.name for e, _s, _lk in pendientes))
+        dir_entrada = dir_grupo / "entrada"
+        dir_salida_tmp = dir_grupo / "salida"
+        dir_entrada.mkdir()
+        dir_salida_tmp.mkdir()
+
+        # Nombre temporal unico por indice: evita colisiones si dos fotos de
+        # carpetas distintas comparten el mismo nombre de archivo.
+        nombres: dict[str, tuple[Path, Path]] = {}
+        for i, (entrada, salida_norm, look) in enumerate(pendientes):
+            temp_stem = f"{i:04d}_{entrada.stem}"
+            (dir_entrada / f"{temp_stem}{entrada.suffix}").symlink_to(entrada)
+            xmp_origen = look.xmp_para(entrada)
+            (dir_entrada / f"{temp_stem}{entrada.suffix}.xmp").write_bytes(xmp_origen.read_bytes())
+            nombres[temp_stem] = (entrada, salida_norm)
+
+        flags_formato = ["--out-ext", tamano.formato] if tamano.formato != "jpg" else []
+        configdir = tempfile.mkdtemp(prefix="dt_zeroclick_")
+        comando = [
+            str(darktable_cli),
+            str(dir_entrada),
+            str(dir_salida_tmp),
+            "--width", str(tamano.ancho),
+            "--height", str(tamano.alto),
+            "--upscale", "false",
+            *flags_formato,
+            "--core",
+            "--configdir", configdir,
+            "--library", ":memory:",
+            "--conf", f"plugins/imageio/format/jpeg/quality={tamano.calidad}",
+            "--conf", "plugins/darkroom/workflow=scene-referred (sigmoid)",
+            "--conf", f"plugins/darkroom/lut3d/def_path={DIR_LUTS}",
+            "--conf", "opencl=FALSE",
+        ]
+        env = os.environ | {"OMP_NUM_THREADS": str(hilos_omp)}
+
+        inicio = time.monotonic()
+        mensaje_error_grupo = "no se genero el archivo de salida"
+        timeout_grupo = TIMEOUT_POR_FOTO_SEGUNDOS * len(pendientes)
+        try:
+            resultado = subprocess.run(comando, capture_output=True, text=True, env=env,
+                                       timeout=timeout_grupo)
+            duracion = time.monotonic() - inicio
+            if resultado.returncode != 0:
+                detalle = resultado.stderr.strip().splitlines()
+                mensaje_error_grupo = detalle[-1] if detalle else "error desconocido"
+                logger.error(
+                    "darktable-cli (grupo de %d) fallo en %.1fs (codigo %s): %s | comando: %s",
+                    len(pendientes), duracion, resultado.returncode, mensaje_error_grupo,
+                    " ".join(comando),
+                )
+            else:
+                logger.info("darktable-cli (grupo de %d) OK en %.1fs", len(pendientes), duracion)
+        except subprocess.TimeoutExpired:
+            mensaje_error_grupo = f"timeout ({timeout_grupo // 60} min)"
+            logger.error("darktable-cli (grupo de %d) timeout para %s", len(pendientes),
+                         ", ".join(e.name for e, _s, _lk in pendientes))
+        finally:
+            shutil.rmtree(configdir, ignore_errors=True)
+
+        for temp_stem, (entrada, salida_norm) in nombres.items():
+            producido = dir_salida_tmp / f"{temp_stem}.{tamano.formato}"
+            if producido.exists():
+                salida_norm.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(producido), str(salida_norm))
+                resultados[entrada] = (entrada, True, _mensaje_con_aviso(salida_norm, tamano))
+            else:
+                resultados[entrada] = (entrada, False, mensaje_error_grupo)
+
+        return [resultados[e] for e, _s, _lk in grupo]
     finally:
-        shutil.rmtree(configdir, ignore_errors=True)
-
-    for temp_stem, (entrada, salida_norm) in nombres.items():
-        producido = dir_salida_tmp / f"{temp_stem}.{tamano.formato}"
-        if producido.exists():
-            salida_norm.parent.mkdir(parents=True, exist_ok=True)
-            shutil.move(str(producido), str(salida_norm))
-            mensaje = salida_norm.name
-            if tamano.ancho:  # modo social: verificar que la fuente alcanzo el objetivo
-                dims = dimensiones_jpg(salida_norm)
-                if dims and max(dims) < LADO_LARGO_REDES:
-                    mensaje += (f"  [AVISO: {dims[0]}x{dims[1]} — la foto original es "
-                                f"menor al objetivo de redes; se exporto sin ampliar]")
-            resultados[entrada] = (entrada, True, mensaje)
-        else:
-            resultados[entrada] = (entrada, False, mensaje_error_grupo)
-
-    shutil.rmtree(dir_grupo, ignore_errors=True)
-    return [resultados[e] for e, _s, _lk in grupo]
+        shutil.rmtree(dir_grupo, ignore_errors=True)
 
 
 def ejecutar_lote(
