@@ -220,6 +220,169 @@ def test_exportar_foto_actual_usa_procesar_imagen_no_ejecutar_lote(
     assert app.btn_exportar_foto.isEnabled()
 
 
+def test_procesar_lote_mkdir_carpeta_salida_falla_avisa_y_no_arranca_hilo(
+    qtbot: QtBot, tmp_path, monkeypatch
+):
+    """SPEC-S09-H05 (DIF-04-07): si la carpeta de salida no se puede crear
+    (permisos, ruta bloqueada), avisar y no arrancar el hilo — antes la
+    excepción salía sin mensaje del slot de Qt (AUDIT_11 / security-scanner)."""
+    avisos = []
+    monkeypatch.setattr(QMessageBox, "critical", lambda *a, **k: avisos.append(a))
+
+    llamadas = []
+    monkeypatch.setattr("model.orquestador.ejecutar_lote", lambda *a, **k: llamadas.append(a))
+
+    app = ZeroClickApp(dt_cli=Path("/dummy/darktable-cli"))
+    qtbot.addWidget(app)
+
+    bloqueado = tmp_path / "bloqueado"
+    bloqueado.write_text("archivo, no directorio")
+    app.carpeta_salida = bloqueado / "salida"
+
+    foto = tmp_path / "foto.jpg"
+    foto.write_bytes(b"data")
+    item = QListWidgetItem("foto.jpg")
+    item.setData(Qt.ItemDataRole.UserRole, str(foto))
+    app.selector.lista_fotos.addItem(item)
+
+    app._procesar_lote()
+
+    assert len(avisos) == 1
+    assert not llamadas
+    assert app.btn_procesar.isEnabled()
+    assert app._dialogo_lote is None
+
+
+def test_exportar_foto_mkdir_carpeta_salida_falla_avisa_y_no_arranca_hilo(
+    qtbot: QtBot, tmp_path, monkeypatch
+):
+    """SPEC-S09-H05 (DIF-04-07), mismo caso para exportar una sola foto."""
+    avisos = []
+    monkeypatch.setattr(QMessageBox, "critical", lambda *a, **k: avisos.append(a))
+
+    llamadas = []
+    monkeypatch.setattr("model.orquestador.procesar_imagen", lambda *a, **k: llamadas.append(a))
+
+    app = ZeroClickApp(dt_cli=Path("/dummy/darktable-cli"))
+    qtbot.addWidget(app)
+
+    bloqueado = tmp_path / "bloqueado"
+    bloqueado.write_text("archivo, no directorio")
+    app.carpeta_salida = bloqueado / "salida"
+
+    foto = tmp_path / "foto.jpg"
+    foto.write_bytes(b"data")
+    item = QListWidgetItem("foto.jpg")
+    item.setData(Qt.ItemDataRole.UserRole, str(foto))
+    app.selector.lista_fotos.addItem(item)
+    item.setSelected(True)
+
+    app._exportar_foto_actual()
+
+    assert len(avisos) == 1
+    assert not llamadas
+    assert app.btn_exportar_foto.isEnabled()
+
+
+def test_carpeta_salida_invalida_en_qsettings_se_ignora(qtbot: QtBot, tmp_path):
+    """SPEC-S09-H05 (DIF-04-08): si la carpeta guardada ya no existe (borrada
+    entre sesiones), se ignora en vez de heredarla rota — el fallo aparecía
+    recién al procesar (AUDIT_11 / security-scanner)."""
+    from PySide6.QtCore import QSettings
+
+    ruta_invalida = tmp_path / "ya_no_existe"
+
+    settings = QSettings()
+    settings.setValue("carpeta_salida", str(ruta_invalida))
+    settings.sync()
+
+    app = ZeroClickApp(dt_cli=Path("/dummy/darktable-cli"))
+    qtbot.addWidget(app)
+
+    assert app.carpeta_salida is None
+
+
+def test_carpeta_salida_valida_en_qsettings_se_restaura(qtbot: QtBot, tmp_path):
+    """Caso simétrico al anterior: una carpeta que sigue existiendo y es
+    escribible sí se restaura normalmente."""
+    from PySide6.QtCore import QSettings
+
+    ruta_valida = tmp_path / "salida_real"
+    ruta_valida.mkdir()
+
+    settings = QSettings()
+    settings.setValue("carpeta_salida", str(ruta_valida))
+    settings.sync()
+
+    app = ZeroClickApp(dt_cli=Path("/dummy/darktable-cli"))
+    qtbot.addWidget(app)
+
+    assert app.carpeta_salida == ruta_valida
+
+
+def test_procesar_lote_excepcion_en_hilo_avisa_y_reactiva_boton(
+    qtbot: QtBot, tmp_path, monkeypatch
+):
+    """SPEC-S09-H05 (DIF-04-11): si ejecutar_lote() lanza dentro del hilo, el
+    hilo no debe morir en silencio dejando el botón deshabilitado para
+    siempre — mismo patrón que ya cubría _exportar_foto_actual (ver test
+    siguiente), sin mover el hilo de capa (eso queda diferido, DIF-04-04)."""
+    avisos = []
+    monkeypatch.setattr(QMessageBox, "critical", lambda *a, **k: avisos.append(a))
+
+    def _ejecutar_lote_falla(*a, **k):
+        raise RuntimeError("boom")
+
+    monkeypatch.setattr("model.orquestador.ejecutar_lote", _ejecutar_lote_falla)
+
+    app = ZeroClickApp(dt_cli=Path("/dummy/darktable-cli"))
+    qtbot.addWidget(app)
+
+    foto = tmp_path / "foto.jpg"
+    foto.write_bytes(b"data")
+    item = QListWidgetItem("foto.jpg")
+    item.setData(Qt.ItemDataRole.UserRole, str(foto))
+    app.selector.lista_fotos.addItem(item)
+
+    with qtbot.waitSignal(app._error_inesperado, timeout=2000):
+        app._procesar_lote()
+
+    assert len(avisos) == 1
+    assert app.btn_procesar.isEnabled()
+    assert app._dialogo_lote is None
+
+
+def test_exportar_foto_excepcion_en_hilo_avisa_y_reactiva_boton(
+    qtbot: QtBot, tmp_path, monkeypatch
+):
+    """SPEC-S09-H05 (DIF-04-11): si procesar_imagen() lanza dentro del hilo de
+    _exportar_foto_actual(), el botón no debe quedar deshabilitado sin aviso."""
+    avisos = []
+    monkeypatch.setattr(QMessageBox, "critical", lambda *a, **k: avisos.append(a))
+
+    def _procesar_imagen_falla(*a, **k):
+        raise RuntimeError("boom")
+
+    monkeypatch.setattr("model.orquestador.procesar_imagen", _procesar_imagen_falla)
+
+    app = ZeroClickApp(dt_cli=Path("/dummy/darktable-cli"))
+    qtbot.addWidget(app)
+    app.carpeta_salida = tmp_path
+
+    foto = tmp_path / "foto.jpg"
+    foto.write_bytes(b"data")
+    item = QListWidgetItem("foto.jpg")
+    item.setData(Qt.ItemDataRole.UserRole, str(foto))
+    app.selector.lista_fotos.addItem(item)
+    item.setSelected(True)
+
+    with qtbot.waitSignal(app._error_inesperado, timeout=2000):
+        app._exportar_foto_actual()
+
+    assert len(avisos) == 1
+    assert app.btn_exportar_foto.isEnabled()
+
+
 def test_exportar_foto_usa_formato_seleccionado(qtbot: QtBot, tmp_path, monkeypatch):
     """SPEC-S08-G04: el combo de formato controla el Tamano.formato pasado a
     procesar_imagen() y la extensión del archivo de salida."""
