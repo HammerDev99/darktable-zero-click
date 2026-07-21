@@ -10,6 +10,14 @@ from PySide6.QtWidgets import QMainWindow
 
 from utils.logging_config import NOMBRE_LOGGER
 
+# Nombre canónico de la app (Planning 05, D1) — vive aquí porque es
+# ZeroClickApp quien lo usa como setWindowTitle(); view/main.py lo importa
+# para QApplication.setApplicationName/setApplicationDisplayName. Antes
+# estaba duplicado como literal suelto en ambos archivos sin razón (a
+# diferencia de la duplicación en config/build_app.py, que sí está
+# justificada: ese script no puede depender de que src/ esté en sys.path).
+NOMBRE_APP = "Darktable Zero Click"
+
 # H-03 (Planning 05, D4): tamaño inicial = min(deseado, 90% de lo disponible)
 # para que la ventana nunca se abra fuera de la pantalla, con un piso usable
 # que quepa en un 11"-13" aunque el usuario la achique.
@@ -53,10 +61,9 @@ class ZeroClickApp(QMainWindow):
         self.dt_cli = dt_cli
         self._dialogo_lote = None
         import tempfile
-        from pathlib import Path
         self.cache_dir = Path(tempfile.gettempdir()) / "zeroclick_cache"
         self.cache_dir.mkdir(exist_ok=True)
-        self.setWindowTitle("Darktable Zero Click")
+        self.setWindowTitle(NOMBRE_APP)
 
         # Carpeta de salida: None = usar DIR_SALIDA por defecto. Se restaura
         # de QSettings si el usuario ya eligio una en una sesion anterior —
@@ -158,11 +165,9 @@ class ZeroClickApp(QMainWindow):
         items = self.selector.lista_fotos.selectedItems()
         if not items:
             return
-        
-        from pathlib import Path
 
         from PySide6.QtCore import Qt
-        
+
         # Get path from item data
         path_str = items[0].data(Qt.ItemDataRole.UserRole)
         if not path_str:
@@ -175,7 +180,6 @@ class ZeroClickApp(QMainWindow):
         
     def _procesar_lote(self):
         import threading
-        from pathlib import Path
 
         from PySide6.QtCore import Qt
         from PySide6.QtWidgets import QMessageBox
@@ -279,7 +283,6 @@ class ZeroClickApp(QMainWindow):
         import dataclasses
         import os
         import threading
-        from pathlib import Path
 
         from PySide6.QtCore import Qt
         from PySide6.QtWidgets import QMessageBox
@@ -329,8 +332,6 @@ class ZeroClickApp(QMainWindow):
             QMessageBox.warning(self, "Error al exportar", mensaje)
 
     def _elegir_carpeta_salida(self):
-        from pathlib import Path
-
         from PySide6.QtWidgets import QFileDialog
         directorio = QFileDialog.getExistingDirectory(self, "Elegir carpeta de exportación")
         if directorio:
@@ -338,8 +339,6 @@ class ZeroClickApp(QMainWindow):
             self._settings.setValue("carpeta_salida", str(self.carpeta_salida))
 
     def _abrir_carpeta(self):
-        from pathlib import Path
-
         from PySide6.QtWidgets import QFileDialog
         directorio = QFileDialog.getExistingDirectory(self, "Seleccionar Carpeta")
         if directorio:

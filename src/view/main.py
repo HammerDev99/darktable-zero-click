@@ -10,9 +10,8 @@ from PySide6.QtWidgets import QApplication, QMessageBox
 from utils.logging_config import configurar_logging
 from utils.plataforma import detectar_darktable
 from utils.resultado import Success
-from view.app import ZeroClickApp
+from view.app import NOMBRE_APP, ZeroClickApp
 
-NOMBRE_APP = "Darktable Zero Click"
 ICONO_PNG = Path(__file__).resolve().parent.parent / "assets" / "icon" / "zeroclick.png"
 
 
