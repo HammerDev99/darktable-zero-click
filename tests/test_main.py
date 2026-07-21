@@ -2,7 +2,7 @@
 
 from pytestqt.qtbot import QtBot
 
-from view.main import iniciar_app
+from view.main import _conectar_marca_de_cierre, iniciar_app
 
 
 def test_main_inicializa_app(qtbot: QtBot):
@@ -62,3 +62,26 @@ def test_main_fija_icono_de_aplicacion(qtbot: QtBot):
         qtbot.addWidget(app)
 
         assert not QApplication.windowIcon().isNull()
+
+
+def test_conectar_marca_de_cierre_registra_en_el_logger(qtbot: QtBot):
+    """SPEC-S09-H06 (DIF-04-06): simétrico a la marca de arranque
+    ('--- sesion iniciada ---', AUDIT_11) — sin marca de cierre, un archivo
+    de log rotado no distingue una sesión que terminó normal de una que
+    crasheó (el arranque de la siguiente sigue inmediatamente después)."""
+    from PySide6.QtWidgets import QApplication
+
+    class _LoggerFalso:
+        def __init__(self):
+            self.mensajes: list[str] = []
+
+        def info(self, mensaje):
+            self.mensajes.append(mensaje)
+
+    app_qt = QApplication.instance()
+    logger_falso = _LoggerFalso()
+    _conectar_marca_de_cierre(app_qt, logger_falso)
+
+    app_qt.aboutToQuit.emit()
+
+    assert "--- sesion cerrada ---" in logger_falso.mensajes
