@@ -79,6 +79,7 @@ def test_conectar_marca_de_cierre_registra_en_el_logger(qtbot: QtBot):
             self.mensajes.append(mensaje)
 
     app_qt = QApplication.instance()
+    assert app_qt is not None
     logger_falso = _LoggerFalso()
     _conectar_marca_de_cierre(app_qt, logger_falso)
 
