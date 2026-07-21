@@ -287,7 +287,14 @@ def test_exportar_foto_mkdir_carpeta_salida_falla_avisa_y_no_arranca_hilo(
 def test_carpeta_salida_invalida_en_qsettings_se_ignora(qtbot: QtBot, tmp_path):
     """SPEC-S09-H05 (DIF-04-08): si la carpeta guardada ya no existe (borrada
     entre sesiones), se ignora en vez de heredarla rota — el fallo aparecía
-    recién al procesar (AUDIT_11 / security-scanner)."""
+    recién al procesar (AUDIT_11 / security-scanner).
+
+    Limpia la clave al terminar (hallazgo de la auditoría de Sprint 09,
+    `code-reviewer`): la fixture de QSettings aislada es `scope="session"`,
+    así que sin limpiar, este valor sobrevive y contamina cualquier test
+    posterior que instancie ZeroClickApp() sin fijar carpeta_salida — llegó a
+    romper, bajo cierto orden, el propio test de guarda de regresión de
+    AUDIT_11/DEFECTO-02 (test_qsettings_esta_aislado_de_las_preferencias_reales)."""
     from PySide6.QtCore import QSettings
 
     ruta_invalida = tmp_path / "ya_no_existe"
@@ -295,16 +302,20 @@ def test_carpeta_salida_invalida_en_qsettings_se_ignora(qtbot: QtBot, tmp_path):
     settings = QSettings()
     settings.setValue("carpeta_salida", str(ruta_invalida))
     settings.sync()
+    try:
+        app = ZeroClickApp(dt_cli=Path("/dummy/darktable-cli"))
+        qtbot.addWidget(app)
 
-    app = ZeroClickApp(dt_cli=Path("/dummy/darktable-cli"))
-    qtbot.addWidget(app)
-
-    assert app.carpeta_salida is None
+        assert app.carpeta_salida is None
+    finally:
+        settings.remove("carpeta_salida")
+        settings.sync()
 
 
 def test_carpeta_salida_valida_en_qsettings_se_restaura(qtbot: QtBot, tmp_path):
     """Caso simétrico al anterior: una carpeta que sigue existiendo y es
-    escribible sí se restaura normalmente."""
+    escribible sí se restaura normalmente. Limpia al terminar (ver docstring
+    del test anterior — mismo hallazgo de contaminación entre tests)."""
     from PySide6.QtCore import QSettings
 
     ruta_valida = tmp_path / "salida_real"
@@ -313,11 +324,14 @@ def test_carpeta_salida_valida_en_qsettings_se_restaura(qtbot: QtBot, tmp_path):
     settings = QSettings()
     settings.setValue("carpeta_salida", str(ruta_valida))
     settings.sync()
+    try:
+        app = ZeroClickApp(dt_cli=Path("/dummy/darktable-cli"))
+        qtbot.addWidget(app)
 
-    app = ZeroClickApp(dt_cli=Path("/dummy/darktable-cli"))
-    qtbot.addWidget(app)
-
-    assert app.carpeta_salida == ruta_valida
+        assert app.carpeta_salida == ruta_valida
+    finally:
+        settings.remove("carpeta_salida")
+        settings.sync()
 
 
 def test_procesar_lote_excepcion_en_hilo_avisa_y_reactiva_boton(
@@ -381,6 +395,56 @@ def test_exportar_foto_excepcion_en_hilo_avisa_y_reactiva_boton(
 
     assert len(avisos) == 1
     assert app.btn_exportar_foto.isEnabled()
+
+
+def test_error_en_exportar_no_toca_el_dialogo_de_lote_en_curso(
+    qtbot: QtBot, tmp_path, monkeypatch
+):
+    """Auditoría de Sprint 09 (`code-reviewer`): _error_inesperado no
+    distinguía origen — un error del hilo de EXPORTAR podía cerrar/anular el
+    diálogo de progreso de un LOTE que seguía corriendo en background (nada
+    impide iniciar una exportación mientras un lote está en curso: los dos
+    botones son independientes entre sí). Reproducido simulando un lote en
+    curso y disparando un fallo en el hilo de exportar."""
+    avisos = []
+    monkeypatch.setattr(QMessageBox, "critical", lambda *a, **k: avisos.append(a))
+
+    def _procesar_imagen_falla(*a, **k):
+        raise RuntimeError("boom")
+
+    monkeypatch.setattr("model.orquestador.procesar_imagen", _procesar_imagen_falla)
+
+    app = ZeroClickApp(dt_cli=Path("/dummy/darktable-cli"))
+    qtbot.addWidget(app)
+    app.carpeta_salida = tmp_path
+
+    class _DialogoFalso:
+        def __init__(self):
+            self.rechazado = False
+
+        def reject(self):
+            self.rechazado = True
+
+    dialogo_lote_en_curso = _DialogoFalso()
+    app._dialogo_lote = dialogo_lote_en_curso
+    app.btn_procesar.setEnabled(False)
+
+    foto = tmp_path / "foto.jpg"
+    foto.write_bytes(b"data")
+    item = QListWidgetItem("foto.jpg")
+    item.setData(Qt.ItemDataRole.UserRole, str(foto))
+    app.selector.lista_fotos.addItem(item)
+    item.setSelected(True)
+
+    with qtbot.waitSignal(app._error_inesperado, timeout=2000):
+        app._exportar_foto_actual()
+
+    assert len(avisos) == 1
+    assert app.btn_exportar_foto.isEnabled()
+    # El lote en curso no debe verse afectado por un error de exportar:
+    assert app._dialogo_lote is dialogo_lote_en_curso
+    assert dialogo_lote_en_curso.rechazado is False
+    assert not app.btn_procesar.isEnabled()
 
 
 def test_exportar_foto_usa_formato_seleccionado(qtbot: QtBot, tmp_path, monkeypatch):
