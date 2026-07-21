@@ -1,8 +1,8 @@
 # Sprint 09 — Empaquetado, identidad de la app y UI responsiva
 
 **Fecha inicio**: 2026-07-20
-**Fecha cierre**: 2026-07-21 (implementación) — pendiente de auditoría
-**Estado**: 6/6 SPECs IMPLEMENTADOS — pendiente Check (auditoría)
+**Fecha cierre**: 2026-07-21
+**Estado**: COMPLETADO — ver [AUDIT_13](../validate/AUDIT_13_2026-07-21_GATE_H_CIERRE_FASE_H.md)
 **Objetivo**: Nombre propio visible ("Darktable Zero Click"), icono simple,
 ventana que nunca se sale de la pantalla, previews que escalan proporcionalmente,
 y robustez de E/S del backlog diferido en AUDIT_11/AUDIT_12.
@@ -56,17 +56,18 @@ cambio de código, solo del entorno de desarrollo local.
 | 2026-07-21 | SPEC-S09-H05 (DIF-04-07 carpeta salida, DIF-04-08, DIF-04-11) | `_crear_carpeta_salida()` en `view/app.py` captura `OSError` del `mkdir` de la carpeta de salida (`_procesar_lote()` y `_exportar_foto_actual()`) y avisa con `QMessageBox.critical`; la carpeta restaurada de `QSettings` se valida (`is_dir()` + `os.access(W_OK)`) o se ignora con `logger.warning`; nueva señal `_error_inesperado` + handler `_on_error_inesperado()`: `tarea()` en ambos hilos captura cualquier excepción no prevista y avisa en vez de morir en silencio — commits `5b50c20` (RED), `65349e9` (GREEN) | +7 |
 | 2026-07-21 | SPEC-S09-H06 (DIF-04-09) | `_flags_comunes(tamano, configdir)` deduplica las ~12 líneas de flags de darktable-cli entre `procesar_imagen()` y `_ejecutar_grupo()` — commits `00a6009` (RED), `9c8a401` (GREEN, refactor puro, sin cambio de comportamiento confirmado con la suite existente) | +3 |
 | 2026-07-21 | SPEC-S09-H06 (DIF-04-06) | `_conectar_marca_de_cierre()` registra `"--- sesion cerrada ---"` vía `aboutToQuit`, simétrico a la marca de arranque (AUDIT_11) — commits `4a066a9` (RED), `0778d34` (GREEN). **Verificado real**: cerrado con Cmd+Q en la Mac de 13", ambas marcas quedaron en `~/Library/Logs/ZeroClick/zeroclick.log` | +1 |
+| 2026-07-21 | AUDIT_13 (Act) | Corrección de 2 DEFECTOS del Gate H: `_error_inesperado` no distinguía origen lote/exportar (condición de carrera lógica sobre `_dialogo_lote` compartido) — commits `fe89d34` (RED), `4051fb8` (GREEN); 2 tests de H-05 contaminaban la `QSettings` de sesión compartida sin limpiar — fix incluido en `fe89d34`. De paso, 2 hallazgos de bajo costo de `refactor-planner` (imports locales redundantes de `Path`, nombre duplicado sin razón entre `app.py`/`main.py`) — commit `dea797a` | +1 |
 
 ## Métricas de Verificación
 
-| Métrica | Pre-Sprint | Final (6/6 SPECs) | Delta |
-|---------|:----------:|:------------------:|:-----:|
-| Tests | 102 | 132 | +30 |
+| Métrica | Pre-Sprint | Final (6/6 SPECs + Act de AUDIT_13) | Delta |
+|---------|:----------:|:------------------------------------:|:-----:|
+| Tests | 102 | 133 | +31 |
 | `ruff check` | limpio | limpio | — |
 | `mypy` | limpio | limpio | — |
 
 ## Auditorías
 
-_(pendiente — SPECs implementados y verificados visualmente en la Mac de 13"
-real; falta la auditoría formal de 8 puntos en `docs/validate/` antes de
-cerrar la fase)_
+| Gate | Documento | Alcance | Veredicto |
+|---|---|---|---|
+| H | [AUDIT_13](../validate/AUDIT_13_2026-07-21_GATE_H_CIERRE_FASE_H.md) | H-01 a H-06 (los 6 SPECs de la fase) | APROBADO — 87.5%, 2 DEFECTOS corregidos con TDD dentro del gate. **Cierra la Fase H** |
