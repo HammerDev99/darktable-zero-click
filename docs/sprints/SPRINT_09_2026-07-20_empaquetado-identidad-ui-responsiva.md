@@ -11,7 +11,7 @@ y robustez de E/S del backlog diferido en AUDIT_11/AUDIT_12.
 
 ## Estado General
 
-Sprint 09 (Fase H): `[████████████████████████████.]` 67% (4/6 SPECs)
+Sprint 09 (Fase H): `[█████████████████████████████████.]` 83% (5/6 SPECs)
 
 | SPEC | Total | Completados |
 |------|:-----:|:-----------:|
@@ -19,7 +19,7 @@ Sprint 09 (Fase H): `[███████████████████�
 | H-04 — Previews responsivos | 1 | 1 |
 | H-03 — Ventana acotada a pantalla | 1 | 1 |
 | H-02 — Icono | 1 | 1 |
-| H-05 — Robustez de E/S | 1 | 0 |
+| H-05 — Robustez de E/S | 1 | 1 |
 | H-06 — Cierres baratos (opcional) | 1 | 0 |
 
 Orden de ejecución: H-01 → H-04 → H-03 → H-02 → H-05 → H-06 (ver Planning 05,
@@ -51,6 +51,9 @@ cambio de código, solo del entorno de desarrollo local.
 | 2026-07-21 | SPEC-S09-H03 | `_tamano_acotado()` (función pura) + `_ajustar_tamano_a_pantalla()` en `view/app.py`: `resize(min(deseado=1400x900, 90% de availableGeometry()))`, centrada, `setMinimumSize(1000, 640)` como piso. Reemplaza el `resize(1000, 700)` fijo — commits `e421515` (RED), `bf5c3f6` (GREEN). **Verificado visualmente en la Mac de 13" real**: ventana abrió en `1296×768` (antes fija en `1000×700`), centrada, sin tocar bordes — mejora directa sobre DIF-05-02 (más aire para los paneles), aunque esa sigue diferida para revisión más profunda | +4 |
 | 2026-07-21 | SPEC-S09-H02 | `src/assets/icon/generar_icono.py` (spike visual, sin TDD estricto): dibuja el icono con QPainter, 2 variantes mostradas al usuario en un artifact de comparación — eligió "Teal Orange". PNG maestro versionado en `src/assets/icon/zeroclick.png` — commit `2dcc5d9` (tests + asset). Wiring con TDD normal: `build_app.py::generar_icns()` (`.icns` vía `sips`+`iconutil`, `sistema` inyectable, `None` fuera de macOS) + `_actualizar_info_plist()` (post-procesa `Info.plist` con `plistlib`) + `QApplication.setWindowIcon()` en `view/main.py` — commits `2dcc5d9` (RED), `4cb480a` (GREEN), `a72743a` (`.spec` `icon=`, documental). **Verificado visualmente**: icono visible en el Dock en modo dev (captura de la Mac real) | +5 |
 | 2026-07-21 | Corrección de H-01 (defecto encontrado durante H-02) | El `.spec` **no es la fuente de verdad del build** (`build_app.py` usa flags CLI, PyInstaller regenera su propio spec — ya documentado en `README.md` §6.10, pasado por alto al cerrar H-01). `CFBundleDisplayName` no llegaba al `.app` real porque PyInstaller CLI no tiene flag para esa clave de `Info.plist`. Corregido en el mismo cambio que H-02 (`_actualizar_info_plist()`) — sin commit propio, incluido en `4cb480a` | 0 (cubierto por los tests de H-02) |
+| 2026-07-21 | SPEC-S09-H05 (DIF-04-10) | `Tamano.formato` validado contra `FORMATOS_VALIDOS = {"jpg","png","tif"}` en `__post_init__` — commits `a7ad7ee` (RED), `d5b3fc4` (GREEN) | +2 |
+| 2026-07-21 | SPEC-S09-H05 (DIF-04-07, logs) | `configurar_logging()` agrega el handler de consola antes del de archivo y envuelve `mkdir`+`RotatingFileHandler` en `try/except OSError` — degrada a solo-consola en vez de tumbar la app antes de mostrar la UI — commits `4e69045` (RED), `d5dc817` (GREEN) | +1 |
+| 2026-07-21 | SPEC-S09-H05 (DIF-04-07 carpeta salida, DIF-04-08, DIF-04-11) | `_crear_carpeta_salida()` en `view/app.py` captura `OSError` del `mkdir` de la carpeta de salida (`_procesar_lote()` y `_exportar_foto_actual()`) y avisa con `QMessageBox.critical`; la carpeta restaurada de `QSettings` se valida (`is_dir()` + `os.access(W_OK)`) o se ignora con `logger.warning`; nueva señal `_error_inesperado` + handler `_on_error_inesperado()`: `tarea()` en ambos hilos captura cualquier excepción no prevista y avisa en vez de morir en silencio — commits `5b50c20` (RED), `65349e9` (GREEN) | +7 |
 
 ## Auditorías
 
