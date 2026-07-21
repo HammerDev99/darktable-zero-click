@@ -170,37 +170,43 @@ def test_visor_panel_tiene_minimo_razonable(qtbot: QtBot):
     cola.apagar()
 
 
-def test_visor_preview_reescala_al_redimensionar_el_label(qtbot: QtBot, tmp_path: Path):
+def test_visor_preview_reescala_al_redimensionar_el_label(qtbot: QtBot):
     """H-04: la imagen sigue el tamaño real del label (KeepAspectRatio), no
     un valor fijo — verifica la causa raíz del desborde documentada en
-    Planning 05 (TAMANO_PANEL=720 duplicado por 2 paneles)."""
-    cola = ColaPreviews(workers=1)
-    visor = VisorComparativo(cola)
-    qtbot.addWidget(visor)
+    Planning 05 (TAMANO_PANEL=720 duplicado por 2 paneles). Se prueba
+    _LabelEscalable aislado (sin layout padre) para que el resize() del test
+    sea determinista y no dependa del ciclo de eventos de Qt."""
+    from PySide6.QtWidgets import QApplication
 
-    foto = tmp_path / "foto.jpg"
+    from view.visor import _LabelEscalable
+
+    lbl = _LabelEscalable()
+    qtbot.addWidget(lbl)
+    lbl.show()  # resizeEvent solo se entrega a widgets mostrados (verificado
+    # empíricamente: sin show(), size() cambia pero el evento nunca se dispara)
+
     pix = QPixmap(400, 200)  # apaisada 2:1
     pix.fill(QColor("blue"))
-    pix.save(str(foto), "JPG")
-    look = _mock_look(tmp_path)
+    lbl.set_pixmap_original(pix)
 
-    visor.cargar_preview(foto, look, dt_cli=Path("/dummy/darktable-cli"), dir_cache=tmp_path)
+    lbl.resize(250, 250)
+    QApplication.processEvents()  # el QResizeEvent se entrega vía la cola de eventos
+    chico = lbl.pixmap()
+    assert chico.width() <= 250
+    assert chico.height() <= 250
 
-    visor.lbl_original.resize(100, 100)
-    chico = visor.lbl_original.pixmap()
-    assert chico.width() <= 100
-    assert chico.height() <= 100
-
-    visor.lbl_original.resize(300, 300)
-    grande = visor.lbl_original.pixmap()
+    lbl.resize(500, 500)
+    QApplication.processEvents()
+    grande = lbl.pixmap()
     assert grande.width() > chico.width()
 
-    cola.apagar()
 
-
-def test_visor_preview_editada_tambien_reescala(qtbot: QtBot, tmp_path: Path):
-    """H-04: el panel Editada usa el mismo mecanismo que Original (guarda el
-    pixmap de origen y reescala desde ahí, nunca desde un pixmap ya reducido)."""
+def test_visor_preview_editada_guarda_pixmap_de_origen_sin_degradar(
+    qtbot: QtBot, tmp_path: Path
+):
+    """H-04: el panel Editada usa el mismo mecanismo que Original — guarda el
+    pixmap a resolución de origen (no uno ya reducido), para que reescalados
+    sucesivos no acumulen pérdida de calidad."""
     cola = ColaPreviews(workers=1)
     visor = VisorComparativo(cola)
     qtbot.addWidget(visor)
@@ -210,14 +216,10 @@ def test_visor_preview_editada_tambien_reescala(qtbot: QtBot, tmp_path: Path):
     pix.fill(QColor("green"))
     pix.save(str(salida), "JPG")
 
-    visor.lbl_imagen.resize(100, 100)
     visor._al_completar_preview(True, str(salida))
-    chico = visor.lbl_imagen.pixmap()
-    assert chico.width() <= 100
-    assert chico.height() <= 100
 
-    visor.lbl_imagen.resize(300, 300)
-    grande = visor.lbl_imagen.pixmap()
-    assert grande.width() > chico.width()
-
+    original_guardado = visor.lbl_imagen._pixmap_original
+    assert original_guardado is not None
+    assert original_guardado.width() == 400
+    assert original_guardado.height() == 200
     cola.apagar()

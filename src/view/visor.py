@@ -4,24 +4,76 @@ from concurrent.futures import Future
 from pathlib import Path
 
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtGui import QPixmap
-from PySide6.QtWidgets import QHBoxLayout, QLabel, QProgressBar, QVBoxLayout, QWidget
+from PySide6.QtGui import QPixmap, QResizeEvent
+from PySide6.QtWidgets import (
+    QHBoxLayout,
+    QLabel,
+    QProgressBar,
+    QSizePolicy,
+    QVBoxLayout,
+    QWidget,
+)
 
 from controller.motor_previews import ColaPreviews
 from model.orquestador import Look, modulos_de_look
 from utils.resultado import Success
 
-TAMANO_PANEL = 720
+# H-04 (Planning 05): antes TAMANO_PANEL=720 era el tamaño fijo de escalado,
+# duplicado por los 2 paneles lado a lado — reventaba la ventana en una
+# pantalla de 13" con cualquier foto vertical (causa raíz documentada en el
+# spike de Planning 05). Ahora es solo un piso para que un panel no colapse
+# a 0px; el tamaño real de la imagen lo decide _LabelEscalable en cada resize.
+TAMANO_MINIMO_PANEL = 200
 
 
-def _panel(titulo: str) -> tuple[QWidget, QLabel, QLabel]:
-    """Columna con título + QLabel de imagen. Devuelve (columna, lbl_titulo, lbl_imagen)."""
+class _LabelEscalable(QLabel):
+    """QLabel que reescala su propio pixmap al tamaño disponible en cada
+    resize, preservando la proporción (KeepAspectRatio) y sin empujar el
+    layout (SizePolicy.Ignored). Guarda siempre el pixmap de origen para
+    reescalar desde ahí — nunca desde una versión ya reducida."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Ignored)
+        self.setMinimumSize(TAMANO_MINIMO_PANEL, TAMANO_MINIMO_PANEL)
+        self._pixmap_original: QPixmap | None = None
+
+    def set_pixmap_original(self, pixmap: QPixmap) -> None:
+        self._pixmap_original = pixmap
+        self._reescalar()
+
+    def limpiar(self) -> None:
+        self._pixmap_original = None
+        self.clear()
+
+    def mostrar_texto(self, texto: str) -> None:
+        self._pixmap_original = None
+        self.setText(texto)
+
+    def resizeEvent(self, event: QResizeEvent) -> None:
+        super().resizeEvent(event)
+        self._reescalar()
+
+    def _reescalar(self) -> None:
+        if self._pixmap_original is None or self._pixmap_original.isNull():
+            return
+        self.setPixmap(
+            self._pixmap_original.scaled(
+                self.size(),
+                Qt.AspectRatioMode.KeepAspectRatio,
+                Qt.TransformationMode.SmoothTransformation,
+            )
+        )
+
+
+def _panel(titulo: str) -> tuple[QWidget, QLabel, _LabelEscalable]:
+    """Columna con título + imagen escalable. Devuelve (columna, lbl_titulo, lbl_imagen)."""
     columna = QWidget()
     layout = QVBoxLayout(columna)
     lbl_titulo = QLabel(titulo)
     lbl_titulo.setAlignment(Qt.AlignmentFlag.AlignCenter)
-    lbl_imagen = QLabel()
-    lbl_imagen.setAlignment(Qt.AlignmentFlag.AlignCenter)
+    lbl_imagen = _LabelEscalable()
     layout.addWidget(lbl_titulo)
     layout.addWidget(lbl_imagen)
     return columna, lbl_titulo, lbl_imagen
@@ -69,7 +121,7 @@ class VisorComparativo(QWidget):
             self.lbl_estado.setText("Generando preview... (" + ", ".join(modulos) + ")")
         else:
             self.lbl_estado.setText("Generando preview...")
-        self.lbl_imagen.clear()
+        self.lbl_imagen.limpiar()
         self.barra_progreso.setRange(0, 0)  # modo "busy": sin % fabricado
         self._cargar_original(foto)
 
@@ -94,11 +146,9 @@ class VisorComparativo(QWidget):
         """Carga la foto fuente directo del archivo, sin pasar por darktable."""
         pixmap = QPixmap(str(foto))
         if pixmap.isNull():
-            self.lbl_original.setText("Vista previa no disponible")
+            self.lbl_original.mostrar_texto("Vista previa no disponible")
         else:
-            self.lbl_original.setPixmap(
-                pixmap.scaled(TAMANO_PANEL, TAMANO_PANEL, Qt.AspectRatioMode.KeepAspectRatio)
-            )
+            self.lbl_original.set_pixmap_original(pixmap)
 
     def _al_completar_preview(self, exito: bool, msj: str):
         self.barra_progreso.setRange(0, 1)
@@ -106,9 +156,6 @@ class VisorComparativo(QWidget):
         if exito:
             ruta = Path(msj)
             self.lbl_estado.setText(f"Listo: {ruta.name}")
-            pixmap = QPixmap(msj)
-            self.lbl_imagen.setPixmap(
-                pixmap.scaled(TAMANO_PANEL, TAMANO_PANEL, Qt.AspectRatioMode.KeepAspectRatio)
-            )
+            self.lbl_imagen.set_pixmap_original(QPixmap(msj))
         else:
             self.lbl_estado.setText(f"Error: {msj}")
