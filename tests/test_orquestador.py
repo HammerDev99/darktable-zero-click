@@ -17,6 +17,7 @@ from model.orquestador import (
     SOCIAL,
     Look,
     Tamano,
+    _flags_comunes,
     dimensiones_jpg,
     ejecutar_lote,
     look_escena,
@@ -358,6 +359,35 @@ def test_tamano_formato_invalido_lanza_value_error():
     import pytest
     with pytest.raises(ValueError, match="formato"):
         Tamano(ancho=1, alto=1, calidad=1, formato="tiff")
+
+
+# --- SPEC-S09-H06 (DIF-04-09): _flags_comunes deduplica procesar_imagen/_ejecutar_grupo ---
+
+def test_flags_comunes_formato_jpg_sin_out_ext():
+    tamano = Tamano(ancho=100, alto=200, calidad=90)
+    flags = _flags_comunes(tamano, "/tmp/configdir_falso")
+
+    assert "--out-ext" not in flags
+    assert flags[flags.index("--width") + 1] == "100"
+    assert flags[flags.index("--height") + 1] == "200"
+    assert flags[flags.index("--configdir") + 1] == "/tmp/configdir_falso"
+    assert flags[flags.index("--library") + 1] == ":memory:"
+    assert "opencl=FALSE" in flags
+
+
+def test_flags_comunes_formato_no_jpg_incluye_out_ext():
+    tamano = Tamano(ancho=100, alto=200, calidad=90, formato="png")
+    flags = _flags_comunes(tamano, "/tmp/configdir_falso")
+
+    assert flags[flags.index("--out-ext") + 1] == "png"
+
+
+def test_flags_comunes_usa_calidad_y_lut3d_del_tamano():
+    tamano = Tamano(ancho=1, alto=1, calidad=77)
+    flags = _flags_comunes(tamano, "/tmp/configdir_falso")
+
+    assert f"plugins/imageio/format/jpeg/quality={tamano.calidad}" in flags
+    assert any(f.startswith("plugins/darkroom/lut3d/def_path=") for f in flags)
 
 
 def _stub_subprocess_graba_comando(comandos_capturados):
