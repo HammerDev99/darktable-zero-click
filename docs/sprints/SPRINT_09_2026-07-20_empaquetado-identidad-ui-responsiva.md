@@ -11,14 +11,14 @@ y robustez de E/S del backlog diferido en AUDIT_11/AUDIT_12.
 
 ## Estado General
 
-Sprint 09 (Fase H): `[█████████████████████.]` 50% (3/6 SPECs)
+Sprint 09 (Fase H): `[████████████████████████████.]` 67% (4/6 SPECs)
 
 | SPEC | Total | Completados |
 |------|:-----:|:-----------:|
 | H-01 — Identidad (nombre) | 1 | 1 |
 | H-04 — Previews responsivos | 1 | 1 |
 | H-03 — Ventana acotada a pantalla | 1 | 1 |
-| H-02 — Icono | 1 | 0 |
+| H-02 — Icono | 1 | 1 |
 | H-05 — Robustez de E/S | 1 | 0 |
 | H-06 — Cierres baratos (opcional) | 1 | 0 |
 
@@ -49,6 +49,8 @@ cambio de código, solo del entorno de desarrollo local.
 | 2026-07-20 | Hallazgo (verificación visual real, 13", tras el ajuste de proporción) | **El ajuste de proporción no fue suficiente**: el usuario confirmó en su Mac de 13" que la imagen sigue sin cambio sustancial de tamaño, más chica que con el `TAMANO_PANEL=720` fijo de antes de H-04. Causa: el `TAMANO_PANEL` viejo forzaba hasta 720×720px *sin importar la ventana* (eso era el bug de desborde); ahora el tamaño depende del espacio real, y en la ventana `1000×700` actual (sin H-03) ese espacio real —descontando chrome + 2 paneles lado a lado— es menor a 720px. **No es un defecto de la lógica de escalado** (probada y correcta, criterios de la SPEC H-04 cumplidos) — es que la ventana actual no alcanza. Registrado como **DIF-05-02** en Planning 05, con ajuste explícitamente pendiente (no descartado): retomar después de H-03 (más espacio real por defecto) y, si no alcanza, evaluar apilar Original/Editada en vertical en vez de lado a lado (las fotos objetivo del proyecto son verticales 9:16) | 0 (sin cambio de código — decisión de alcance) |
 
 | 2026-07-21 | SPEC-S09-H03 | `_tamano_acotado()` (función pura) + `_ajustar_tamano_a_pantalla()` en `view/app.py`: `resize(min(deseado=1400x900, 90% de availableGeometry()))`, centrada, `setMinimumSize(1000, 640)` como piso. Reemplaza el `resize(1000, 700)` fijo — commits `e421515` (RED), `bf5c3f6` (GREEN). **Verificado visualmente en la Mac de 13" real**: ventana abrió en `1296×768` (antes fija en `1000×700`), centrada, sin tocar bordes — mejora directa sobre DIF-05-02 (más aire para los paneles), aunque esa sigue diferida para revisión más profunda | +4 |
+| 2026-07-21 | SPEC-S09-H02 | `src/assets/icon/generar_icono.py` (spike visual, sin TDD estricto): dibuja el icono con QPainter, 2 variantes mostradas al usuario en un artifact de comparación — eligió "Teal Orange". PNG maestro versionado en `src/assets/icon/zeroclick.png` — commit `2dcc5d9` (tests + asset). Wiring con TDD normal: `build_app.py::generar_icns()` (`.icns` vía `sips`+`iconutil`, `sistema` inyectable, `None` fuera de macOS) + `_actualizar_info_plist()` (post-procesa `Info.plist` con `plistlib`) + `QApplication.setWindowIcon()` en `view/main.py` — commits `2dcc5d9` (RED), `4cb480a` (GREEN), `a72743a` (`.spec` `icon=`, documental). **Verificado visualmente**: icono visible en el Dock en modo dev (captura de la Mac real) | +5 |
+| 2026-07-21 | Corrección de H-01 (defecto encontrado durante H-02) | El `.spec` **no es la fuente de verdad del build** (`build_app.py` usa flags CLI, PyInstaller regenera su propio spec — ya documentado en `README.md` §6.10, pasado por alto al cerrar H-01). `CFBundleDisplayName` no llegaba al `.app` real porque PyInstaller CLI no tiene flag para esa clave de `Info.plist`. Corregido en el mismo cambio que H-02 (`_actualizar_info_plist()`) — sin commit propio, incluido en `4cb480a` | 0 (cubierto por los tests de H-02) |
 
 ## Auditorías
 
