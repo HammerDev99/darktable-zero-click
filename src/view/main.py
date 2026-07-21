@@ -1,7 +1,9 @@
 """Punto de entrada principal para empaquetado (SPEC-S05-D1)."""
 
 import sys
+from pathlib import Path
 
+from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication, QMessageBox
 
 from utils.logging_config import configurar_logging
@@ -10,6 +12,7 @@ from utils.resultado import Success
 from view.app import ZeroClickApp
 
 NOMBRE_APP = "Darktable Zero Click"
+ICONO_PNG = Path(__file__).resolve().parent.parent / "assets" / "icon" / "zeroclick.png"
 
 
 def iniciar_app(test_mode=False) -> ZeroClickApp:
@@ -23,6 +26,8 @@ def iniciar_app(test_mode=False) -> ZeroClickApp:
     # QApplication propia: en tests la crea pytest-qt.
     QApplication.setApplicationName(NOMBRE_APP)
     QApplication.setApplicationDisplayName(NOMBRE_APP)
+    if ICONO_PNG.exists():
+        QApplication.setWindowIcon(QIcon(str(ICONO_PNG)))
 
     # Validar que exista darktable
     resultado_dt = detectar_darktable()
