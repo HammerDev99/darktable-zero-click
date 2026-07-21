@@ -9,12 +9,20 @@ from utils.plataforma import detectar_darktable
 from utils.resultado import Success
 from view.app import ZeroClickApp
 
+NOMBRE_APP = "Darktable Zero Click"
+
 
 def iniciar_app(test_mode=False) -> ZeroClickApp:
     """Inicializa la aplicación y verifica requisitos antes de mostrar la UI."""
     if not test_mode:
         configurar_logging()
         app_qt = QApplication(sys.argv)
+
+    # Fija el nombre visible en menú/dock (macOS usa si no el nombre de
+    # carpeta/proceso en modo dev, ver Planning 05 D1). No requiere una
+    # QApplication propia: en tests la crea pytest-qt.
+    QApplication.setApplicationName(NOMBRE_APP)
+    QApplication.setApplicationDisplayName(NOMBRE_APP)
 
     # Validar que exista darktable
     resultado_dt = detectar_darktable()

@@ -47,4 +47,8 @@ app = BUNDLE(
     name='ZeroClick.app',
     icon=None,
     bundle_identifier=None,
+    info_plist={
+        'CFBundleName': 'ZeroClick',
+        'CFBundleDisplayName': 'Darktable Zero Click',
+    },
 )

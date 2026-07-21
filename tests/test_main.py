@@ -32,6 +32,7 @@ def test_main_fija_nombre_de_aplicacion(qtbot: QtBot):
     from unittest.mock import patch
 
     from PySide6.QtWidgets import QApplication
+
     from utils.resultado import Success
 
     with patch("view.main.detectar_darktable") as mock_detectar:

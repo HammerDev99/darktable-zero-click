@@ -22,7 +22,7 @@ class ZeroClickApp(QMainWindow):
         from pathlib import Path
         self.cache_dir = Path(tempfile.gettempdir()) / "zeroclick_cache"
         self.cache_dir.mkdir(exist_ok=True)
-        self.setWindowTitle("Zero-Click")
+        self.setWindowTitle("Darktable Zero Click")
 
         # Carpeta de salida: None = usar DIR_SALIDA por defecto. Se restaura
         # de QSettings si el usuario ya eligio una en una sesion anterior.
