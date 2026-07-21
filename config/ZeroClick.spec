@@ -45,7 +45,7 @@ coll = COLLECT(
 app = BUNDLE(
     coll,
     name='ZeroClick.app',
-    icon=None,
+    icon='build/zeroclick.icns',
     bundle_identifier=None,
     info_plist={
         'CFBundleName': 'ZeroClick',
