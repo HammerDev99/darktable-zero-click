@@ -140,3 +140,84 @@ def test_visor_barra_de_progreso_se_detiene_al_completar(qtbot: QtBot, tmp_path:
 
     assert visor.barra_progreso.maximum() != 0  # vuelve a modo determinado
     cola.apagar()
+
+
+def test_visor_labels_de_imagen_no_empujan_el_layout(qtbot: QtBot):
+    """H-04: SizePolicy.Ignored evita que el pixmap fuerce el tamaño de la
+    ventana (causa raíz del desborde documentada en Planning 05)."""
+    from PySide6.QtWidgets import QSizePolicy
+
+    cola = ColaPreviews(workers=1)
+    visor = VisorComparativo(cola)
+    qtbot.addWidget(visor)
+
+    for lbl in (visor.lbl_original, visor.lbl_imagen):
+        assert lbl.sizePolicy().horizontalPolicy() == QSizePolicy.Policy.Ignored
+        assert lbl.sizePolicy().verticalPolicy() == QSizePolicy.Policy.Ignored
+    cola.apagar()
+
+
+def test_visor_panel_tiene_minimo_razonable(qtbot: QtBot):
+    """H-04: un piso evita que el panel colapse a 0px, pero ya no un tamaño
+    fijo de 720 (eso era la causa raíz del desborde en pantallas de 13")."""
+    cola = ColaPreviews(workers=1)
+    visor = VisorComparativo(cola)
+    qtbot.addWidget(visor)
+
+    for lbl in (visor.lbl_original, visor.lbl_imagen):
+        assert 0 < lbl.minimumSize().width() <= 300
+        assert 0 < lbl.minimumSize().height() <= 300
+    cola.apagar()
+
+
+def test_visor_preview_reescala_al_redimensionar_el_label(qtbot: QtBot, tmp_path: Path):
+    """H-04: la imagen sigue el tamaño real del label (KeepAspectRatio), no
+    un valor fijo — verifica la causa raíz del desborde documentada en
+    Planning 05 (TAMANO_PANEL=720 duplicado por 2 paneles)."""
+    cola = ColaPreviews(workers=1)
+    visor = VisorComparativo(cola)
+    qtbot.addWidget(visor)
+
+    foto = tmp_path / "foto.jpg"
+    pix = QPixmap(400, 200)  # apaisada 2:1
+    pix.fill(QColor("blue"))
+    pix.save(str(foto), "JPG")
+    look = _mock_look(tmp_path)
+
+    visor.cargar_preview(foto, look, dt_cli=Path("/dummy/darktable-cli"), dir_cache=tmp_path)
+
+    visor.lbl_original.resize(100, 100)
+    chico = visor.lbl_original.pixmap()
+    assert chico.width() <= 100
+    assert chico.height() <= 100
+
+    visor.lbl_original.resize(300, 300)
+    grande = visor.lbl_original.pixmap()
+    assert grande.width() > chico.width()
+
+    cola.apagar()
+
+
+def test_visor_preview_editada_tambien_reescala(qtbot: QtBot, tmp_path: Path):
+    """H-04: el panel Editada usa el mismo mecanismo que Original (guarda el
+    pixmap de origen y reescala desde ahí, nunca desde un pixmap ya reducido)."""
+    cola = ColaPreviews(workers=1)
+    visor = VisorComparativo(cola)
+    qtbot.addWidget(visor)
+
+    salida = tmp_path / "editada.jpg"
+    pix = QPixmap(400, 200)
+    pix.fill(QColor("green"))
+    pix.save(str(salida), "JPG")
+
+    visor.lbl_imagen.resize(100, 100)
+    visor._al_completar_preview(True, str(salida))
+    chico = visor.lbl_imagen.pixmap()
+    assert chico.width() <= 100
+    assert chico.height() <= 100
+
+    visor.lbl_imagen.resize(300, 300)
+    grande = visor.lbl_imagen.pixmap()
+    assert grande.width() > chico.width()
+
+    cola.apagar()
