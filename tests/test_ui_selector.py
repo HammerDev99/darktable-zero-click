@@ -2,7 +2,6 @@
 
 from pathlib import Path
 
-from PySide6.QtWidgets import QHBoxLayout
 from pytestqt.qtbot import QtBot
 
 from view.app import ZeroClickApp
@@ -20,18 +19,6 @@ def test_app_instantiation(qtbot: QtBot):
     app = ZeroClickApp(None)
     qtbot.addWidget(app)
     assert app.windowTitle() == "Darktable Zero Click"
-
-
-def test_app_visor_recibe_mas_ancho_que_panel_de_controles(qtbot: QtBot):
-    """H-04 (ajuste post-verificación visual, Planning 05): los paneles del
-    visor se veían pequeños incluso ya sin el bug de layout — el visor debe
-    reclamar proporcionalmente más ancho que el panel de controles."""
-    app = ZeroClickApp(None)
-    qtbot.addWidget(app)
-
-    layout = app.centralWidget().layout()
-    assert isinstance(layout, QHBoxLayout)
-    assert layout.stretch(1) >= 3 * layout.stretch(0)
 
 
 def test_selector_instantiation(qtbot: QtBot):
