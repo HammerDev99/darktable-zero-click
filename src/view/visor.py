@@ -94,7 +94,20 @@ def _panel(titulo: str) -> tuple[QWidget, QLabel, _LabelEscalable]:
 
 
 class VisorComparativo(QWidget):
-    """Muestra la foto original junto a la editada, e integra la ColaPreviews."""
+    """Muestra la foto original junto a la editada, e integra la ColaPreviews.
+
+    Contrato público estable (SPEC-S10-I03, Planning 06): el único punto de
+    entrada que un llamador externo necesita es `cargar_preview(foto, look,
+    dt_cli, dir_cache)` — dispara la carga síncrona del original y encola la
+    generación async del editado, sin devolver nada; el resultado se refleja
+    en la propia UI del visor. `lbl_original`/`lbl_imagen` (la superficie de
+    imagen, hoy `_LabelEscalable`) son detalle interno — ningún módulo fuera
+    de este archivo debe tocarlos directamente (congelado con
+    `tests/test_arquitectura.py`). Esto es a propósito: deja la puerta
+    abierta para que una futura Fase J (visor con zoom/pan, DIF-05-01)
+    reemplace la superficie por `QGraphicsView`/`QGraphicsPixmapItem` sin
+    tocar a `ZeroClickApp` — solo necesita seguir aceptando una carga de
+    pixmap y notificar cuándo está lista, que es lo que ya hace por dentro."""
 
     _preview_listo = Signal(bool, str)  # (exito, ruta_o_error)
 
