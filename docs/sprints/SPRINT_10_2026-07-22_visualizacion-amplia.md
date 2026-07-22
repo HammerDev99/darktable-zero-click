@@ -11,17 +11,17 @@ del visor encapsulada de cara a la Fase J, y 2 cierres baratos de AUDIT_13.
 
 ## Estado General
 
-Sprint 10 (Fase I): `[████████......]` 20% (1/5 SPECs, I-04 condicional)
+Sprint 10 (Fase I): `[██████████......]` 25% (1/4 SPECs activos — I-04 saltado, no cuenta)
 
 | SPEC | Total | Completados |
 |------|:-----:|:-----------:|
 | I-01 — Imagen amplia (stretch) | 1 | 1 |
 | I-02 — Splitter ajustable | 1 | 0 |
 | I-03 — Superficie encapsulada | 1 | 0 |
-| I-04 — Chrome compacto (opcional) | 1 | 0 |
+| I-04 — Chrome compacto (opcional) | — | **SALTADO** (decisión del usuario, 2026-07-22: I-01 ya se ve bien) |
 | I-05 — Cierres baratos (DIF-05-03/04) | 1 | 0 |
 
-Orden de ejecución: I-01 → verificación visual → decidir I-04 → I-02 → I-03 → I-05
+Orden de ejecución: I-01 → verificación visual → decidir I-04 (**saltado**) → I-02 → I-03 → I-05
 (ver Planning 06, §"Orden de ejecución recomendado").
 
 ## Baseline (antes de este sprint)
@@ -37,6 +37,7 @@ Orden de ejecución: I-01 → verificación visual → decidir I-04 → I-02 →
 | Fecha | SPEC | Descripción | Tests |
 |-------|------|-------------|:-----:|
 | 2026-07-22 | SPEC-S10-I01 | `_panel()` y `VisorComparativo.__init__` en `visor.py`: `setStretch(1)` en `lbl_imagen` dentro de cada columna y en `layout_paneles` dentro del visor — causa raíz medida de DIF-05-02 (spike: 41%→80% del alto de ventana llega a la imagen) — commits `1bfefe9` (RED), `9b9335c` (GREEN). **Verificado visualmente en la Mac de 13" real** por el usuario: "mejoró muchísimo" | +1 |
+| 2026-07-22 | SPEC-S10-I04 (decisión, sin código) | **Saltado**: tras ver I-01 en la Mac de 13" real, el usuario decidió que no hace falta comprimir más el chrome (títulos/márgenes/spacing) — I-04 era explícitamente condicional a esa verificación (Planning 06, D4). Sin commit — decisión de alcance | 0 |
 
 ## Auditorías
 
