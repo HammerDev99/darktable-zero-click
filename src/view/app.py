@@ -10,6 +10,11 @@ from PySide6.QtWidgets import QMainWindow
 
 from utils.logging_config import NOMBRE_LOGGER
 
+# SPEC-S10-I02: piso de ancho del panel de controles dentro del splitter —
+# evita que un estado de QSettings corrupto o de otra pantalla lo colapse a
+# un ancho inútil (misma lección que DIF-04-08).
+ANCHO_MINIMO_PANEL_CONTROLES = 150
+
 # Nombre canónico de la app (Planning 05, D1) — vive aquí porque es
 # ZeroClickApp quien lo usa como setWindowTitle(); view/main.py lo importa
 # para QApplication.setApplicationName/setApplicationDisplayName. Antes
@@ -84,8 +89,9 @@ class ZeroClickApp(QMainWindow):
                     "usando la de por defecto."
                 )
 
-        # Central widget and layout
-        from PySide6.QtWidgets import QComboBox, QHBoxLayout, QPushButton, QVBoxLayout, QWidget
+        # Central widget: splitter ajustable (SPEC-S10-I02)
+        from PySide6.QtCore import Qt
+        from PySide6.QtWidgets import QComboBox, QPushButton, QSplitter, QVBoxLayout, QWidget
 
         from controller.motor_previews import ColaPreviews
         from model.orquestador import COMPLETO, SOCIAL
@@ -93,10 +99,8 @@ class ZeroClickApp(QMainWindow):
         from view.selector import SelectorFotos
         from view.visor import VisorComparativo
 
-        central = QWidget()
-        self.setCentralWidget(central)
-
-        layout_principal = QHBoxLayout(central)
+        self.splitter = QSplitter(Qt.Orientation.Horizontal)
+        self.setCentralWidget(self.splitter)
 
         # Left panel: Selector and PanelLooks
         panel_izq = QWidget()
@@ -133,16 +137,19 @@ class ZeroClickApp(QMainWindow):
         # Right panel: Visor
         self.cola_previews = ColaPreviews(workers=1)
         self.visor = VisorComparativo(self.cola_previews)
-        
-        # 1:3 en vez de 1:2 — verificación visual real (Planning 05, H-04)
-        # mostró los paneles de comparación demasiado chicos para apreciar
-        # detalle incluso ya corregido el bug de layout que no los dejaba
-        # crecer con la ventana.
-        layout_principal.addWidget(panel_izq, 1)
-        layout_principal.addWidget(self.visor, 3)
-        
+
+        self.splitter.addWidget(panel_izq)
+        self.splitter.addWidget(self.visor)
+        # 1:3 (Planning 05, H-04: verificación visual mostró los paneles de
+        # comparación demasiado chicos con 1:2) como proporción de referencia
+        # para el reparto de espacio sobrante al redimensionar la ventana.
+        self.splitter.setStretchFactor(0, 1)
+        self.splitter.setStretchFactor(1, 3)
+
         self.setMinimumSize(ANCHO_MINIMO, ALTO_MINIMO)
         self._ajustar_tamano_a_pantalla()
+        self._restaurar_estado_splitter()
+        self.splitter.splitterMoved.connect(self._guardar_estado_splitter)
         
         # Conectar señales
         self.selector.btn_abrir.clicked.connect(self._abrir_carpeta)
@@ -359,3 +366,28 @@ class ZeroClickApp(QMainWindow):
         marco = self.frameGeometry()
         marco.moveCenter(disponible.center())
         self.move(marco.topLeft())
+
+    def _restaurar_estado_splitter(self) -> None:
+        """SPEC-S10-I02: restaura la posición del splitter desde QSettings,
+        o usa la proporción 1:3 por defecto (setStretchFactor ya la fija
+        para el reparto de espacio sobrante; setSizes fija el reparto
+        inicial concreto). Valida el resultado — misma lección de
+        DIF-04-08: un estado guardado corrupto, o que colapsa el panel de
+        controles a un ancho inútil (p. ej. de otra pantalla), se ignora en
+        vez de heredarlo roto."""
+        ancho_total = sum(self.splitter.sizes()) or self.width()
+        tamanos_defecto = [ancho_total // 4, ancho_total - ancho_total // 4]
+
+        estado_guardado = self._settings.value("splitter_estado", None)
+        if estado_guardado is not None and self.splitter.restoreState(estado_guardado):
+            if min(self.splitter.sizes()) >= ANCHO_MINIMO_PANEL_CONTROLES:
+                return
+            logging.getLogger(NOMBRE_LOGGER).warning(
+                "Estado de splitter guardado colapsaba un panel, usando la "
+                "proporción por defecto."
+            )
+
+        self.splitter.setSizes(tamanos_defecto)
+
+    def _guardar_estado_splitter(self) -> None:
+        self._settings.setValue("splitter_estado", self.splitter.saveState())

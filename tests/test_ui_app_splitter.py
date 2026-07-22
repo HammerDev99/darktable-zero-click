@@ -46,13 +46,20 @@ def test_splitter_restaura_posicion_guardada_en_qsettings(qtbot: QtBot):
     app1.splitter.setSizes([int(ancho_total * 0.5), int(ancho_total * 0.5)])
     app1._guardar_estado_splitter()
 
-    app2 = ZeroClickApp(None)
-    qtbot.addWidget(app2)
-    app2.show()
+    try:
+        app2 = ZeroClickApp(None)
+        qtbot.addWidget(app2)
+        app2.show()
 
-    tamanos = app2.splitter.sizes()
-    proporcion = tamanos[0] / sum(tamanos)
-    assert 0.4 <= proporcion <= 0.6
+        tamanos = app2.splitter.sizes()
+        proporcion = tamanos[0] / sum(tamanos)
+        assert 0.4 <= proporcion <= 0.6
+    finally:
+        # Limpieza (hallazgo de auditoría Sprint 09, mismo patrón que
+        # carpeta_salida): la QSettings aislada es scope="session", así que
+        # sin esto el estado guardado aquí contamina los tests siguientes.
+        app1._settings.remove("splitter_estado")
+        app1._settings.sync()
 
 
 def test_splitter_con_estado_invalido_en_qsettings_usa_proporcion_por_defecto(
