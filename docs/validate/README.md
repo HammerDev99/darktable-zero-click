@@ -53,3 +53,4 @@ binario** (el struct del XMP coincide con lo que darktable espera) y
 | 11 | 2026-07-20 | Gate G2: re-auditoría del mismo alcance — 3 DEFECTOS que G1 no detectó, corregidos con TDD | APROBADO (87.5%) |
 | 12 | 2026-07-20 | Gate G3: cierre de Fase G (Sprint 08, SPECs G-02/G-03/G-04) — 1 DEFECTO (limpieza de temporales en `_ejecutar_grupo`), corregido con TDD | APROBADO (87.5%) — **cierra la Fase G** |
 | 13 | 2026-07-21 | Gate H: cierre de Fase H (Sprint 09, SPECs H-01 a H-06) — 2 DEFECTOS (condición de carrera en `_error_inesperado`, fuga de `QSettings` entre tests), corregidos con TDD | APROBADO (87.5%) — **cierra la Fase H** |
+| 14 | 2026-07-22 | Gate I: cierre de Fase I (Sprint 10, SPECs I-01/I-02/I-03/I-05) — 2 DEFECTOS (crash de `QSplitter.restoreState()` ante tipo inválido, fuga real de `QSettings` a preferencias de macOS confirmada y limpiada), corregidos con TDD | APROBADO (87.5%) — **cierra la Fase I** |
