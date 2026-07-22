@@ -255,3 +255,25 @@ def test_visor_preview_editada_guarda_pixmap_de_origen_sin_degradar(
     assert original_guardado.width() == 400
     assert original_guardado.height() == 200
     cola.apagar()
+
+
+def test_visor_paneles_absorben_el_alto_sobrante(qtbot: QtBot):
+    """SPEC-S10-I01: causa raíz medida de DIF-05-02 (Planning 06, spike en
+    pantalla real) — sin stretch en la fila de paneles ni en el label de
+    imagen dentro de cada columna, el layout deja la mayor parte del alto
+    como relleno vacío (medido: solo 41% del alto de ventana llegaba a la
+    imagen). Con el stretch correcto el spike midió 80%; se exige aquí un
+    piso más laxo (70%) para dejar margen al chrome real (título/barra/
+    títulos de columna)."""
+    from PySide6.QtWidgets import QApplication
+
+    cola = ColaPreviews(workers=1)
+    visor = VisorComparativo(cola)
+    qtbot.addWidget(visor)
+    visor.show()
+    visor.resize(900, 700)
+    QApplication.processEvents()
+
+    assert visor.lbl_original.height() >= 0.7 * visor.height()
+    assert visor.lbl_imagen.height() >= 0.7 * visor.height()
+    cola.apagar()
