@@ -160,6 +160,21 @@ def test_combo_formato_usa_tif_no_tiff(qtbot: QtBot):
     assert app.combo_formato.findData("tiff") == -1
 
 
+def test_combo_formato_coincide_con_formatos_validos_del_modelo(qtbot: QtBot):
+    """SPEC-S10-I05 (DIF-05-04): el combo se construye desde una sola fuente
+    de verdad (model.orquestador.FORMATOS_VALIDOS) — antes era una tripleta
+    hardcodeada aparte en la UI, en sync por casualidad, no por diseño."""
+    from model.orquestador import FORMATOS_VALIDOS
+
+    app = ZeroClickApp(dt_cli=Path("/dummy/darktable-cli"))
+    qtbot.addWidget(app)
+
+    formatos_en_combo = {
+        app.combo_formato.itemData(i) for i in range(app.combo_formato.count())
+    }
+    assert formatos_en_combo == set(FORMATOS_VALIDOS)
+
+
 def test_exportar_foto_sin_seleccion_avisa_y_no_arranca_hilo(qtbot: QtBot, monkeypatch):
     """SPEC-S08-G04: sin una foto seleccionada, avisa y no llama a procesar_imagen."""
     avisos = []
@@ -482,3 +497,38 @@ def test_exportar_foto_usa_formato_seleccionado(qtbot: QtBot, tmp_path, monkeypa
     salida, tamano = llamadas[0]
     assert tamano.formato == "png"
     assert salida.suffix == ".png"
+
+
+def test_crear_carpeta_salida_retorna_success_si_puede_crearla(qtbot: QtBot, tmp_path):
+    """SPEC-S10-I05 (DIF-05-03): Result[T,E] en vez de bool + QMessageBox
+    mezclados dentro de la misma función — consistente con el patrón que ya
+    usa detectar_darktable() en view/main.py; el llamador decide cómo
+    presentar el error, no la función de negocio."""
+    from utils.resultado import Success
+
+    app = ZeroClickApp(dt_cli=Path("/dummy/darktable-cli"))
+    qtbot.addWidget(app)
+
+    carpeta = tmp_path / "nueva"
+    resultado = app._crear_carpeta_salida(carpeta)
+
+    assert isinstance(resultado, Success)
+    assert carpeta.is_dir()
+
+
+def test_crear_carpeta_salida_retorna_failure_si_falla_mkdir(
+    qtbot: QtBot, tmp_path, monkeypatch
+):
+    from utils.resultado import Failure
+
+    monkeypatch.setattr(QMessageBox, "critical", lambda *a, **k: None)
+
+    app = ZeroClickApp(dt_cli=Path("/dummy/darktable-cli"))
+    qtbot.addWidget(app)
+
+    bloqueado = tmp_path / "bloqueado"
+    bloqueado.write_text("archivo, no directorio")
+    resultado = app._crear_carpeta_salida(bloqueado / "salida")
+
+    assert isinstance(resultado, Failure)
+    assert "bloqueado" in resultado.error
