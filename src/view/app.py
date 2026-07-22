@@ -4,7 +4,7 @@ import logging
 import os
 from pathlib import Path
 
-from PySide6.QtCore import QRect, QSize, Signal
+from PySide6.QtCore import QByteArray, QRect, QSize, Signal
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import QMainWindow
 
@@ -392,13 +392,37 @@ class ZeroClickApp(QMainWindow):
         tamanos_defecto = [ancho_total // 4, ancho_total - ancho_total // 4]
 
         estado_guardado = self._settings.value("splitter_estado", None)
-        if estado_guardado is not None and self.splitter.restoreState(estado_guardado):
-            if min(self.splitter.sizes()) >= ANCHO_MINIMO_PANEL_CONTROLES:
-                return
-            logging.getLogger(NOMBRE_LOGGER).warning(
+        logger = logging.getLogger(NOMBRE_LOGGER)
+
+        if estado_guardado is None:
+            self.splitter.setSizes(tamanos_defecto)
+            return
+
+        # Guard de tipo (auditoría Sprint 10, security-auditor): si el valor
+        # guardado no es QByteArray/bytes (p. ej. el .plist/.ini se editó a
+        # mano y quedó tipado como str), restoreState() lanza TypeError sin
+        # capturar — crashea el arranque de la app antes de mostrar la
+        # ventana, sin forma de recuperarse desde la UI.
+        if not isinstance(estado_guardado, (QByteArray, bytes, bytearray)):
+            logger.warning(
+                "Estado de splitter guardado tiene un tipo inválido (%s), "
+                "usando la proporción por defecto.", type(estado_guardado).__name__
+            )
+        elif not self.splitter.restoreState(estado_guardado):
+            # Auditoría Sprint 10 (architect): antes esta rama (bytes con
+            # forma correcta pero contenido corrupto/incompatible) no
+            # logueaba nada, a diferencia de las otras dos ramas inválidas.
+            logger.warning(
+                "Estado de splitter guardado no se pudo restaurar (corrupto "
+                "o incompatible), usando la proporción por defecto."
+            )
+        elif min(self.splitter.sizes()) < ANCHO_MINIMO_PANEL_CONTROLES:
+            logger.warning(
                 "Estado de splitter guardado colapsaba un panel, usando la "
                 "proporción por defecto."
             )
+        else:
+            return  # restaurado con éxito, ningún panel colapsado
 
         self.splitter.setSizes(tamanos_defecto)
 
