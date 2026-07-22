@@ -107,7 +107,15 @@ class VisorComparativo(QWidget):
     abierta para que una futura Fase J (visor con zoom/pan, DIF-05-01)
     reemplace la superficie por `QGraphicsView`/`QGraphicsPixmapItem` sin
     tocar a `ZeroClickApp` — solo necesita seguir aceptando una carga de
-    pixmap y notificar cuándo está lista, que es lo que ya hace por dentro."""
+    pixmap y notificar cuándo está lista, que es lo que ya hace por dentro.
+
+    El contrato completo que `ZeroClickApp` asume (auditoría Sprint 10,
+    architect) tiene dos partes más, además de `cargar_preview`: (1) el
+    constructor `VisorComparativo(cola: ColaPreviews)` — cambiar esta firma
+    sí requeriría tocar el único call-site (`view/app.py`); (2) que la clase
+    siga siendo un `QWidget` insertable directo en un layout/`QSplitter` con
+    un `sizeHint`/`sizePolicy` razonable — `QGraphicsView` también lo es,
+    así que es compatible, pero es parte de lo que Fase J debe preservar."""
 
     _preview_listo = Signal(bool, str)  # (exito, ruta_o_error)
 
