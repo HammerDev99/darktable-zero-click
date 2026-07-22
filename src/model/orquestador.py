@@ -65,7 +65,15 @@ LADO_LARGO_REDES = 1080
 TIMEOUT_POR_FOTO_SEGUNDOS = 600  # 10 min: generoso para RAW pesados en maquinas lentas
 
 
-FORMATOS_VALIDOS = frozenset({"jpg", "png", "tif"})
+# SPEC-S10-I05 (DIF-05-04): ETIQUETAS_FORMATO es la unica fuente de verdad
+# para los formatos validos -- view/app.py arma el combo iterandola, en vez
+# de tener una tripleta hardcodeada aparte (antes en sync por casualidad,
+# no por diseno: si alguien agrega un formato aca y no alla, quedaba roto).
+# darktable-cli solo reconoce "tif" (3 letras) en --out-ext: con "tiff"
+# termina en codigo 0 pero no escribe archivo -- verificado empiricamente
+# contra el binario real (Planning 04 / Sprint 08, spike G-04).
+ETIQUETAS_FORMATO: dict[str, str] = {"jpg": "JPEG", "png": "PNG", "tif": "TIFF"}
+FORMATOS_VALIDOS = frozenset(ETIQUETAS_FORMATO)
 
 
 @dataclass(frozen=True)

@@ -9,6 +9,7 @@ from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import QMainWindow
 
 from utils.logging_config import NOMBRE_LOGGER
+from utils.resultado import Failure, Result, Success
 
 # SPEC-S10-I02: piso de ancho del panel de controles dentro del splitter —
 # evita que un estado de QSettings corrupto o de otra pantalla lo colapse a
@@ -94,7 +95,7 @@ class ZeroClickApp(QMainWindow):
         from PySide6.QtWidgets import QComboBox, QPushButton, QSplitter, QVBoxLayout, QWidget
 
         from controller.motor_previews import ColaPreviews
-        from model.orquestador import COMPLETO, SOCIAL
+        from model.orquestador import COMPLETO, ETIQUETAS_FORMATO, SOCIAL
         from view.panel_looks import PanelLooks
         from view.selector import SelectorFotos
         from view.visor import VisorComparativo
@@ -113,13 +114,12 @@ class ZeroClickApp(QMainWindow):
         self.combo_resolucion.addItem("Redes (1080×1920)", SOCIAL)
         self.combo_resolucion.addItem("Completa (resolución original)", COMPLETO)
 
+        # SPEC-S10-I05 (DIF-05-04): ETIQUETAS_FORMATO es la unica fuente de
+        # verdad (model/orquestador.py) — antes era una tripleta hardcodeada
+        # aparte, en sync con FORMATOS_VALIDOS por casualidad, no por diseño.
         self.combo_formato = QComboBox()
-        self.combo_formato.addItem("JPEG", "jpg")
-        self.combo_formato.addItem("PNG", "png")
-        # darktable-cli solo reconoce "tif" (3 letras) en --out-ext: con "tiff"
-        # termina en codigo 0 pero no escribe archivo — verificado empiricamente
-        # contra el binario real (Planning 04 / Sprint 08, spike G-04).
-        self.combo_formato.addItem("TIFF", "tif")
+        for formato, etiqueta in ETIQUETAS_FORMATO.items():
+            self.combo_formato.addItem(etiqueta, formato)
 
         self.btn_carpeta_salida = QPushButton("Elegir carpeta de salida...")
 
@@ -205,7 +205,8 @@ class ZeroClickApp(QMainWindow):
         look = self.panel_looks.obtener_look_seleccionado()
         tamano = self.combo_resolucion.currentData()
         carpeta_salida = self.carpeta_salida or DIR_SALIDA
-        if not self._crear_carpeta_salida(carpeta_salida):
+        resultado = self._crear_carpeta_salida(carpeta_salida)
+        if not self._mostrar_error_si_fallo(resultado, "No se pudo crear la carpeta de salida"):
             return
         trabajos = [(foto, carpeta_salida / f"{foto.stem}_{look.slug}.jpg", look)
                     for foto in fotos]
@@ -228,21 +229,32 @@ class ZeroClickApp(QMainWindow):
         threading.Thread(target=tarea, daemon=True).start()
         self._dialogo_lote.exec()
 
-    def _crear_carpeta_salida(self, carpeta: Path) -> bool:
-        """True si la carpeta existe o se creó; False si falló (ya avisó al
-        usuario). SPEC-S09-H05, DIF-04-07: antes el OSError salía sin
-        mensaje del slot de Qt (AUDIT_11 / security-scanner)."""
-        from PySide6.QtWidgets import QMessageBox
-
+    def _crear_carpeta_salida(self, carpeta: Path) -> Result[None, str]:
+        """Intenta crear la carpeta de salida. SPEC-S10-I05, DIF-05-03:
+        Result[T,E] en vez de bool + QMessageBox mezclados en la misma
+        función — consistente con el patrón que ya usa detectar_darktable()
+        (view/main.py): la función de negocio no decide cómo se presenta el
+        error, eso lo hace el llamador (ver _mostrar_error_si_fallo).
+        Origen: SPEC-S09-H05, DIF-04-07 — antes el OSError salía sin mensaje
+        del slot de Qt (AUDIT_11 / security-scanner)."""
         try:
             carpeta.mkdir(parents=True, exist_ok=True)
-            return True
+            return Success(None)
         except OSError as e:
-            QMessageBox.critical(
-                self, "No se pudo crear la carpeta de salida",
-                f"No se pudo crear ni acceder a:\n{carpeta}\n\n{e}"
-            )
+            return Failure(f"No se pudo crear ni acceder a:\n{carpeta}\n\n{e}")
+
+    def _mostrar_error_si_fallo(self, resultado: Result[None, str], titulo: str) -> bool:
+        """True si `resultado` es Success (nada que hacer); False y muestra
+        el error si es Failure — para que el llamador pueda cortar temprano
+        con `if not self._mostrar_error_si_fallo(...): return`. Helper
+        compartido (SPEC-S10-I05, DIF-05-03) para no duplicar la
+        presentación del error entre los call-sites."""
+        from PySide6.QtWidgets import QMessageBox
+
+        if isinstance(resultado, Failure):
+            QMessageBox.critical(self, titulo, resultado.error)
             return False
+        return True
 
     def _on_progreso_foto(self, exito: bool, mensaje: str):
         if self._dialogo_lote is not None:
@@ -309,7 +321,8 @@ class ZeroClickApp(QMainWindow):
         tamano = dataclasses.replace(self.combo_resolucion.currentData(), formato=formato)
 
         carpeta_salida = self.carpeta_salida or DIR_SALIDA
-        if not self._crear_carpeta_salida(carpeta_salida):
+        resultado = self._crear_carpeta_salida(carpeta_salida)
+        if not self._mostrar_error_si_fallo(resultado, "No se pudo crear la carpeta de salida"):
             return
         salida = carpeta_salida / f"{foto.stem}_{look.slug}.{formato}"
 
