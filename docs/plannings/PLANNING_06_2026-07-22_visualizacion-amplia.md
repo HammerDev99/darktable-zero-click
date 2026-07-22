@@ -57,7 +57,7 @@ correcto; lo que faltaba era que la imagen absorbiera el alto disponible.
 | I-02 | **Reparto de ancho ajustable: `QSplitter` controles↔visor con persistencia** — **`[x]` hecho, 2026-07-22** (verificado visualmente en la Mac de 13" real, captura enviada al usuario) | `app.py`: `QHBoxLayout` central reemplazado por `QSplitter(Qt.Orientation.Horizontal)` con `setStretchFactor(0,1)`/`(1,3)`; `_restaurar_estado_splitter()`/`_guardar_estado_splitter()` persisten `saveState()` en `QSettings`, validando al restaurar (lección DIF-04-08: estado corrupto o que colapsa el panel de controles a <150px se ignora, cae a la proporción 1:3 por defecto); `splitterMoved` dispara el guardado. Los tests de proporción 1:3 se reescribieron para el splitter en `tests/test_ui_app_splitter.py` (nuevo archivo dedicado) | Medio | Bajo–Medio (tocar el layout central; los tests existentes de proporción 1:3 se reescriben para el splitter) |
 | I-03 | **Encapsular la superficie de imagen del visor** (puerta a Fase J / DIF-05-01) — **`[x]` hecho, 2026-07-22** | La encapsulación ya se cumplía (confirmado con `grep`: ningún módulo fuera de `visor.py` tocaba `lbl_original`/`lbl_imagen`) — se congeló con `tests/test_arquitectura.py` (guarda estructural que escanea `src/`) y se documentó el contrato público estable (`cargar_preview`) en el docstring de `VisorComparativo`. Sin cambio de comportamiento, como estaba previsto | Bajo | Bajo |
 | I-04 | **Chrome vertical compacto** (opcional, condicionado a verificación visual de I-01) — **saltado, 2026-07-22** (decisión del usuario tras ver I-01 en la Mac de 13" real: "mejoró muchísimo", no hace falta comprimir más el chrome) | Solo si el ojo lo pide tras I-01: reducir márgenes dobles (central 12 + visor 12) y spacing del visor. Decisión en la máquina real, no en frío — la decisión fue no tocarlo | Bajo | Bajo |
-| I-05 | **Cierres baratos del backlog (AUDIT_13)** | **DIF-05-03**: `_crear_carpeta_salida` retorna `Result[None, str]` y un helper de presentación muestra el `QMessageBox` en los 2 call-sites (consistencia con `detectar_darktable`). **DIF-05-04**: el `combo_formato` de `app.py` se construye desde `FORMATOS_VALIDOS` (una sola fuente para la tripleta jpg/png/tif, con sus etiquetas visibles) | Bajo | Bajo |
+| I-05 | **Cierres baratos del backlog (AUDIT_13)** — **`[x]` hecho, 2026-07-22** | **DIF-05-03**: `_crear_carpeta_salida` retorna `Result[None, str]`; nuevo helper `_mostrar_error_si_fallo()` presenta el `QMessageBox` en los 2 call-sites (consistencia con `detectar_darktable`). **DIF-05-04**: `ETIQUETAS_FORMATO` (`model/orquestador.py`) es la única fuente de verdad — `FORMATOS_VALIDOS` se deriva de ahí, y `combo_formato` de `app.py` se arma iterándola en vez de tener una tripleta hardcodeada aparte | Bajo | Bajo |
 
 **Orden de ejecución recomendado**: I-01 → verificación visual → decidir I-04 →
 I-02 → I-03 → I-05. I-01 va primero porque es la causa raíz medida y el mayor
@@ -99,9 +99,9 @@ Todo el backlog queda asignado; ningún DIF huérfano:
 
 | ID | Destino |
 |----|---------|
-| DIF-05-02 (imagen amplia) | **Se resuelve en Fase I** (I-01 causa raíz + I-02 ancho + I-04 opcional) |
-| DIF-05-03 (Result en `_crear_carpeta_salida`) | **Se resuelve en Fase I** (I-05) |
-| DIF-05-04 (`FORMATOS_VALIDOS` única fuente) | **Se resuelve en Fase I** (I-05) |
+| DIF-05-02 (imagen amplia) | **Resuelto en Fase I** — I-01 (causa raíz, stretch) + I-02 (ancho ajustable); I-04 saltado por decisión del usuario, no hizo falta |
+| DIF-05-03 (Result en `_crear_carpeta_salida`) | **Resuelto en Fase I** (I-05) |
+| DIF-05-04 (`FORMATOS_VALIDOS` única fuente) | **Resuelto en Fase I** (I-05) |
 | DIF-05-01 (visor con zoom/pan) | **Fase J** (próximo planning de UI; I-03 le deja la puerta abierta) |
 | DIF-04-04, DIF-04-05 (refactors MVC/CLI) | **Fase K** (sprint de refactor dedicado) |
 | DIF-04-01 (preview más rápido) | Diferido a demanda (spike propio) |

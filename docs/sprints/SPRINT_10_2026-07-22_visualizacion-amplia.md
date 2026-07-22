@@ -1,8 +1,8 @@
 # Sprint 10 — Visualización amplia del visor y ordenamiento del backlog
 
 **Fecha inicio**: 2026-07-22
-**Fecha cierre**: —
-**Estado**: EN CURSO
+**Fecha cierre**: 2026-07-22 (implementación) — pendiente de auditoría
+**Estado**: 4/4 SPECs ACTIVOS IMPLEMENTADOS (I-04 saltado por decisión) — pendiente Check (auditoría)
 **Objetivo**: Que las imágenes del visor ocupen la mayor parte de la pantalla
 disponible (resolver DIF-05-02 de raíz), reparto de ancho ajustable, superficie
 del visor encapsulada de cara a la Fase J, y 2 cierres baratos de AUDIT_13.
@@ -11,7 +11,7 @@ del visor encapsulada de cara a la Fase J, y 2 cierres baratos de AUDIT_13.
 
 ## Estado General
 
-Sprint 10 (Fase I): `[██████████████████████████████.]` 75% (3/4 SPECs activos — I-04 saltado, no cuenta)
+Sprint 10 (Fase I): `[████████████████████████████████████]` 100% (4/4 SPECs activos — I-04 saltado, no cuenta)
 
 | SPEC | Total | Completados |
 |------|:-----:|:-----------:|
@@ -19,7 +19,7 @@ Sprint 10 (Fase I): `[███████████████████�
 | I-02 — Splitter ajustable | 1 | 1 |
 | I-03 — Superficie encapsulada | 1 | 1 |
 | I-04 — Chrome compacto (opcional) | — | **SALTADO** (decisión del usuario, 2026-07-22: I-01 ya se ve bien) |
-| I-05 — Cierres baratos (DIF-05-03/04) | 1 | 0 |
+| I-05 — Cierres baratos (DIF-05-03/04) | 1 | 1 |
 
 Orden de ejecución: I-01 → verificación visual → decidir I-04 (**saltado**) → I-02 → I-03 → I-05
 (ver Planning 06, §"Orden de ejecución recomendado").
@@ -41,7 +41,19 @@ Orden de ejecución: I-01 → verificación visual → decidir I-04 (**saltado**
 | 2026-07-22 | SPEC-S10-I02 | `QSplitter` reemplaza el `QHBoxLayout` central (proporción 1:3 vía `setStretchFactor`); `_restaurar_estado_splitter()`/`_guardar_estado_splitter()` persisten la posición en `QSettings`, validando al restaurar (mismo patrón de DIF-04-08: estado corrupto o que colapsa el panel de controles se ignora) — commits `49979af` (RED), `20c92da` (GREEN, incluye fix de una fuga de `QSettings` entre 2 tests del mismo archivo, mismo patrón que AUDIT_13). **Verificado visualmente en la Mac de 13" real** (captura enviada al usuario, app dejada abierta para que probara arrastrar el divisor) | +5 |
 
 | 2026-07-22 | SPEC-S10-I03 | `tests/test_arquitectura.py` (nuevo): guarda estructural que escanea `src/` y confirma que ningún módulo fuera de `visor.py` toca `lbl_original`/`lbl_imagen` (ya se cumplía, sin cambio de comportamiento). Docstring de `VisorComparativo` documenta el contrato público estable (`cargar_preview`) que la futura Fase J debe respetar — commit `a2129ca` | +1 |
+| 2026-07-22 | SPEC-S10-I05 (DIF-05-03) | `_crear_carpeta_salida()` retorna `Result[None, str]` en vez de `bool` + `QMessageBox` mezclados; nuevo helper `_mostrar_error_si_fallo()` comparte la presentación del error entre `_procesar_lote()` y `_exportar_foto_actual()` — consistente con el patrón de `detectar_darktable()` — commits `fb31d2a` (RED), `4bb6f25` (GREEN) | +2 |
+| 2026-07-22 | SPEC-S10-I05 (DIF-05-04) | `ETIQUETAS_FORMATO` (`model/orquestador.py`) es la única fuente de verdad; `FORMATOS_VALIDOS` se deriva de ahí y `combo_formato` de `app.py` se arma iterándola, reemplazando la tripleta hardcodeada — commit incluido en `4bb6f25` | +1 |
+
+## Métricas de Verificación
+
+| Métrica | Pre-Sprint | Final (4/4 SPECs activos) | Delta |
+|---------|:----------:|:--------------------------:|:-----:|
+| Tests | 133 | 142 | +9 |
+| `ruff check` | limpio | limpio | — |
+| `mypy` | limpio | limpio | — |
 
 ## Auditorías
 
-_(pendiente — se audita al cerrar la fase)_
+_(pendiente — SPECs implementados, I-01/I-02 verificados visualmente en la
+Mac de 13" real; falta la auditoría formal de 8 puntos en `docs/validate/`
+antes de cerrar la fase)_
