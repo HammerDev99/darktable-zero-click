@@ -83,6 +83,13 @@ def _panel(titulo: str) -> tuple[QWidget, QLabel, _LabelEscalable]:
     lbl_imagen = _LabelEscalable()
     layout.addWidget(lbl_titulo)
     layout.addWidget(lbl_imagen)
+    # SPEC-S10-I01 (Planning 06, causa raíz medida de DIF-05-02): Expanding
+    # en `columna` reclama el espacio sobrante ante el layout padre, pero
+    # dentro de esta columna el QVBoxLayout no lo repartía a lbl_imagen sin
+    # un stretch explícito — quedaba como relleno vacío bajo el título. El
+    # spike midió que esto solo, sumado al de VisorComparativo, recupera el
+    # área de imagen de ~41% a ~80% del alto de la ventana.
+    layout.setStretch(layout.indexOf(lbl_imagen), 1)
     return columna, lbl_titulo, lbl_imagen
 
 
@@ -117,6 +124,9 @@ class VisorComparativo(QWidget):
         layout_paneles.addWidget(columna_original)
         layout_paneles.addWidget(columna_editada)
         layout.addLayout(layout_paneles)
+        # SPEC-S10-I01: la fila de paneles absorbe el alto sobrante frente a
+        # lbl_estado/barra_progreso (ver mismo razonamiento en _panel()).
+        layout.setStretch(layout.indexOf(layout_paneles), 1)
 
         self._preview_listo.connect(self._al_completar_preview)
         self._futuro_actual: Future | None = None
