@@ -8,11 +8,22 @@ Planning 06)."""
 
 from pathlib import Path
 
-from PySide6.QtCore import QSettings
 from PySide6.QtWidgets import QSplitter
 from pytestqt.qtbot import QtBot
 
 from view.app import ZeroClickApp
+
+# NOTA (auditoría Sprint 10, code-reviewer): QSettings se importa DENTRO de
+# cada función que lo usa, nunca a nivel de módulo. conftest.py::_aislar_qsettings
+# parchea PySide6.QtCore.QSettings recién en el setup del fixture (scope=
+# "session"), que corre DESPUÉS de que pytest ya importó (coleccionó) todos
+# los módulos de test. Un "from X import Y" a nivel de módulo copia la
+# referencia en el momento del import -- antes del parche -- así que un
+# import de módulo aquí quedaría apuntando a la QSettings real, sin aislar,
+# y escribiría en las preferencias reales de macOS (confirmado: se encontró
+# ~/Library/Preferences/com.zeroclick.ZeroClick.plist contaminado con
+# splitter_estado real durante esta auditoría). Mismo patrón ya usado en
+# tests/test_ui_app.py.
 
 
 def test_app_tiene_un_splitter_horizontal_con_controles_y_visor(qtbot: QtBot):
@@ -67,6 +78,8 @@ def test_splitter_con_estado_invalido_en_qsettings_usa_proporcion_por_defecto(
 ):
     """SPEC-S10-I02 (misma lección de DIF-04-08): un estado corrupto o que
     colapsaría un panel a un ancho inútil se ignora en vez de heredarlo roto."""
+    from PySide6.QtCore import QSettings
+
     settings = QSettings()
     settings.setValue("splitter_estado", b"esto no es un QByteArray de splitter valido")
     settings.sync()
@@ -92,6 +105,8 @@ def test_splitter_que_colapsaria_panel_de_controles_se_ignora(qtbot: QtBot, tmp_
     app_previo.splitter.setSizes([0, 2000])
     estado_colapsado = app_previo.splitter.saveState()
 
+    from PySide6.QtCore import QSettings
+
     settings = QSettings()
     settings.setValue("splitter_estado", estado_colapsado)
     settings.sync()
@@ -102,6 +117,30 @@ def test_splitter_que_colapsaria_panel_de_controles_se_ignora(qtbot: QtBot, tmp_
 
         tamanos = app.splitter.sizes()
         assert tamanos[0] > 0
+        assert tamanos[1] >= 3 * tamanos[0]
+    finally:
+        settings.remove("splitter_estado")
+        settings.sync()
+
+
+def test_splitter_con_estado_de_tipo_invalido_no_crashea_el_arranque(qtbot: QtBot):
+    """Auditoría Sprint 10 (security-auditor): si el valor guardado en
+    QSettings no es del tipo esperado (str en vez de QByteArray/bytes — p.
+    ej. el .plist/.ini se editó a mano, o quedó tipado distinto por algún
+    backend), restoreState() lanza TypeError. Reproducido contra un
+    QSplitter real: sin guard de tipo, esto crashea el arranque de la app
+    antes de mostrar la ventana, sin forma de recuperarse desde la UI."""
+    from PySide6.QtCore import QSettings
+
+    settings = QSettings()
+    settings.setValue("splitter_estado", "esto es un str, no QByteArray")
+    settings.sync()
+    try:
+        app = ZeroClickApp(None)  # no debe lanzar TypeError
+        qtbot.addWidget(app)
+        app.show()
+
+        tamanos = app.splitter.sizes()
         assert tamanos[1] >= 3 * tamanos[0]
     finally:
         settings.remove("splitter_estado")
